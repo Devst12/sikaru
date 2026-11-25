@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import NextImage from "next/image";
-import { useEffect, useState, type ChangeEvent, type CSSProperties, type DragEvent, type KeyboardEvent } from "react";
+import { memo, useEffect, useState, type ChangeEvent, type CSSProperties, type DragEvent, type KeyboardEvent } from "react";
 
 type PieceId = "top" | "bottom" | "upper-left" | "upper-right" | "lower-left" | "lower-right";
 type Piece = { id: PieceId; name: string; viewBox: string; points: string };
@@ -74,7 +74,7 @@ function preparePhoto(file: File): Promise<string> {
   });
 }
 
-function PieceImage({ piece, photo, clipId }: { piece: Piece; photo: string; clipId: string }) {
+const PieceImage = memo(function PieceImage({ piece, photo, clipId }: { piece: Piece; photo: string; clipId: string }) {
   return (
     <svg viewBox={piece.viewBox} role="img" aria-label={`${piece.name} photo piece`}>
       <defs>
@@ -84,7 +84,7 @@ function PieceImage({ piece, photo, clipId }: { piece: Piece; photo: string; cli
       <polygon className="photo-piece-outline" points={piece.points} />
     </svg>
   );
-}
+});
 
 export function PhotoPuzzleActivity() {
   const [ready, setReady] = useState(false);
@@ -120,7 +120,9 @@ export function PhotoPuzzleActivity() {
   useEffect(() => {
     if (!ready || !photo) return;
     try {
-      window.localStorage.setItem(PHOTO_STORAGE_KEY, photo);
+      if (window.localStorage.getItem(PHOTO_STORAGE_KEY) !== photo) {
+        window.localStorage.setItem(PHOTO_STORAGE_KEY, photo);
+      }
     } catch {
       setMessage("This photo puzzle could not be saved on this device.");
     }
@@ -239,9 +241,8 @@ export function PhotoPuzzleActivity() {
               <div className="photo-puzzle-canvas-wrap">
                 <svg className="photo-puzzle-canvas" viewBox="0 0 600 400" aria-label="Puzzle picture and shape slots">
                   <defs>{PIECES.map((piece) => <clipPath id={`board-clip-${piece.id}`} clipPathUnits="userSpaceOnUse" key={piece.id}><polygon points={piece.points} /></clipPath>)}</defs>
-                  <image className="photo-puzzle-ghost" href={photo} x="0" y="0" width="600" height="400" preserveAspectRatio="none" />
                   {PIECES.map((piece) => <g key={piece.id}>
-                    {placed.includes(piece.id) && <image href={photo} x="0" y="0" width="600" height="400" preserveAspectRatio="none" clipPath={`url(#board-clip-${piece.id})`} />}
+                    {placed.includes(piece.id) && <image className="photo-piece-on-board" href={photo} x="0" y="0" width="600" height="400" preserveAspectRatio="none" clipPath={`url(#board-clip-${piece.id})`} />}
                     <polygon
                       className={`photo-puzzle-slot ${placed.includes(piece.id) ? "filled" : ""} ${selected === piece.id ? "targeted" : ""}`}
                       points={piece.points}
@@ -260,20 +261,26 @@ export function PhotoPuzzleActivity() {
                 </svg>
               </div>
 
-              <div className="photo-piece-tray" aria-label="Puzzle pieces">
-                {order.filter((pieceId) => !placed.includes(pieceId)).map((pieceId) => {
-                  const piece = PIECES.find((item) => item.id === pieceId)!;
-                  return <button
-                    className={`photo-piece-card ${selected === piece.id ? "selected" : ""}`}
-                    key={piece.id}
-                    onClick={() => { setSelected(selected === piece.id ? null : piece.id); setMessage("Now tap the matching shape in the picture."); }}
-                    draggable
-                    onDragStart={(event) => { event.dataTransfer.setData("text/plain", piece.id); setSelected(piece.id); }}
-                    aria-label={`${piece.name} photo piece`}
-                    aria-pressed={selected === piece.id}
-                  ><PieceImage piece={piece} photo={photo} clipId={`tray-clip-${piece.id}`} /><small>{piece.name}</small></button>;
-                })}
-              </div>
+              <aside className="photo-puzzle-sidepanel">
+                <div className="photo-reference-card">
+                  <h2>Reference picture</h2>
+                  <NextImage className="photo-reference-image" src={photo} alt="Picture to rebuild" width={600} height={400} unoptimized />
+                </div>
+                <div className="photo-piece-tray" aria-label="Puzzle pieces">
+                  {order.filter((pieceId) => !placed.includes(pieceId)).map((pieceId) => {
+                    const piece = PIECES.find((item) => item.id === pieceId)!;
+                    return <button
+                      className={`photo-piece-card ${selected === piece.id ? "selected" : ""}`}
+                      key={piece.id}
+                      onClick={() => { setSelected(selected === piece.id ? null : piece.id); setMessage("Now tap the matching shape in the picture."); }}
+                      draggable
+                      onDragStart={(event) => { event.dataTransfer.setData("text/plain", piece.id); setSelected(piece.id); }}
+                      aria-label={`${piece.name} photo piece`}
+                      aria-pressed={selected === piece.id}
+                    ><PieceImage piece={piece} photo={photo} clipId={`tray-clip-${piece.id}`} /><small>{piece.name}</small></button>;
+                  })}
+                </div>
+              </aside>
             </section>
           </>}
         </>

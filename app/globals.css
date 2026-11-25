@@ -223,20 +223,24 @@ a { color: inherit; text-decoration: none; }
 .photo-upload-button.disabled { opacity: .65; cursor: wait; }
 .photo-change-button { min-height: 46px; padding: 0 15px; border-radius: 14px; font-size: 12px; }
 .photo-puzzle-prompt { margin: 18px auto 14px; }
-.photo-puzzle-workspace { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.photo-puzzle-canvas-wrap { width: min(100%, 820px); overflow: hidden; border: 3px solid white; border-radius: 25px; background: #f7f2e9; box-shadow: 0 10px 28px rgb(43 45 66 / 9%); }
+.photo-puzzle-workspace { width: min(100%, 1120px); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, .9fr); align-items: start; gap: 18px; margin: 0 auto; }
+.photo-puzzle-canvas-wrap { width: 100%; overflow: hidden; border: 3px solid white; border-radius: 25px; background: #f7f2e9; box-shadow: 0 10px 28px rgb(43 45 66 / 9%); }
 .photo-puzzle-canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
-.photo-puzzle-ghost { opacity: .17; }
 .photo-puzzle-slot { cursor: pointer; fill: #fff8ec; fill-opacity: .58; stroke: #8b5cf6; stroke-width: 5; stroke-dasharray: 10 8; stroke-linejoin: round; transition: fill-opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease; }
 .photo-puzzle-slot:hover, .photo-puzzle-slot.targeted { fill-opacity: .35; stroke: #4f7cff; stroke-width: 9; }
 .photo-puzzle-slot.filled { stroke: white; stroke-width: 4; stroke-dasharray: none; cursor: default; }
 .photo-puzzle-slot:focus-visible { stroke: #ff8a3d; stroke-width: 11; outline: none; }
-.photo-piece-tray { width: min(100%, 820px); display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 12px; }
-.photo-piece-card { width: clamp(145px, 20vw, 205px); min-height: 145px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 5px; padding: 10px; border: 2px solid #e9defb; border-radius: 19px; background: white; color: var(--ink); cursor: grab; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.photo-piece-on-board { transform-box: fill-box; transform-origin: center; animation: piece-snap 360ms both cubic-bezier(.2,.8,.25,1.2); }
+.photo-puzzle-sidepanel { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.photo-reference-card { padding: 12px; border: 1px solid rgb(43 45 66 / 8%); border-radius: 20px; background: white; }
+.photo-reference-card h2 { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 850; letter-spacing: .7px; text-transform: uppercase; }
+.photo-reference-image { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 13px; }
+.photo-piece-tray { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 9px; }
+.photo-piece-card { width: 100%; min-width: 0; min-height: 126px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 5px; padding: 8px; border: 2px solid #e9defb; border-radius: 17px; background: white; color: var(--ink); cursor: grab; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 .photo-piece-card:hover { transform: translateY(-3px); }
 .photo-piece-card.selected { transform: translateY(-4px) scale(1.03); border-color: var(--primary); box-shadow: 0 7px 18px rgb(79 124 255 / 18%); }
 .photo-piece-card:active { cursor: grabbing; }
-.photo-piece-card svg { width: 100%; height: 110px; overflow: visible; }
+.photo-piece-card svg { width: 100%; height: 90px; overflow: visible; }
 .photo-piece-outline { fill: none; stroke: white; stroke-width: 12; stroke-linejoin: round; paint-order: stroke; }
 .photo-piece-card small { color: var(--muted); font-size: 12px; font-weight: 800; }
 .mix-pieces-button { min-height: 56px; align-self: center; padding: 0 18px; border: 1px solid #d9e2ff; border-radius: 16px; background: #f4f7ff; color: #4568c4; font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -259,6 +263,7 @@ a { color: inherit; text-decoration: none; }
 .photo-completion-copy .primary-action { min-height: 64px; margin: 0 auto; background: var(--puzzle); font-size: 16px; }
 @keyframes completion-arrive { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes sparkle-pop { from { opacity: 0; transform: scale(.3) rotate(-20deg); } 70% { opacity: 1; transform: scale(1.18) rotate(8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes piece-snap { from { opacity: .35; transform: scale(.93); } to { opacity: 1; transform: scale(1); } }
 .puzzle-bottom-row { width: min(100%, 750px); display: flex; flex-direction: column; align-items: center; }
 .puzzle-bottom-row .primary-action { margin: 9px auto 0; }
 .puzzle-bottom-row .help-row { margin-top: 13px; }
@@ -468,15 +473,19 @@ a { color: inherit; text-decoration: none; }
   .photo-puzzle-shape-icons { font-size: 36px; }
   .photo-upload-button { min-height: 58px; font-size: 14px; }
   .photo-change-button { min-height: 40px; padding: 0 10px; font-size: 10px; }
+  .photo-puzzle-workspace { grid-template-columns: 1fr; gap: 12px; }
   .photo-puzzle-canvas-wrap { border-radius: 18px; }
+  .photo-puzzle-sidepanel { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .photo-reference-card { width: min(100%, 420px); justify-self: center; padding: 9px; }
+  .photo-reference-card h2 { font-size: 10px; }
   .photo-completion-card { grid-template-columns: 1fr; gap: 18px; margin: 18px auto; padding: 14px; border-radius: 23px; }
   .photo-completion-art { border-radius: 18px; }
   .photo-completion-copy h2 { font-size: 38px; }
   .photo-completion-copy p { font-size: 14px; }
   .completion-ribbon { top: 9px; padding: 7px 11px; font-size: 9px; }
-  .photo-piece-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .photo-piece-card { width: 100%; min-height: 128px; padding: 7px; border-radius: 15px; }
-  .photo-piece-card svg { height: 94px; }
+  .photo-piece-tray { width: min(100%, 500px); justify-self: center; gap: 7px; }
+  .photo-piece-card { width: 100%; min-height: 112px; padding: 6px; border-radius: 15px; }
+  .photo-piece-card svg { height: 78px; }
   .photo-piece-card small { font-size: 10px; }
   .mix-pieces-button { grid-column: 1 / -1; }
   .puzzle-prompt { margin: 19px auto 12px; }
