@@ -20,6 +20,11 @@
 # production
 /build
 
+# generated proposal documents
+*.docx
+/docx/generated/
+/docx/~$*
+
 # misc
 .DS_Store
 *.pem

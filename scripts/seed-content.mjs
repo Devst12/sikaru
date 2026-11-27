@@ -49,6 +49,22 @@ const contentFiles = [
       direction: z.string().min(1),
     }),
   },
+  {
+    file: "trace-extended.json",
+    schema: z.object({
+      id: z.string().min(1),
+      kind: z.literal("prewriting"),
+      name: z.string().min(1),
+      glyph: z.string().min(1),
+      path: z.string().min(1),
+      start: z.object({ x: z.number().min(0).max(600), y: z.number().min(0).max(300) }),
+      direction: z.string().min(1),
+      group: z.enum(["shapes", "digits", "letters-ne", "letters-en"]),
+      section: z.enum(["vowels", "consonants", "joined-letters"]).optional(),
+      item: z.string().min(1),
+      step: z.number().int().positive(),
+    }),
+  },
 ];
 const uri = process.env.MONGODB_URI;
 
@@ -56,7 +72,7 @@ if (!uri) {
   console.error("MONGODB_URI is required to seed bundled learning content.");
   process.exitCode = 1;
 } else {
-  const client = new MongoClient(uri);
+  const client = new MongoClient(uri, { connectTimeoutMS: 3000, serverSelectionTimeoutMS: 3000 });
   try {
     await client.connect();
     const collection = client.db().collection("learning_content");

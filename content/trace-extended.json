@@ -1,0 +1,4181 @@
+[
+  {
+    "id": "shape-circle",
+    "kind": "prewriting",
+    "group": "shapes",
+    "item": "circle",
+    "step": 1,
+    "name": "Circle",
+    "glyph": "○",
+    "path": "M385 150 A85 85 0 1 1 215 150 A85 85 0 1 1 385 150",
+    "start": {
+      "x": 385,
+      "y": 150
+    },
+    "direction": "clockwise"
+  },
+  {
+    "id": "shape-square",
+    "kind": "prewriting",
+    "group": "shapes",
+    "item": "square",
+    "step": 1,
+    "name": "Square",
+    "glyph": "□",
+    "path": "M205 75 H395 V225 H205 Z",
+    "start": {
+      "x": 205,
+      "y": 75
+    },
+    "direction": "right"
+  },
+  {
+    "id": "shape-rectangle",
+    "kind": "prewriting",
+    "group": "shapes",
+    "item": "rectangle",
+    "step": 1,
+    "name": "Rectangle",
+    "glyph": "▭",
+    "path": "M135 95 H465 V205 H135 Z",
+    "start": {
+      "x": 135,
+      "y": 95
+    },
+    "direction": "right"
+  },
+  {
+    "id": "shape-triangle",
+    "kind": "prewriting",
+    "group": "shapes",
+    "item": "triangle",
+    "step": 1,
+    "name": "Triangle",
+    "glyph": "△",
+    "path": "M300 62 L435 230 H165 Z",
+    "start": {
+      "x": 300,
+      "y": 62
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "digit-0",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-0",
+    "step": 1,
+    "name": "Zero",
+    "glyph": "0",
+    "path": "M300 62 C205 62 190 238 300 238 C410 238 395 62 300 62",
+    "start": {
+      "x": 300,
+      "y": 62
+    },
+    "direction": "clockwise"
+  },
+  {
+    "id": "digit-1",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-1",
+    "step": 1,
+    "name": "One",
+    "glyph": "1",
+    "path": "M255 105 L300 65 L300 235",
+    "start": {
+      "x": 255,
+      "y": 105
+    },
+    "direction": "down"
+  },
+  {
+    "id": "digit-2",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-2",
+    "step": 1,
+    "name": "Two",
+    "glyph": "2",
+    "path": "M195 105 C220 45 380 45 405 108 C420 145 365 166 300 188 L200 232 H410",
+    "start": {
+      "x": 195,
+      "y": 105
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "digit-3",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-3",
+    "step": 1,
+    "name": "Three",
+    "glyph": "3",
+    "path": "M200 83 C270 45 395 55 395 115 C395 150 355 151 300 151 C365 151 410 171 400 211 C390 263 267 258 195 220",
+    "start": {
+      "x": 200,
+      "y": 83
+    },
+    "direction": "down"
+  },
+  {
+    "id": "digit-4",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-4",
+    "step": 1,
+    "name": "Four",
+    "glyph": "4",
+    "path": "M365 235 V62 L185 175 H420",
+    "start": {
+      "x": 365,
+      "y": 235
+    },
+    "direction": "up"
+  },
+  {
+    "id": "digit-5",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-5",
+    "step": 1,
+    "name": "Five",
+    "glyph": "5",
+    "path": "M400 65 H215 V145 C275 112 390 125 400 184 C415 258 280 267 195 219",
+    "start": {
+      "x": 400,
+      "y": 65
+    },
+    "direction": "left"
+  },
+  {
+    "id": "digit-6",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-6",
+    "step": 1,
+    "name": "Six",
+    "glyph": "6",
+    "path": "M390 72 C270 64 192 129 205 194 C216 264 360 267 393 207 C425 145 317 120 250 166 C229 181 215 202 210 220",
+    "start": {
+      "x": 390,
+      "y": 72
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "digit-7",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-7",
+    "step": 1,
+    "name": "Seven",
+    "glyph": "7",
+    "path": "M190 68 H410 L275 235",
+    "start": {
+      "x": 190,
+      "y": 68
+    },
+    "direction": "right"
+  },
+  {
+    "id": "digit-8",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-8",
+    "step": 1,
+    "name": "Eight",
+    "glyph": "8",
+    "path": "M300 150 C195 145 210 62 300 62 C390 62 405 145 300 150 C180 160 205 238 300 238 C395 238 420 160 300 150",
+    "start": {
+      "x": 300,
+      "y": 150
+    },
+    "direction": "counter-clockwise"
+  },
+  {
+    "id": "digit-9",
+    "kind": "prewriting",
+    "group": "digits",
+    "item": "digit-9",
+    "step": 1,
+    "name": "Nine",
+    "glyph": "9",
+    "path": "M385 150 C385 80 315 53 255 72 C190 94 188 164 250 180 C300 193 360 171 385 130 L385 235",
+    "start": {
+      "x": 385,
+      "y": 150
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-a-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "a",
+    "step": 1,
+    "name": "A · left line",
+    "glyph": "A",
+    "path": "M175 235 L300 65",
+    "start": {
+      "x": 175,
+      "y": 235
+    },
+    "direction": "up-right"
+  },
+  {
+    "id": "en-a-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "a",
+    "step": 2,
+    "name": "A · right line",
+    "glyph": "A",
+    "path": "M300 65 L425 235",
+    "start": {
+      "x": 300,
+      "y": 65
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-a-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "a",
+    "step": 3,
+    "name": "A · middle line",
+    "glyph": "A",
+    "path": "M225 175 H375",
+    "start": {
+      "x": 225,
+      "y": 175
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-b-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "b",
+    "step": 1,
+    "name": "B · standing line",
+    "glyph": "B",
+    "path": "M215 65 V235",
+    "start": {
+      "x": 215,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-b-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "b",
+    "step": 2,
+    "name": "B · upper curve",
+    "glyph": "B",
+    "path": "M215 70 H310 C390 70 390 150 310 150 H215",
+    "start": {
+      "x": 215,
+      "y": 70
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-b-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "b",
+    "step": 3,
+    "name": "B · lower curve",
+    "glyph": "B",
+    "path": "M215 150 H310 C410 150 405 235 310 235 H215",
+    "start": {
+      "x": 215,
+      "y": 150
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-c-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "c",
+    "step": 1,
+    "name": "C · curve",
+    "glyph": "C",
+    "path": "M390 90 C350 55 255 55 215 105 C165 165 205 235 275 240 C325 245 365 225 390 205",
+    "start": {
+      "x": 390,
+      "y": 90
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "en-d-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "d",
+    "step": 1,
+    "name": "D · standing line",
+    "glyph": "D",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-d-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "d",
+    "step": 2,
+    "name": "D · curve",
+    "glyph": "D",
+    "path": "M220 70 H295 C410 70 410 230 295 230 H220",
+    "start": {
+      "x": 220,
+      "y": 70
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-e-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "e",
+    "step": 1,
+    "name": "E · standing line",
+    "glyph": "E",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-e-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "e",
+    "step": 2,
+    "name": "E · top line",
+    "glyph": "E",
+    "path": "M220 70 H400",
+    "start": {
+      "x": 220,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-e-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "e",
+    "step": 3,
+    "name": "E · middle line",
+    "glyph": "E",
+    "path": "M220 150 H365",
+    "start": {
+      "x": 220,
+      "y": 150
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-e-4",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "e",
+    "step": 4,
+    "name": "E · bottom line",
+    "glyph": "E",
+    "path": "M220 230 H400",
+    "start": {
+      "x": 220,
+      "y": 230
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-f-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "f",
+    "step": 1,
+    "name": "F · standing line",
+    "glyph": "F",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-f-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "f",
+    "step": 2,
+    "name": "F · top line",
+    "glyph": "F",
+    "path": "M220 70 H400",
+    "start": {
+      "x": 220,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-f-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "f",
+    "step": 3,
+    "name": "F · middle line",
+    "glyph": "F",
+    "path": "M220 150 H360",
+    "start": {
+      "x": 220,
+      "y": 150
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-g-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "g",
+    "step": 1,
+    "name": "G · curve",
+    "glyph": "G",
+    "path": "M390 88 C345 50 255 55 215 110 C165 180 215 240 295 235 C365 232 405 194 395 155 H315",
+    "start": {
+      "x": 390,
+      "y": 88
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "en-g-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "g",
+    "step": 2,
+    "name": "G · cross line",
+    "glyph": "G",
+    "path": "M315 155 H395",
+    "start": {
+      "x": 315,
+      "y": 155
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-h-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "h",
+    "step": 1,
+    "name": "H · left line",
+    "glyph": "H",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-h-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "h",
+    "step": 2,
+    "name": "H · right line",
+    "glyph": "H",
+    "path": "M380 65 V235",
+    "start": {
+      "x": 380,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-h-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "h",
+    "step": 3,
+    "name": "H · middle line",
+    "glyph": "H",
+    "path": "M220 150 H380",
+    "start": {
+      "x": 220,
+      "y": 150
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-i-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "i",
+    "step": 1,
+    "name": "I · top line",
+    "glyph": "I",
+    "path": "M220 70 H380",
+    "start": {
+      "x": 220,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-i-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "i",
+    "step": 2,
+    "name": "I · standing line",
+    "glyph": "I",
+    "path": "M300 70 V230",
+    "start": {
+      "x": 300,
+      "y": 70
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-i-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "i",
+    "step": 3,
+    "name": "I · bottom line",
+    "glyph": "I",
+    "path": "M220 230 H380",
+    "start": {
+      "x": 220,
+      "y": 230
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-j-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "j",
+    "step": 1,
+    "name": "J · top line",
+    "glyph": "J",
+    "path": "M230 70 H390",
+    "start": {
+      "x": 230,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-j-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "j",
+    "step": 2,
+    "name": "J · down and curve",
+    "glyph": "J",
+    "path": "M350 70 V190 C350 252 240 258 205 210",
+    "start": {
+      "x": 350,
+      "y": 70
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "en-k-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "k",
+    "step": 1,
+    "name": "K · standing line",
+    "glyph": "K",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-k-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "k",
+    "step": 2,
+    "name": "K · upper arm",
+    "glyph": "K",
+    "path": "M220 155 L390 70",
+    "start": {
+      "x": 220,
+      "y": 155
+    },
+    "direction": "up-right"
+  },
+  {
+    "id": "en-k-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "k",
+    "step": 3,
+    "name": "K · lower arm",
+    "glyph": "K",
+    "path": "M290 120 L405 235",
+    "start": {
+      "x": 290,
+      "y": 120
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-l-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "l",
+    "step": 1,
+    "name": "L · standing line",
+    "glyph": "L",
+    "path": "M225 65 V230",
+    "start": {
+      "x": 225,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-l-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "l",
+    "step": 2,
+    "name": "L · bottom line",
+    "glyph": "L",
+    "path": "M225 230 H405",
+    "start": {
+      "x": 225,
+      "y": 230
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-m-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "m",
+    "step": 1,
+    "name": "M · left line",
+    "glyph": "M",
+    "path": "M190 235 V65",
+    "start": {
+      "x": 190,
+      "y": 235
+    },
+    "direction": "up"
+  },
+  {
+    "id": "en-m-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "m",
+    "step": 2,
+    "name": "M · first slant",
+    "glyph": "M",
+    "path": "M190 65 L300 170",
+    "start": {
+      "x": 190,
+      "y": 65
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-m-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "m",
+    "step": 3,
+    "name": "M · second slant",
+    "glyph": "M",
+    "path": "M300 170 L410 65",
+    "start": {
+      "x": 300,
+      "y": 170
+    },
+    "direction": "up-right"
+  },
+  {
+    "id": "en-m-4",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "m",
+    "step": 4,
+    "name": "M · right line",
+    "glyph": "M",
+    "path": "M410 65 V235",
+    "start": {
+      "x": 410,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-n-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "n",
+    "step": 1,
+    "name": "N · left line",
+    "glyph": "N",
+    "path": "M210 235 V65",
+    "start": {
+      "x": 210,
+      "y": 235
+    },
+    "direction": "up"
+  },
+  {
+    "id": "en-n-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "n",
+    "step": 2,
+    "name": "N · slant",
+    "glyph": "N",
+    "path": "M210 65 L390 235",
+    "start": {
+      "x": 210,
+      "y": 65
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-n-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "n",
+    "step": 3,
+    "name": "N · right line",
+    "glyph": "N",
+    "path": "M390 235 V65",
+    "start": {
+      "x": 390,
+      "y": 235
+    },
+    "direction": "up"
+  },
+  {
+    "id": "en-o-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "o",
+    "step": 1,
+    "name": "O · circle",
+    "glyph": "O",
+    "path": "M300 62 C190 62 190 238 300 238 C410 238 410 62 300 62",
+    "start": {
+      "x": 300,
+      "y": 62
+    },
+    "direction": "clockwise"
+  },
+  {
+    "id": "en-p-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "p",
+    "step": 1,
+    "name": "P · standing line",
+    "glyph": "P",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-p-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "p",
+    "step": 2,
+    "name": "P · upper curve",
+    "glyph": "P",
+    "path": "M220 70 H315 C400 70 400 150 315 150 H220",
+    "start": {
+      "x": 220,
+      "y": 70
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-q-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "q",
+    "step": 1,
+    "name": "Q · circle",
+    "glyph": "Q",
+    "path": "M300 62 C190 62 190 238 300 238 C410 238 410 62 300 62",
+    "start": {
+      "x": 300,
+      "y": 62
+    },
+    "direction": "clockwise"
+  },
+  {
+    "id": "en-q-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "q",
+    "step": 2,
+    "name": "Q · tail",
+    "glyph": "Q",
+    "path": "M335 190 L415 250",
+    "start": {
+      "x": 335,
+      "y": 190
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-r-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "r",
+    "step": 1,
+    "name": "R · standing line",
+    "glyph": "R",
+    "path": "M220 65 V235",
+    "start": {
+      "x": 220,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-r-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "r",
+    "step": 2,
+    "name": "R · upper curve",
+    "glyph": "R",
+    "path": "M220 70 H310 C395 70 395 150 310 150 H220",
+    "start": {
+      "x": 220,
+      "y": 70
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-r-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "r",
+    "step": 3,
+    "name": "R · leg",
+    "glyph": "R",
+    "path": "M300 150 L405 235",
+    "start": {
+      "x": 300,
+      "y": 150
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-s-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "s",
+    "step": 1,
+    "name": "S · curve",
+    "glyph": "S",
+    "path": "M390 83 C315 42 210 65 210 120 C210 155 265 160 310 165 C390 174 415 205 375 230 C335 258 235 245 195 215",
+    "start": {
+      "x": 390,
+      "y": 83
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "en-t-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "t",
+    "step": 1,
+    "name": "T · top line",
+    "glyph": "T",
+    "path": "M195 70 H405",
+    "start": {
+      "x": 195,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-t-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "t",
+    "step": 2,
+    "name": "T · standing line",
+    "glyph": "T",
+    "path": "M300 70 V235",
+    "start": {
+      "x": 300,
+      "y": 70
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-u-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "u",
+    "step": 1,
+    "name": "U · curve",
+    "glyph": "U",
+    "path": "M210 65 V165 C210 260 390 260 390 165 V65",
+    "start": {
+      "x": 210,
+      "y": 65
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-v-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "v",
+    "step": 1,
+    "name": "V · first slant",
+    "glyph": "V",
+    "path": "M190 65 L300 235",
+    "start": {
+      "x": 190,
+      "y": 65
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-v-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "v",
+    "step": 2,
+    "name": "V · second slant",
+    "glyph": "V",
+    "path": "M300 235 L410 65",
+    "start": {
+      "x": 300,
+      "y": 235
+    },
+    "direction": "up-right"
+  },
+  {
+    "id": "en-w-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "w",
+    "step": 1,
+    "name": "W · line",
+    "glyph": "W",
+    "path": "M175 65 L230 235",
+    "start": {
+      "x": 175,
+      "y": 65
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-w-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "w",
+    "step": 2,
+    "name": "W · line",
+    "glyph": "W",
+    "path": "M230 235 L300 135",
+    "start": {
+      "x": 230,
+      "y": 235
+    },
+    "direction": "up-right"
+  },
+  {
+    "id": "en-w-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "w",
+    "step": 3,
+    "name": "W · line",
+    "glyph": "W",
+    "path": "M300 135 L370 235",
+    "start": {
+      "x": 300,
+      "y": 135
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-w-4",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "w",
+    "step": 4,
+    "name": "W · line",
+    "glyph": "W",
+    "path": "M370 235 L425 65",
+    "start": {
+      "x": 370,
+      "y": 235
+    },
+    "direction": "up-right"
+  },
+  {
+    "id": "en-x-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "x",
+    "step": 1,
+    "name": "X · first slant",
+    "glyph": "X",
+    "path": "M205 70 L395 230",
+    "start": {
+      "x": 205,
+      "y": 70
+    },
+    "direction": "down-right"
+  },
+  {
+    "id": "en-x-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "x",
+    "step": 2,
+    "name": "X · second slant",
+    "glyph": "X",
+    "path": "M395 70 L205 230",
+    "start": {
+      "x": 395,
+      "y": 70
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "en-y-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "y",
+    "step": 1,
+    "name": "Y · arms",
+    "glyph": "Y",
+    "path": "M200 70 L300 155 L400 70",
+    "start": {
+      "x": 200,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-y-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "y",
+    "step": 2,
+    "name": "Y · standing line",
+    "glyph": "Y",
+    "path": "M300 155 V235",
+    "start": {
+      "x": 300,
+      "y": 155
+    },
+    "direction": "down"
+  },
+  {
+    "id": "en-z-1",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "z",
+    "step": 1,
+    "name": "Z · top line",
+    "glyph": "Z",
+    "path": "M195 70 H405",
+    "start": {
+      "x": 195,
+      "y": 70
+    },
+    "direction": "right"
+  },
+  {
+    "id": "en-z-2",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "z",
+    "step": 2,
+    "name": "Z · slant",
+    "glyph": "Z",
+    "path": "M405 70 L195 230",
+    "start": {
+      "x": 405,
+      "y": 70
+    },
+    "direction": "down-left"
+  },
+  {
+    "id": "en-z-3",
+    "kind": "prewriting",
+    "group": "letters-en",
+    "item": "z",
+    "step": 3,
+    "name": "Z · bottom line",
+    "glyph": "Z",
+    "path": "M195 230 H405",
+    "start": {
+      "x": 195,
+      "y": 230
+    },
+    "direction": "right"
+  },
+  {
+    "id": "ne-vowels-a-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-a",
+    "step": 1,
+    "name": "Nepali vowels · a · stroke 1",
+    "glyph": "अ",
+    "path": "M 188.0 128.6 L 182.4 141.4 L 181.9 146.4 L 199.3 182.4 L 209.7 197.4 L 218.7 206.8 L 230.2 214.7 L 242.4 219.0 L 260.3 221.0 L 276.5 218.8 L 287.5 213.8 L 295.8 206.6 L 301.0 198.0 L 303.9 183.5 L 299.4 146.6",
+    "start": {
+      "x": 188.0,
+      "y": 128.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-a-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-a",
+    "step": 2,
+    "name": "Nepali vowels · a · stroke 2",
+    "glyph": "अ",
+    "path": "M 211.7 73.7 L 216.6 59.8 L 219.2 57.1 L 233.1 52.4 L 249.9 50.0 L 262.0 50.0 L 277.1 52.7 L 286.9 58.3 L 293.6 66.2 L 296.1 72.5 L 298.4 87.0 L 296.1 101.4 L 291.5 110.7 L 276.2 126.9 L 245.9 131.1",
+    "start": {
+      "x": 211.7,
+      "y": 73.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-a-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-a",
+    "step": 3,
+    "name": "Nepali vowels · a · stroke 3",
+    "glyph": "अ",
+    "path": "M 278.1 126.7 L 284.6 138.7 L 297.6 145.3 L 336.6 146.0 L 374.2 143.6",
+    "start": {
+      "x": 278.1,
+      "y": 126.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-a-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-a",
+    "step": 4,
+    "name": "Nepali vowels · a · stroke 4",
+    "glyph": "अ",
+    "path": "M 374.2 55.5 L 374.2 250.0",
+    "start": {
+      "x": 374.2,
+      "y": 55.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-a-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-a",
+    "step": 5,
+    "name": "Nepali vowels · a · stroke 5",
+    "glyph": "अ",
+    "path": "M 341.2 55.5 L 418.1 55.5",
+    "start": {
+      "x": 341.2,
+      "y": 55.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aa-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aa",
+    "step": 1,
+    "name": "Nepali vowels · aa · stroke 1",
+    "glyph": "आ",
+    "path": "M 134.6 146.8 L 145.7 172.2 L 154.3 187.7 L 164.3 202.0 L 177.7 215.1 L 191.5 222.3 L 205.2 225.3 L 216.5 226.3 L 237.4 222.5 L 251.0 213.9 L 256.0 207.4 L 259.9 197.8 L 261.5 184.7 L 257.1 151.7 L 254.2 148.1 L 241.6 141.5 L 236.5 131.6 L 234.3 130.0 L 201.7 133.7",
+    "start": {
+      "x": 134.6,
+      "y": 146.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aa-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aa",
+    "step": 2,
+    "name": "Nepali vowels · aa · stroke 2",
+    "glyph": "आ",
+    "path": "M 172.2 57.7 L 192.6 51.6 L 218.3 50.0 L 235.6 53.4 L 242.1 57.2 L 248.4 63.1 L 252.5 70.3 L 254.8 80.4 L 255.8 88.2 L 254.3 98.9 L 249.5 111.4 L 238.9 122.3 L 234.9 129.1",
+    "start": {
+      "x": 172.2,
+      "y": 57.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aa-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aa",
+    "step": 3,
+    "name": "Nepali vowels · aa · stroke 3",
+    "glyph": "आ",
+    "path": "M 256.8 149.7 L 333.9 147.2",
+    "start": {
+      "x": 256.8,
+      "y": 149.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aa-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aa",
+    "step": 4,
+    "name": "Nepali vowels · aa · stroke 4",
+    "glyph": "आ",
+    "path": "M 333.9 53.0 L 333.9 250.0",
+    "start": {
+      "x": 333.9,
+      "y": 53.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aa-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aa",
+    "step": 5,
+    "name": "Nepali vowels · aa · stroke 5",
+    "glyph": "आ",
+    "path": "M 426.3 53.0 L 426.3 250.0",
+    "start": {
+      "x": 426.3,
+      "y": 53.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aa-6",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aa",
+    "step": 6,
+    "name": "Nepali vowels · aa · stroke 6",
+    "glyph": "आ",
+    "path": "M 306.2 53.0 L 465.4 53.0",
+    "start": {
+      "x": 306.2,
+      "y": 53.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-i-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-i",
+    "step": 1,
+    "name": "Nepali vowels · i · stroke 1",
+    "glyph": "इ",
+    "path": "M 332.0 50.0 L 332.0 91.4 L 330.5 94.5 L 285.3 95.3 L 268.0 97.6 L 260.8 101.0 L 256.8 105.4 L 254.5 110.7 L 253.5 117.9 L 255.5 129.0 L 257.7 134.3 L 261.7 139.6 L 269.9 146.7 L 278.1 148.2 L 301.7 145.3 L 312.3 145.3 L 325.3 147.7 L 331.1 150.2 L 335.9 154.0 L 340.9 161.7 L 343.1 173.8 L 341.5 186.3 L 338.4 193.5 L 332.0 199.9 L 321.4 205.1 L 307.9 208.2 L 288.2 208.9 L 283.2 210.1 L 269.4 207.2 L 254.5 195.9",
+    "start": {
+      "x": 332.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-i-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-i",
+    "step": 2,
+    "name": "Nepali vowels · i · stroke 2",
+    "glyph": "इ",
+    "path": "M 284.2 210.9 L 288.8 226.7 L 310.0 250.0",
+    "start": {
+      "x": 284.2,
+      "y": 210.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-i-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-i",
+    "step": 3,
+    "name": "Nepali vowels · i · stroke 3",
+    "glyph": "इ",
+    "path": "M 237.4 50.0 L 362.6 50.0",
+    "start": {
+      "x": 237.4,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ii-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ii",
+    "step": 1,
+    "name": "Nepali vowels · ii · stroke 1",
+    "glyph": "ई",
+    "path": "M 322.9 106.9 L 322.9 136.5 L 321.8 138.7 L 289.5 139.3 L 277.1 140.9 L 271.9 143.4 L 269.1 146.5 L 267.5 150.3 L 266.7 155.5 L 268.2 163.4 L 269.7 167.2 L 272.6 171.0 L 278.5 176.1 L 284.3 177.2 L 301.2 175.1 L 308.8 175.1 L 318.1 176.8 L 322.2 178.6 L 325.7 181.3 L 329.3 186.8 L 330.8 195.4 L 329.7 204.4 L 327.5 209.6 L 322.9 214.1 L 315.3 217.8 L 305.7 220.1 L 291.6 220.6 L 288.0 221.4 L 278.1 219.4 L 267.4 211.3",
+    "start": {
+      "x": 322.9,
+      "y": 106.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ii-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ii",
+    "step": 2,
+    "name": "Nepali vowels · ii · stroke 2",
+    "glyph": "ई",
+    "path": "M 288.7 222.0 L 292.0 233.3 L 307.2 250.0",
+    "start": {
+      "x": 288.7,
+      "y": 222.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ii-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ii",
+    "step": 3,
+    "name": "Nepali vowels · ii · stroke 3",
+    "glyph": "ई",
+    "path": "M 343.0 51.5 L 331.2 50.0 L 322.9 51.0 L 315.7 54.5 L 311.1 59.6 L 308.7 66.9 L 308.7 75.2 L 310.4 83.8 L 315.6 94.5 L 316.7 98.6",
+    "start": {
+      "x": 343.0,
+      "y": 51.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ii-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ii",
+    "step": 4,
+    "name": "Nepali vowels · ii · stroke 4",
+    "glyph": "ई",
+    "path": "M 255.2 106.9 L 344.8 106.9",
+    "start": {
+      "x": 255.2,
+      "y": 106.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-u-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-u",
+    "step": 1,
+    "name": "Nepali vowels · u · stroke 1",
+    "glyph": "उ",
+    "path": "M 225.4 160.0 L 232.7 179.9 L 244.0 204.3 L 253.7 220.1 L 264.6 232.9 L 276.2 241.7 L 288.4 247.0 L 306.7 250.0 L 325.0 249.1 L 339.6 244.4 L 352.2 234.8 L 358.9 223.2 L 362.3 205.5 L 360.6 187.8 L 357.0 175.6 L 349.4 162.2 L 339.1 150.6 L 334.0 140.0",
+    "start": {
+      "x": 225.4,
+      "y": 160.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-u-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-u",
+    "step": 2,
+    "name": "Nepali vowels · u · stroke 2",
+    "glyph": "उ",
+    "path": "M 345.1 50.0 L 350.5 83.5 L 353.0 98.8 L 350.5 113.4 L 346.5 122.0 L 332.0 140.2 L 295.0 145.7",
+    "start": {
+      "x": 345.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-u-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-u",
+    "step": 3,
+    "name": "Nepali vowels · u · stroke 3",
+    "glyph": "उ",
+    "path": "M 210.1 50.0 L 389.9 50.0",
+    "start": {
+      "x": 210.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-uu-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-uu",
+    "step": 1,
+    "name": "Nepali vowels · uu · stroke 1",
+    "glyph": "ऊ",
+    "path": "M 182.1 160.0 L 189.4 179.9 L 200.7 204.3 L 210.4 220.1 L 221.3 232.9 L 232.9 241.7 L 245.1 247.0 L 264.0 250.0 L 281.7 249.2 L 296.3 244.4 L 309.5 234.1 L 317.0 218.9 L 319.3 203.7 L 317.8 174.1 L 310.0 167.5 L 297.1 152.4 L 290.8 140.0",
+    "start": {
+      "x": 182.1,
+      "y": 160.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-uu-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-uu",
+    "step": 2,
+    "name": "Nepali vowels · uu · stroke 2",
+    "glyph": "ऊ",
+    "path": "M 301.8 50.0 L 307.2 83.5 L 309.8 98.8 L 307.2 113.4 L 303.2 122.0 L 288.7 140.2 L 251.7 145.7",
+    "start": {
+      "x": 301.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-uu-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-uu",
+    "step": 3,
+    "name": "Nepali vowels · uu · stroke 3",
+    "glyph": "ऊ",
+    "path": "M 318.3 172.7 L 345.1 157.7 L 364.6 153.7 L 378.0 154.2 L 389.0 157.0 L 397.0 161.8 L 403.7 168.9 L 408.5 179.3 L 411.3 197.0 L 409.4 214.6 L 406.4 224.4 L 399.9 236.0 L 390.2 247.4 L 386.6 248.8 L 370.1 248.8",
+    "start": {
+      "x": 318.3,
+      "y": 172.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-uu-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-uu",
+    "step": 4,
+    "name": "Nepali vowels · uu · stroke 4",
+    "glyph": "ऊ",
+    "path": "M 166.8 50.0 L 433.2 50.0",
+    "start": {
+      "x": 166.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ri-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ri",
+    "step": 1,
+    "name": "Nepali vowels · ri · stroke 1",
+    "glyph": "ऋ",
+    "path": "M 177.6 115.1 L 196.3 109.5 L 208.8 108.1 L 225.9 109.6 L 233.9 111.9 L 244.7 117.9 L 256.1 128.6 L 276.9 157.1 L 276.2 159.9 L 268.1 167.6 L 191.2 207.5",
+    "start": {
+      "x": 177.6,
+      "y": 115.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ri-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ri",
+    "step": 2,
+    "name": "Nepali vowels · ri · stroke 2",
+    "glyph": "ऋ",
+    "path": "M 296.0 154.3 L 340.5 149.7 L 363.8 141.8 L 370.4 136.7 L 374.5 137.1 L 379.0 142.3 L 381.9 152.0 L 388.1 162.8 L 391.1 177.3 L 388.3 181.4 L 366.1 190.0 L 356.2 199.9 L 353.8 205.6 L 352.1 215.2 L 355.5 232.9 L 363.2 242.1 L 378.6 248.4 L 392.3 250.0 L 401.4 249.4 L 423.2 244.2",
+    "start": {
+      "x": 296.0,
+      "y": 154.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ri-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ri",
+    "step": 3,
+    "name": "Nepali vowels · ri · stroke 3",
+    "glyph": "ऋ",
+    "path": "M 296.0 50.0 L 296.0 238.3",
+    "start": {
+      "x": 296.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ri-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ri",
+    "step": 4,
+    "name": "Nepali vowels · ri · stroke 4",
+    "glyph": "ऋ",
+    "path": "M 164.1 50.0 L 435.9 50.0",
+    "start": {
+      "x": 164.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-e-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-e",
+    "step": 1,
+    "name": "Nepali vowels · e · stroke 1",
+    "glyph": "ए",
+    "path": "M 247.1 50.0 L 247.1 128.8 L 248.4 144.7 L 253.0 160.7 L 260.9 170.8 L 271.5 178.8 L 324.2 206.8 L 338.0 216.2 L 342.8 222.4 L 345.7 232.0 L 346.4 237.8 L 344.3 250.0",
+    "start": {
+      "x": 247.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-e-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-e",
+    "step": 2,
+    "name": "Nepali vowels · e · stroke 2",
+    "glyph": "ए",
+    "path": "M 347.6 50.0 L 347.1 114.4 L 344.3 132.5 L 337.9 144.7 L 331.7 149.8 L 325.2 152.9",
+    "start": {
+      "x": 347.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-e-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-e",
+    "step": 3,
+    "name": "Nepali vowels · e · stroke 3",
+    "glyph": "ए",
+    "path": "M 220.7 50.0 L 379.3 50.0",
+    "start": {
+      "x": 220.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ai-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ai",
+    "step": 1,
+    "name": "Nepali vowels · ai · stroke 1",
+    "glyph": "ऐ",
+    "path": "M 263.1 110.5 L 263.1 165.4 L 264.0 176.6 L 267.2 187.7 L 272.7 194.8 L 280.1 200.4 L 316.9 219.9 L 326.5 226.4 L 329.9 230.8 L 331.9 237.4 L 332.4 241.5 L 330.9 250.0",
+    "start": {
+      "x": 263.1,
+      "y": 110.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ai-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ai",
+    "step": 2,
+    "name": "Nepali vowels · ai · stroke 2",
+    "glyph": "ऐ",
+    "path": "M 280.0 51.1 L 289.8 50.0 L 301.3 51.0 L 307.2 52.9 L 311.7 56.0 L 317.1 63.0 L 321.1 70.8 L 329.9 94.5 L 331.0 101.6",
+    "start": {
+      "x": 280.0,
+      "y": 51.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ai-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ai",
+    "step": 3,
+    "name": "Nepali vowels · ai · stroke 3",
+    "glyph": "ऐ",
+    "path": "M 333.2 110.5 L 332.8 155.4 L 330.9 168.0 L 326.4 176.5 L 322.1 180.1 L 317.6 182.3",
+    "start": {
+      "x": 333.2,
+      "y": 110.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-ai-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-ai",
+    "step": 4,
+    "name": "Nepali vowels · ai · stroke 4",
+    "glyph": "ऐ",
+    "path": "M 244.7 110.5 L 355.3 110.5",
+    "start": {
+      "x": 244.7,
+      "y": 110.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 1,
+    "name": "Nepali vowels · o · stroke 1",
+    "glyph": "ओ",
+    "path": "M 193.8 182.2 L 201.3 199.2 L 207.1 209.6 L 213.8 219.2 L 222.8 228.0 L 232.0 232.8 L 241.2 234.8 L 248.8 235.5 L 262.8 232.9 L 272.0 227.2 L 275.3 222.8 L 277.9 216.4 L 279.0 207.6 L 276.0 185.4 L 274.1 183.0 L 265.6 178.6 L 262.2 172.0 L 260.7 170.9 L 238.9 173.4",
+    "start": {
+      "x": 193.8,
+      "y": 182.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 2,
+    "name": "Nepali vowels · o · stroke 2",
+    "glyph": "ओ",
+    "path": "M 219.1 122.4 L 232.8 118.3 L 250.0 117.2 L 261.6 119.5 L 266.0 122.0 L 270.2 126.0 L 273.0 130.8 L 274.5 137.6 L 275.2 142.8 L 274.2 150.0 L 270.9 158.4 L 263.8 165.7 L 261.2 170.3",
+    "start": {
+      "x": 219.1,
+      "y": 122.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 3,
+    "name": "Nepali vowels · o · stroke 3",
+    "glyph": "ओ",
+    "path": "M 275.8 184.1 L 327.6 182.4",
+    "start": {
+      "x": 275.8,
+      "y": 184.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 4,
+    "name": "Nepali vowels · o · stroke 4",
+    "glyph": "ओ",
+    "path": "M 327.6 119.2 L 327.6 251.4",
+    "start": {
+      "x": 327.6,
+      "y": 119.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 5,
+    "name": "Nepali vowels · o · stroke 5",
+    "glyph": "ओ",
+    "path": "M 389.6 119.2 L 389.6 251.4",
+    "start": {
+      "x": 389.6,
+      "y": 119.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-6",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 6,
+    "name": "Nepali vowels · o · stroke 6",
+    "glyph": "ओ",
+    "path": "M 322.4 50.0 L 332.2 55.0 L 343.6 54.0 L 352.0 54.7 L 359.6 56.6 L 363.6 58.7 L 367.8 62.4 L 372.6 69.2 L 382.5 92.4 L 386.3 104.0 L 388.6 117.2",
+    "start": {
+      "x": 322.4,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-o-7",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-o",
+    "step": 7,
+    "name": "Nepali vowels · o · stroke 7",
+    "glyph": "ओ",
+    "path": "M 309.0 119.2 L 415.8 119.2",
+    "start": {
+      "x": 309.0,
+      "y": 119.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 1,
+    "name": "Nepali vowels · au · stroke 1",
+    "glyph": "औ",
+    "path": "M 187.9 180.4 L 193.3 193.2 L 200.8 207.4 L 208.4 218.3 L 215.9 225.7 L 223.2 230.3 L 230.8 233.0 L 242.6 234.4 L 252.3 233.4 L 259.9 230.7 L 267.5 225.1 L 272.2 217.1 L 273.9 207.8 L 271.3 183.8 L 269.0 181.0 L 260.0 176.1 L 256.0 168.2",
+    "start": {
+      "x": 187.9,
+      "y": 180.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 2,
+    "name": "Nepali vowels · au · stroke 2",
+    "glyph": "औ",
+    "path": "M 213.4 119.7 L 229.6 115.1 L 242.1 114.3 L 250.6 115.1 L 260.7 119.3 L 264.6 122.9 L 267.7 128.2 L 269.7 137.5 L 269.7 143.1 L 268.2 150.8 L 264.2 158.1 L 254.7 168.3 L 233.3 171.1",
+    "start": {
+      "x": 213.4,
+      "y": 119.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 3,
+    "name": "Nepali vowels · au · stroke 3",
+    "glyph": "औ",
+    "path": "M 270.9 182.0 L 323.0 180.3",
+    "start": {
+      "x": 270.9,
+      "y": 182.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 4,
+    "name": "Nepali vowels · au · stroke 4",
+    "glyph": "औ",
+    "path": "M 323.0 50.7 L 340.3 50.0 L 348.8 50.9 L 355.7 53.1 L 361.8 57.1 L 369.6 67.2 L 376.2 79.3 L 378.8 85.3 L 380.5 96.4 L 378.4 97.5 L 370.2 94.7 L 358.5 85.6 L 350.0 82.1 L 338.3 80.1 L 323.0 81.8",
+    "start": {
+      "x": 323.0,
+      "y": 50.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 5,
+    "name": "Nepali vowels · au · stroke 5",
+    "glyph": "औ",
+    "path": "M 323.0 116.4 L 323.0 250.0",
+    "start": {
+      "x": 323.0,
+      "y": 116.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-6",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 6,
+    "name": "Nepali vowels · au · stroke 6",
+    "glyph": "औ",
+    "path": "M 385.6 116.4 L 385.6 250.0",
+    "start": {
+      "x": 385.6,
+      "y": 116.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-au-7",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-au",
+    "step": 7,
+    "name": "Nepali vowels · au · stroke 7",
+    "glyph": "औ",
+    "path": "M 304.2 116.4 L 412.1 116.4",
+    "start": {
+      "x": 304.2,
+      "y": 116.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-am-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-am",
+    "step": 1,
+    "name": "Nepali vowels · am · stroke 1",
+    "glyph": "अं",
+    "path": "M 188.0 128.6 L 182.4 141.4 L 181.9 146.4 L 199.3 182.4 L 209.7 197.4 L 218.7 206.8 L 230.2 214.7 L 242.4 219.0 L 260.3 221.0 L 276.5 218.8 L 287.5 213.8 L 295.8 206.6 L 301.0 198.0 L 303.9 183.5 L 299.4 146.6",
+    "start": {
+      "x": 188.0,
+      "y": 128.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-am-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-am",
+    "step": 2,
+    "name": "Nepali vowels · am · stroke 2",
+    "glyph": "अं",
+    "path": "M 211.7 73.7 L 216.6 59.8 L 219.2 57.1 L 233.1 52.4 L 249.9 50.0 L 262.0 50.0 L 277.1 52.7 L 286.9 58.3 L 293.6 66.2 L 296.1 72.5 L 298.4 87.0 L 296.1 101.4 L 291.5 110.7 L 276.2 126.9 L 245.9 131.1",
+    "start": {
+      "x": 211.7,
+      "y": 73.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-am-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-am",
+    "step": 3,
+    "name": "Nepali vowels · am · stroke 3",
+    "glyph": "अं",
+    "path": "M 278.1 126.7 L 284.6 138.7 L 297.6 145.3 L 336.6 146.0 L 374.2 143.6",
+    "start": {
+      "x": 278.1,
+      "y": 126.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-am-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-am",
+    "step": 4,
+    "name": "Nepali vowels · am · stroke 4",
+    "glyph": "अं",
+    "path": "M 374.2 55.5 L 374.2 250.0",
+    "start": {
+      "x": 374.2,
+      "y": 55.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-am-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-am",
+    "step": 5,
+    "name": "Nepali vowels · am · stroke 5",
+    "glyph": "अं",
+    "path": "M 341.2 55.5 L 418.1 55.5",
+    "start": {
+      "x": 341.2,
+      "y": 55.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 1,
+    "name": "Nepali vowels · aha · stroke 1",
+    "glyph": "अः",
+    "path": "M 144.8 146.8 L 155.8 172.2 L 164.4 187.7 L 174.4 202.0 L 187.9 215.1 L 201.6 222.3 L 215.3 225.3 L 226.6 226.3 L 247.5 222.5 L 261.1 213.9 L 266.2 207.4 L 270.1 197.8 L 271.6 184.7 L 267.3 151.7 L 264.3 148.1 L 251.7 141.5 L 246.7 131.6 L 244.4 130.0 L 211.8 133.7",
+    "start": {
+      "x": 144.8,
+      "y": 146.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 2,
+    "name": "Nepali vowels · aha · stroke 2",
+    "glyph": "अः",
+    "path": "M 182.4 57.7 L 202.8 51.6 L 228.4 50.0 L 245.7 53.4 L 252.3 57.2 L 258.6 63.1 L 262.6 70.3 L 265.0 80.4 L 266.0 88.2 L 264.4 98.9 L 259.6 111.4 L 249.1 122.3 L 245.0 129.1",
+    "start": {
+      "x": 182.4,
+      "y": 57.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 3,
+    "name": "Nepali vowels · aha · stroke 3",
+    "glyph": "अः",
+    "path": "M 267.0 149.7 L 344.1 147.2",
+    "start": {
+      "x": 267.0,
+      "y": 149.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 4,
+    "name": "Nepali vowels · aha · stroke 4",
+    "glyph": "अः",
+    "path": "M 418.6 125.1 L 434.0 125.1",
+    "start": {
+      "x": 418.6,
+      "y": 125.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 5,
+    "name": "Nepali vowels · aha · stroke 5",
+    "glyph": "अः",
+    "path": "M 418.6 214.5 L 434.0 214.5",
+    "start": {
+      "x": 418.6,
+      "y": 214.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-6",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 6,
+    "name": "Nepali vowels · aha · stroke 6",
+    "glyph": "अः",
+    "path": "M 344.1 53.0 L 344.1 250.0",
+    "start": {
+      "x": 344.1,
+      "y": 53.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-vowels-aha-7",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "vowels",
+    "item": "vowels-aha",
+    "step": 7,
+    "name": "Nepali vowels · aha · stroke 7",
+    "glyph": "अः",
+    "path": "M 316.3 53.0 L 455.2 53.0",
+    "start": {
+      "x": 316.3,
+      "y": 53.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ka-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ka",
+    "step": 1,
+    "name": "Nepali consonants · ka · stroke 1",
+    "glyph": "क",
+    "path": "M 268.1 109.3 L 247.4 108.0 L 229.8 109.5 L 218.3 112.7 L 205.0 120.5 L 196.8 129.3 L 191.2 142.6 L 189.3 157.1 L 192.3 175.9 L 196.3 184.9 L 203.8 193.8 L 212.9 199.9 L 227.4 204.6 L 241.3 206.1 L 257.6 204.6 L 268.5 201.5 L 284.9 192.9 L 309.1 191.0",
+    "start": {
+      "x": 268.1,
+      "y": 109.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ka-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ka",
+    "step": 2,
+    "name": "Nepali consonants · ka · stroke 2",
+    "glyph": "क",
+    "path": "M 309.1 143.8 L 347.8 133.6 L 368.4 131.1 L 379.9 132.8 L 386.5 135.5 L 398.0 145.6 L 402.2 154.1 L 404.8 166.2 L 405.8 176.5 L 404.2 191.6 L 399.2 208.5 L 387.5 228.5",
+    "start": {
+      "x": 309.1,
+      "y": 143.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ka-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ka",
+    "step": 3,
+    "name": "Nepali consonants · ka · stroke 3",
+    "glyph": "क",
+    "path": "M 309.1 50.0 L 309.1 250.0",
+    "start": {
+      "x": 309.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ka-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ka",
+    "step": 4,
+    "name": "Nepali consonants · ka · stroke 4",
+    "glyph": "क",
+    "path": "M 170.8 50.0 L 429.2 50.0",
+    "start": {
+      "x": 170.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-kha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-kha",
+    "step": 1,
+    "name": "Nepali consonants · kha · stroke 1",
+    "glyph": "ख",
+    "path": "M 239.2 50.0 L 241.6 98.4 L 238.9 119.0 L 233.9 132.9 L 227.5 142.6 L 222.8 146.6 L 194.2 153.7 L 191.2 156.3 L 196.6 182.5 L 203.9 193.4 L 217.4 207.9 L 239.2 225.2 L 260.4 236.0 L 277.3 241.8 L 301.5 246.1 L 327.5 246.7 L 347.5 244.6 L 398.9 235.8",
+    "start": {
+      "x": 239.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-kha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-kha",
+    "step": 2,
+    "name": "Nepali consonants · kha · stroke 2",
+    "glyph": "ख",
+    "path": "M 359.8 105.1 L 343.3 103.9 L 328.1 105.3 L 314.8 109.4 L 305.1 116.0 L 298.6 124.4 L 294.6 135.9 L 293.4 147.4 L 296.2 162.6 L 300.3 171.6 L 307.0 178.7 L 318.5 185.3 L 327.5 187.8 L 339.6 189.2 L 357.2 188.1 L 398.9 181.3",
+    "start": {
+      "x": 359.8,
+      "y": 105.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-kha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-kha",
+    "step": 3,
+    "name": "Nepali consonants · kha · stroke 3",
+    "glyph": "ख",
+    "path": "M 398.9 50.0 L 398.9 250.0",
+    "start": {
+      "x": 398.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-kha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-kha",
+    "step": 4,
+    "name": "Nepali consonants · kha · stroke 4",
+    "glyph": "ख",
+    "path": "M 162.0 50.0 L 438.0 50.0",
+    "start": {
+      "x": 162.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ga-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ga",
+    "step": 1,
+    "name": "Nepali consonants · ga · stroke 1",
+    "glyph": "ग",
+    "path": "M 255.8 50.0 L 255.8 144.4 L 254.4 148.0 L 246.5 156.7",
+    "start": {
+      "x": 255.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ga-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ga",
+    "step": 2,
+    "name": "Nepali consonants · ga · stroke 2",
+    "glyph": "ग",
+    "path": "M 352.6 50.0 L 352.6 250.0",
+    "start": {
+      "x": 352.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ga-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ga",
+    "step": 3,
+    "name": "Nepali consonants · ga · stroke 3",
+    "glyph": "ग",
+    "path": "M 208.3 50.0 L 391.7 50.0",
+    "start": {
+      "x": 208.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-gha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-gha",
+    "step": 1,
+    "name": "Nepali consonants · gha · stroke 1",
+    "glyph": "घ",
+    "path": "M 226.5 50.0 L 224.1 86.9 L 226.5 99.6 L 229.9 106.9 L 240.1 117.3 L 245.5 126.1 L 248.8 127.1 L 288.2 123.5 L 302.7 111.7",
+    "start": {
+      "x": 226.5,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-gha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-gha",
+    "step": 2,
+    "name": "Nepali consonants · gha · stroke 2",
+    "glyph": "घ",
+    "path": "M 246.3 127.5 L 234.3 148.0 L 231.1 163.2 L 234.7 183.7 L 239.5 191.6 L 245.2 197.0 L 253.1 201.8 L 265.2 206.0 L 291.8 208.5 L 313.6 205.5 L 357.5 195.8",
+    "start": {
+      "x": 246.3,
+      "y": 127.5
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-gha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-gha",
+    "step": 3,
+    "name": "Nepali consonants · gha · stroke 3",
+    "glyph": "घ",
+    "path": "M 357.5 50.0 L 357.5 250.0",
+    "start": {
+      "x": 357.5,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-gha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-gha",
+    "step": 4,
+    "name": "Nepali consonants · gha · stroke 4",
+    "glyph": "घ",
+    "path": "M 203.2 50.0 L 396.8 50.0",
+    "start": {
+      "x": 203.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nga-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nga",
+    "step": 1,
+    "name": "Nepali consonants · nga · stroke 1",
+    "glyph": "ङ",
+    "path": "M 329.8 50.0 L 329.8 102.3 L 327.9 106.1 L 272.6 107.1 L 250.2 110.0 L 242.2 113.4 L 235.9 119.3 L 232.9 125.4 L 231.2 138.1 L 236.4 157.0 L 245.9 167.9 L 252.0 172.1 L 261.1 174.0 L 292.7 170.4 L 305.5 170.4 L 323.1 173.8 L 332.8 179.5 L 340.5 189.2 L 344.4 206.8 L 342.0 223.3 L 336.3 234.2 L 325.5 242.6 L 312.2 247.4 L 289.7 250.0 L 269.6 248.4 L 242.2 240.1 L 228.3 232.6 L 208.6 218.3",
+    "start": {
+      "x": 329.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nga-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nga",
+    "step": 2,
+    "name": "Nepali consonants · nga · stroke 2",
+    "glyph": "ङ",
+    "path": "M 380.9 147.8 L 396.6 147.8",
+    "start": {
+      "x": 380.9,
+      "y": 147.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nga-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nga",
+    "step": 3,
+    "name": "Nepali consonants · nga · stroke 3",
+    "glyph": "ङ",
+    "path": "M 191.5 50.0 L 408.5 50.0",
+    "start": {
+      "x": 191.5,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-cha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-cha",
+    "step": 1,
+    "name": "Nepali consonants · cha · stroke 1",
+    "glyph": "च",
+    "path": "M 208.3 112.9 L 259.8 112.9 L 267.5 115.1 L 285.8 112.9 L 304.5 112.9 L 309.4 111.3 L 320.9 102.0",
+    "start": {
+      "x": 208.3,
+      "y": 112.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-cha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-cha",
+    "step": 2,
+    "name": "Nepali consonants · cha · stroke 2",
+    "glyph": "च",
+    "path": "M 264.8 115.6 L 257.6 134.1 L 250.4 147.4 L 247.0 163.8 L 250.3 183.1 L 259.2 196.4 L 267.6 202.8 L 276.7 206.7 L 300.3 209.8 L 320.9 206.7 L 365.4 195.2",
+    "start": {
+      "x": 264.8,
+      "y": 115.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-cha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-cha",
+    "step": 3,
+    "name": "Nepali consonants · cha · stroke 3",
+    "glyph": "च",
+    "path": "M 365.4 50.0 L 365.4 250.0",
+    "start": {
+      "x": 365.4,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-cha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-cha",
+    "step": 4,
+    "name": "Nepali consonants · cha · stroke 4",
+    "glyph": "च",
+    "path": "M 195.3 50.0 L 404.7 50.0",
+    "start": {
+      "x": 195.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-chha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-chha",
+    "step": 1,
+    "name": "Nepali consonants · chha · stroke 1",
+    "glyph": "छ",
+    "path": "M 261.9 101.3 L 236.5 100.5 L 217.6 105.2 L 209.7 110.5 L 205.0 116.3 L 201.7 124.8 L 200.6 133.3 L 203.0 145.4 L 206.6 154.0 L 213.4 161.0 L 224.2 168.1 L 229.1 173.8 L 232.6 174.7 L 266.8 171.2",
+    "start": {
+      "x": 261.9,
+      "y": 101.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-chha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-chha",
+    "step": 2,
+    "name": "Nepali consonants · chha · stroke 2",
+    "glyph": "छ",
+    "path": "M 229.9 175.4 L 221.3 196.5 L 219.8 212.9 L 221.8 222.6 L 225.4 229.9 L 232.8 237.6 L 240.1 242.2 L 260.8 248.5 L 276.6 250.0 L 300.3 249.4 L 327.7 243.4 L 350.8 231.9 L 365.3 220.2 L 375.5 208.1 L 382.4 197.1 L 389.6 177.7 L 392.7 150.9 L 389.1 127.2 L 381.6 112.6 L 372.0 104.6 L 349.6 97.7 L 330.7 102.1 L 321.0 107.8 L 313.3 119.3 L 310.6 133.3 L 312.4 147.9 L 317.3 158.2 L 326.4 167.3 L 343.3 176.0",
+    "start": {
+      "x": 229.9,
+      "y": 175.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-chha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-chha",
+    "step": 3,
+    "name": "Nepali consonants · chha · stroke 3",
+    "glyph": "छ",
+    "path": "M 182.7 50.0 L 417.3 50.0",
+    "start": {
+      "x": 182.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ja-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ja",
+    "step": 1,
+    "name": "Nepali consonants · ja · stroke 1",
+    "glyph": "ज",
+    "path": "M 190.9 124.6 L 210.6 169.2 L 220.1 184.9 L 230.4 198.3 L 240.1 207.7 L 250.4 214.5 L 260.7 217.9 L 277.6 219.5 L 293.3 216.6 L 304.2 209.8 L 310.5 199.5 L 313.4 186.2 L 312.3 172.8 L 309.1 160.7 L 305.1 152.3 L 292.0 134.7 L 286.8 120.1 L 287.5 116.3 L 290.9 114.8 L 384.7 115.4",
+    "start": {
+      "x": 190.9,
+      "y": 124.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ja-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ja",
+    "step": 2,
+    "name": "Nepali consonants · ja · stroke 2",
+    "glyph": "ज",
+    "path": "M 384.7 50.0 L 384.7 250.0",
+    "start": {
+      "x": 384.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ja-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ja",
+    "step": 3,
+    "name": "Nepali consonants · ja · stroke 3",
+    "glyph": "ज",
+    "path": "M 175.6 50.0 L 424.4 50.0",
+    "start": {
+      "x": 175.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-jha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-jha",
+    "step": 1,
+    "name": "Nepali consonants · jha · stroke 1",
+    "glyph": "झ",
+    "path": "M 293.3 50.0 L 293.3 91.9 L 291.8 94.7 L 247.0 95.3 L 235.0 96.4 L 227.3 98.5 L 220.8 102.6 L 216.9 108.7 L 215.2 117.4 L 218.3 131.9 L 224.4 140.5 L 230.7 146.3 L 237.9 148.2 L 270.6 145.1 L 289.4 147.5 L 302.4 151.4 L 307.7 150.2 L 339.0 150.6 L 369.1 147.8",
+    "start": {
+      "x": 293.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-jha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-jha",
+    "step": 2,
+    "name": "Nepali consonants · jha · stroke 2",
+    "glyph": "झ",
+    "path": "M 216.7 196.4 L 231.1 207.2 L 244.4 210.0 L 269.7 208.2 L 288.9 202.8 L 298.0 196.1 L 303.3 186.8 L 305.3 175.7 L 303.4 152.2",
+    "start": {
+      "x": 216.7,
+      "y": 196.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-jha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-jha",
+    "step": 3,
+    "name": "Nepali consonants · jha · stroke 3",
+    "glyph": "झ",
+    "path": "M 245.9 210.9 L 250.6 226.7 L 271.7 250.0",
+    "start": {
+      "x": 245.9,
+      "y": 210.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-jha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-jha",
+    "step": 4,
+    "name": "Nepali consonants · jha · stroke 4",
+    "glyph": "झ",
+    "path": "M 369.3 50.0 L 368.9 207.9",
+    "start": {
+      "x": 369.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-jha-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-jha",
+    "step": 5,
+    "name": "Nepali consonants · jha · stroke 5",
+    "glyph": "झ",
+    "path": "M 199.1 50.0 L 400.9 50.0",
+    "start": {
+      "x": 199.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nya-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nya",
+    "step": 1,
+    "name": "Nepali consonants · nya · stroke 1",
+    "glyph": "ञ",
+    "path": "M 190.9 146.4 L 202.5 166.8 L 214.7 182.5 L 225.6 192.2 L 240.1 200.3 L 252.2 204.0 L 271.6 206.0 L 290.9 203.6 L 307.3 196.4 L 318.3 184.9 L 323.7 169.8 L 324.9 158.5 L 323.3 146.2 L 317.1 131.1 L 306.1 121.6 L 291.5 116.3 L 272.8 114.8 L 249.7 118.0",
+    "start": {
+      "x": 190.9,
+      "y": 146.4
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nya-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nya",
+    "step": 2,
+    "name": "Nepali consonants · nya · stroke 2",
+    "glyph": "ञ",
+    "path": "M 325.1 161.3 L 384.7 158.3",
+    "start": {
+      "x": 325.1,
+      "y": 161.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nya-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nya",
+    "step": 3,
+    "name": "Nepali consonants · nya · stroke 3",
+    "glyph": "ञ",
+    "path": "M 384.7 50.0 L 384.7 250.0",
+    "start": {
+      "x": 384.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nya-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nya",
+    "step": 4,
+    "name": "Nepali consonants · nya · stroke 4",
+    "glyph": "ञ",
+    "path": "M 175.6 50.0 L 424.4 50.0",
+    "start": {
+      "x": 175.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-tta-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-tta",
+    "step": 1,
+    "name": "Nepali consonants · tta · stroke 1",
+    "glyph": "ट",
+    "path": "M 336.2 50.0 L 335.2 118.6 L 331.9 120.4 L 304.6 121.1 L 282.1 124.8 L 268.7 129.8 L 256.5 137.2 L 247.3 146.7 L 240.3 161.2 L 237.1 181.3 L 238.7 200.2 L 243.3 214.7 L 251.7 227.5 L 266.3 239.4 L 284.5 246.9 L 308.8 250.0 L 326.4 248.5 L 344.1 244.1 L 364.7 234.0",
+    "start": {
+      "x": 336.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-tta-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-tta",
+    "step": 2,
+    "name": "Nepali consonants · tta · stroke 2",
+    "glyph": "ट",
+    "path": "M 218.5 50.0 L 381.5 50.0",
+    "start": {
+      "x": 218.5,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ttha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ttha",
+    "step": 1,
+    "name": "Nepali consonants · ttha · stroke 1",
+    "glyph": "ठ",
+    "path": "M 314.3 50.0 L 314.8 120.4 L 318.5 124.4 L 330.1 127.3 L 342.2 134.7 L 355.6 147.3 L 362.0 155.8 L 368.4 170.4 L 371.4 188.6 L 370.3 204.4 L 367.8 214.1 L 361.8 225.7 L 353.2 234.5 L 343.5 240.9 L 329.5 246.3 L 311.9 249.4 L 292.4 250.0 L 267.5 246.4 L 254.1 241.4 L 244.4 235.2 L 235.5 226.9 L 229.3 217.8 L 225.5 208.7 L 221.9 185.6 L 224.5 168.5 L 228.5 157.6 L 234.3 149.1 L 241.9 141.5 L 258.4 131.8 L 279.6 125.7 L 310.0 123.5 L 314.3 121.6",
+    "start": {
+      "x": 314.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ttha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ttha",
+    "step": 2,
+    "name": "Nepali consonants · ttha · stroke 2",
+    "glyph": "ठ",
+    "path": "M 204.0 50.0 L 396.0 50.0",
+    "start": {
+      "x": 204.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-dda-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-dda",
+    "step": 1,
+    "name": "Nepali consonants · dda · stroke 1",
+    "glyph": "ड",
+    "path": "M 350.2 50.0 L 350.2 102.3 L 348.3 106.1 L 293.0 107.1 L 270.5 110.0 L 262.6 113.4 L 256.3 119.3 L 253.3 125.4 L 251.5 138.1 L 256.7 157.0 L 266.3 167.9 L 272.3 172.1 L 281.5 174.0 L 313.1 170.4 L 325.8 170.4 L 343.5 173.8 L 353.2 179.5 L 360.9 189.2 L 364.7 206.8 L 362.4 223.3 L 356.7 234.2 L 345.9 242.6 L 332.5 247.4 L 310.0 250.0 L 290.0 248.4 L 262.6 240.1 L 248.6 232.6 L 229.0 218.3",
+    "start": {
+      "x": 350.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-dda-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-dda",
+    "step": 2,
+    "name": "Nepali consonants · dda · stroke 2",
+    "glyph": "ड",
+    "path": "M 211.9 50.0 L 388.1 50.0",
+    "start": {
+      "x": 211.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ddha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ddha",
+    "step": 1,
+    "name": "Nepali consonants · ddha · stroke 1",
+    "glyph": "ढ",
+    "path": "M 340.1 50.0 L 340.1 107.1 L 338.2 111.0 L 298.2 112.6 L 282.4 114.8 L 258.1 122.9 L 247.1 129.9 L 237.3 140.0 L 231.0 152.1 L 227.9 163.7 L 226.4 181.9 L 228.1 195.9 L 231.2 207.4 L 236.6 218.4 L 244.1 228.1 L 255.0 237.2 L 268.4 244.2 L 280.5 247.9 L 306.1 250.0 L 330.4 248.3 L 345.6 244.1 L 357.8 237.0 L 367.5 223.9 L 370.5 209.3 L 368.8 194.1 L 363.5 183.1 L 352.3 174.9 L 337.1 172.2 L 318.2 174.0 L 310.3 177.3 L 304.4 181.9 L 298.4 191.0 L 295.1 206.2 L 302.0 249.3",
+    "start": {
+      "x": 340.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ddha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ddha",
+    "step": 2,
+    "name": "Nepali consonants · ddha · stroke 2",
+    "glyph": "ढ",
+    "path": "M 207.9 50.0 L 392.1 50.0",
+    "start": {
+      "x": 207.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nna-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nna",
+    "step": 1,
+    "name": "Nepali consonants · nna · stroke 1",
+    "glyph": "ण",
+    "path": "M 209.2 50.0 L 209.2 133.5 L 211.3 157.7 L 215.1 172.2 L 221.1 182.5 L 230.4 190.5 L 238.3 194.0 L 255.8 196.4 L 272.2 195.0 L 284.9 190.1 L 291.9 184.3 L 298.9 172.2 L 303.6 145.0 L 303.6 50.0",
+    "start": {
+      "x": 209.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nna-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nna",
+    "step": 2,
+    "name": "Nepali consonants · nna · stroke 2",
+    "glyph": "ण",
+    "path": "M 381.7 50.0 L 381.7 250.0",
+    "start": {
+      "x": 381.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-nna-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-nna",
+    "step": 3,
+    "name": "Nepali consonants · nna · stroke 3",
+    "glyph": "ण",
+    "path": "M 179.3 50.0 L 420.7 50.0",
+    "start": {
+      "x": 179.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ta-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ta",
+    "step": 1,
+    "name": "Nepali consonants · ta · stroke 1",
+    "glyph": "त",
+    "path": "M 353.9 131.1 L 284.3 131.1 L 261.9 133.7 L 249.8 137.5 L 240.7 142.5 L 234.4 148.0 L 229.8 155.3 L 227.1 163.2 L 225.6 177.7 L 228.7 198.3 L 234.2 211.6 L 244.7 227.3 L 262.5 247.2 L 266.1 249.0 L 278.8 249.7",
+    "start": {
+      "x": 353.9,
+      "y": 131.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ta-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ta",
+    "step": 2,
+    "name": "Nepali consonants · ta · stroke 2",
+    "glyph": "त",
+    "path": "M 353.9 50.0 L 353.9 250.0",
+    "start": {
+      "x": 353.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ta-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ta",
+    "step": 3,
+    "name": "Nepali consonants · ta · stroke 3",
+    "glyph": "त",
+    "path": "M 207.1 50.0 L 392.9 50.0",
+    "start": {
+      "x": 207.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-tha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-tha",
+    "step": 1,
+    "name": "Nepali consonants · tha · stroke 1",
+    "glyph": "थ",
+    "path": "M 227.0 108.8 L 214.9 99.8 L 210.7 91.5 L 208.4 78.4 L 210.5 67.2 L 213.4 61.3 L 222.5 53.5 L 237.3 50.0 L 253.9 50.9 L 267.5 56.6 L 275.6 65.4 L 280.8 79.0 L 282.4 95.6 L 278.8 114.0 L 271.5 127.0 L 260.4 137.1 L 249.1 143.6 L 223.0 152.6 L 219.0 155.6 L 217.8 160.6 L 221.9 175.6 L 230.2 186.3 L 237.9 193.4 L 250.3 200.7 L 265.1 204.9 L 279.9 206.4 L 300.7 205.0 L 353.4 192.2",
+    "start": {
+      "x": 227.0,
+      "y": 108.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-tha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-tha",
+    "step": 2,
+    "name": "Nepali consonants · tha · stroke 2",
+    "glyph": "थ",
+    "path": "M 353.4 54.1 L 353.4 250.0",
+    "start": {
+      "x": 353.4,
+      "y": 54.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-tha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-tha",
+    "step": 3,
+    "name": "Nepali consonants · tha · stroke 3",
+    "glyph": "थ",
+    "path": "M 325.3 54.1 L 391.6 54.1",
+    "start": {
+      "x": 325.3,
+      "y": 54.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-da-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-da",
+    "step": 1,
+    "name": "Nepali consonants · da · stroke 1",
+    "glyph": "द",
+    "path": "M 340.9 50.0 L 340.9 101.3 L 339.6 104.4 L 336.5 105.7 L 307.0 105.7 L 285.2 107.7 L 273.0 110.7 L 263.5 114.7 L 252.9 122.1 L 245.8 131.9 L 242.7 140.8 L 241.2 156.4 L 243.5 172.0 L 248.3 183.1 L 255.2 191.4 L 266.9 199.7 L 281.9 205.3 L 298.1 207.7 L 324.2 207.7 L 333.5 204.7 L 336.9 205.3 L 339.4 209.3 L 342.4 224.9 L 353.4 250.0",
+    "start": {
+      "x": 340.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-da-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-da",
+    "step": 2,
+    "name": "Nepali consonants · da · stroke 2",
+    "glyph": "द",
+    "path": "M 221.4 50.0 L 378.6 50.0",
+    "start": {
+      "x": 221.4,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-dha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-dha",
+    "step": 1,
+    "name": "Nepali consonants · dha · stroke 1",
+    "glyph": "ध",
+    "path": "M 276.5 93.7 L 280.1 78.4 L 278.0 65.4 L 273.6 57.7 L 264.9 52.1 L 251.9 50.0 L 232.3 52.1 L 222.2 57.8 L 217.1 63.6 L 213.0 71.3 L 210.4 86.7 L 213.5 104.5 L 219.5 115.8 L 235.1 130.1 L 240.0 137.7 L 244.0 139.1 L 282.6 136.7",
+    "start": {
+      "x": 276.5,
+      "y": 93.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-dha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-dha",
+    "step": 2,
+    "name": "Nepali consonants · dha · stroke 2",
+    "glyph": "ध",
+    "path": "M 241.3 139.7 L 230.7 159.0 L 228.1 173.9 L 232.7 192.2 L 237.1 198.1 L 244.1 203.7 L 252.4 207.8 L 266.1 211.6 L 287.4 213.0 L 308.7 209.8 L 325.9 202.6 L 350.8 200.5",
+    "start": {
+      "x": 241.3,
+      "y": 139.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-dha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-dha",
+    "step": 3,
+    "name": "Nepali consonants · dha · stroke 3",
+    "glyph": "ध",
+    "path": "M 350.8 54.1 L 350.8 250.0",
+    "start": {
+      "x": 350.8,
+      "y": 54.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-dha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-dha",
+    "step": 4,
+    "name": "Nepali consonants · dha · stroke 4",
+    "glyph": "ध",
+    "path": "M 327.4 54.1 L 389.6 54.1",
+    "start": {
+      "x": 327.4,
+      "y": 54.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-na-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-na",
+    "step": 1,
+    "name": "Nepali consonants · na · stroke 1",
+    "glyph": "न",
+    "path": "M 246.3 153.6 L 254.9 144.4 L 259.2 142.0 L 351.1 142.0",
+    "start": {
+      "x": 246.3,
+      "y": 153.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-na-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-na",
+    "step": 2,
+    "name": "Nepali consonants · na · stroke 2",
+    "glyph": "न",
+    "path": "M 351.1 50.0 L 351.1 250.0",
+    "start": {
+      "x": 351.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-na-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-na",
+    "step": 3,
+    "name": "Nepali consonants · na · stroke 3",
+    "glyph": "न",
+    "path": "M 209.8 50.0 L 390.2 50.0",
+    "start": {
+      "x": 209.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pa-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pa",
+    "step": 1,
+    "name": "Nepali consonants · pa · stroke 1",
+    "glyph": "प",
+    "path": "M 237.1 50.0 L 237.1 129.9 L 238.8 148.6 L 243.4 165.6 L 250.4 176.5 L 258.2 183.3 L 267.3 187.6 L 288.5 191.0 L 309.7 188.4 L 327.2 181.0 L 352.6 178.9",
+    "start": {
+      "x": 237.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pa-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pa",
+    "step": 2,
+    "name": "Nepali consonants · pa · stroke 2",
+    "glyph": "प",
+    "path": "M 352.6 50.0 L 352.6 250.0",
+    "start": {
+      "x": 352.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pa-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pa",
+    "step": 3,
+    "name": "Nepali consonants · pa · stroke 3",
+    "glyph": "प",
+    "path": "M 207.1 50.0 L 392.9 50.0",
+    "start": {
+      "x": 207.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pha",
+    "step": 1,
+    "name": "Nepali consonants · pha · stroke 1",
+    "glyph": "फ",
+    "path": "M 200.2 50.0 L 201.4 144.4 L 204.5 161.3 L 211.9 176.5 L 218.9 183.3 L 225.6 187.0 L 247.4 191.0 L 267.9 188.4 L 309.1 179.5",
+    "start": {
+      "x": 200.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pha",
+    "step": 2,
+    "name": "Nepali consonants · pha · stroke 2",
+    "glyph": "फ",
+    "path": "M 309.1 143.2 L 349.0 133.1 L 369.6 131.1 L 386.5 135.4 L 398.0 145.6 L 402.8 155.9 L 404.8 166.2 L 405.8 176.5 L 404.2 191.6 L 399.2 208.5 L 387.0 228.6",
+    "start": {
+      "x": 309.1,
+      "y": 143.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pha",
+    "step": 3,
+    "name": "Nepali consonants · pha · stroke 3",
+    "glyph": "फ",
+    "path": "M 309.1 50.0 L 309.1 250.0",
+    "start": {
+      "x": 309.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-pha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-pha",
+    "step": 4,
+    "name": "Nepali consonants · pha · stroke 4",
+    "glyph": "फ",
+    "path": "M 170.2 50.0 L 429.8 50.0",
+    "start": {
+      "x": 170.2,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ba-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ba",
+    "step": 1,
+    "name": "Nepali consonants · ba · stroke 1",
+    "glyph": "ब",
+    "path": "M 262.6 113.9 L 269.5 129.3 L 314.0 186.8 L 317.9 197.0 L 316.8 201.9 L 313.6 204.8 L 300.9 207.5 L 279.7 208.5 L 266.4 206.9 L 250.7 201.8 L 241.0 195.4 L 232.9 186.2 L 228.3 175.9 L 225.3 157.7 L 226.3 148.0 L 232.1 130.5 L 238.0 122.6 L 244.0 118.0 L 259.9 114.4 L 266.5 108.7 L 271.3 107.2 L 295.5 105.7 L 313.8 107.5",
+    "start": {
+      "x": 262.6,
+      "y": 113.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ba-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ba",
+    "step": 2,
+    "name": "Nepali consonants · ba · stroke 2",
+    "glyph": "ब",
+    "path": "M 353.9 50.0 L 353.9 250.0",
+    "start": {
+      "x": 353.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ba-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ba",
+    "step": 3,
+    "name": "Nepali consonants · ba · stroke 3",
+    "glyph": "ब",
+    "path": "M 206.8 50.0 L 393.2 50.0",
+    "start": {
+      "x": 206.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-bha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-bha",
+    "step": 1,
+    "name": "Nepali consonants · bha · stroke 1",
+    "glyph": "भ",
+    "path": "M 225.7 111.9 L 207.5 104.9 L 198.7 96.3 L 194.4 79.7 L 196.3 67.3 L 202.1 57.8 L 212.8 51.8 L 229.4 50.0 L 243.0 52.0 L 248.9 54.5 L 256.3 60.8 L 260.7 67.9 L 264.3 78.6 L 267.3 105.2 L 267.5 160.9",
+    "start": {
+      "x": 225.7,
+      "y": 111.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-bha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-bha",
+    "step": 2,
+    "name": "Nepali consonants · bha · stroke 2",
+    "glyph": "भ",
+    "path": "M 258.2 171.0 L 265.0 163.6 L 270.1 160.9 L 367.4 160.9",
+    "start": {
+      "x": 258.2,
+      "y": 171.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-bha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-bha",
+    "step": 3,
+    "name": "Nepali consonants · bha · stroke 3",
+    "glyph": "भ",
+    "path": "M 367.4 54.3 L 367.4 250.0",
+    "start": {
+      "x": 367.4,
+      "y": 54.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-bha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-bha",
+    "step": 4,
+    "name": "Nepali consonants · bha · stroke 4",
+    "glyph": "भ",
+    "path": "M 319.1 54.3 L 405.6 54.3",
+    "start": {
+      "x": 319.1,
+      "y": 54.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ma-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ma",
+    "step": 1,
+    "name": "Nepali consonants · ma · stroke 1",
+    "glyph": "म",
+    "path": "M 248.9 50.0 L 248.9 156.1 L 247.0 161.7 L 240.8 169.1",
+    "start": {
+      "x": 248.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ma-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ma",
+    "step": 2,
+    "name": "Nepali consonants · ma · stroke 2",
+    "glyph": "म",
+    "path": "M 249.1 158.9 L 359.0 158.9",
+    "start": {
+      "x": 249.1,
+      "y": 158.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ma-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ma",
+    "step": 3,
+    "name": "Nepali consonants · ma · stroke 3",
+    "glyph": "म",
+    "path": "M 359.0 50.0 L 359.0 250.0",
+    "start": {
+      "x": 359.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ma-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ma",
+    "step": 4,
+    "name": "Nepali consonants · ma · stroke 4",
+    "glyph": "म",
+    "path": "M 202.0 50.0 L 398.0 50.0",
+    "start": {
+      "x": 202.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ya-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ya",
+    "step": 1,
+    "name": "Nepali consonants · ya · stroke 1",
+    "glyph": "य",
+    "path": "M 263.1 50.0 L 269.8 96.0 L 268.5 110.5 L 265.2 118.4 L 257.6 127.3 L 248.0 133.4 L 231.0 140.0 L 227.7 142.7 L 226.5 147.9 L 229.1 161.3 L 234.3 172.2 L 241.9 182.5 L 251.0 190.9 L 260.7 196.2 L 273.4 199.8 L 287.3 201.3 L 306.7 199.9 L 355.7 188.0",
+    "start": {
+      "x": 263.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ya-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ya",
+    "step": 2,
+    "name": "Nepali consonants · ya · stroke 2",
+    "glyph": "य",
+    "path": "M 355.7 50.0 L 355.7 250.0",
+    "start": {
+      "x": 355.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ya-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ya",
+    "step": 3,
+    "name": "Nepali consonants · ya · stroke 3",
+    "glyph": "य",
+    "path": "M 205.3 50.0 L 394.7 50.0",
+    "start": {
+      "x": 205.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ra-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ra",
+    "step": 1,
+    "name": "Nepali consonants · ra · stroke 1",
+    "glyph": "र",
+    "path": "M 327.6 50.0 L 330.1 96.6 L 327.5 114.4 L 321.1 128.5 L 314.1 137.1 L 300.0 147.9 L 269.6 155.0 L 267.0 157.8 L 267.1 161.0 L 274.8 185.6 L 317.2 230.4 L 338.7 249.7 L 357.7 250.0",
+    "start": {
+      "x": 327.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ra-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ra",
+    "step": 2,
+    "name": "Nepali consonants · ra · stroke 2",
+    "glyph": "र",
+    "path": "M 235.3 50.0 L 364.7 50.0",
+    "start": {
+      "x": 235.3,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-la-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-la",
+    "step": 1,
+    "name": "Nepali consonants · la · stroke 1",
+    "glyph": "ल",
+    "path": "M 302.3 139.8 L 297.3 135.2 L 278.5 124.2 L 266.4 121.2 L 250.1 120.2 L 237.4 122.1 L 223.4 128.7 L 214.5 137.7 L 208.8 148.6 L 205.9 170.4 L 208.5 188.6 L 213.6 201.9 L 222.6 215.2 L 233.1 226.1 L 263.2 249.2",
+    "start": {
+      "x": 302.3,
+      "y": 139.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-la-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-la",
+    "step": 2,
+    "name": "Nepali consonants · la · stroke 2",
+    "glyph": "ल",
+    "path": "M 373.5 120.2 L 340.2 121.8 L 329.3 124.8 L 304.4 139.1 L 301.9 142.4 L 299.2 156.5 L 293.4 173.3",
+    "start": {
+      "x": 373.5,
+      "y": 120.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-la-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-la",
+    "step": 3,
+    "name": "Nepali consonants · la · stroke 3",
+    "glyph": "ल",
+    "path": "M 373.5 50.0 L 373.5 250.0",
+    "start": {
+      "x": 373.5,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-la-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-la",
+    "step": 4,
+    "name": "Nepali consonants · la · stroke 4",
+    "glyph": "ल",
+    "path": "M 187.4 50.0 L 412.6 50.0",
+    "start": {
+      "x": 187.4,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-va-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-va",
+    "step": 1,
+    "name": "Nepali consonants · va · stroke 1",
+    "glyph": "व",
+    "path": "M 310.4 109.3 L 282.5 108.1 L 269.1 109.6 L 254.6 114.3 L 241.9 122.3 L 233.0 134.1 L 229.5 145.0 L 228.0 157.1 L 230.5 174.1 L 234.8 184.3 L 244.3 195.6 L 255.2 202.2 L 267.3 205.7 L 282.5 207.3 L 301.2 205.9 L 351.4 194.0",
+    "start": {
+      "x": 310.4,
+      "y": 109.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-va-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-va",
+    "step": 2,
+    "name": "Nepali consonants · va · stroke 2",
+    "glyph": "व",
+    "path": "M 351.4 50.0 L 351.4 250.0",
+    "start": {
+      "x": 351.4,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-va-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-va",
+    "step": 3,
+    "name": "Nepali consonants · va · stroke 3",
+    "glyph": "व",
+    "path": "M 209.5 50.0 L 390.5 50.0",
+    "start": {
+      "x": 209.5,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sha",
+    "step": 1,
+    "name": "Nepali consonants · sha · stroke 1",
+    "glyph": "श",
+    "path": "M 245.1 117.7 L 230.8 114.2 L 217.8 107.2 L 211.1 99.2 L 208.0 87.9 L 207.6 78.4 L 211.4 64.8 L 220.1 55.8 L 232.0 51.1 L 247.4 50.0 L 262.8 52.3 L 273.5 57.6 L 281.8 66.0 L 287.3 76.1 L 290.7 90.3 L 291.9 109.3 L 289.0 128.2 L 281.4 146.0 L 272.0 158.4 L 253.9 172.9 L 235.1 183.0 L 215.4 183.6 L 198.8 173.9",
+    "start": {
+      "x": 245.1,
+      "y": 117.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sha",
+    "step": 2,
+    "name": "Nepali consonants · sha · stroke 2",
+    "glyph": "श",
+    "path": "M 234.9 184.1 L 241.7 200.5 L 278.1 245.0",
+    "start": {
+      "x": 234.9,
+      "y": 184.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sha",
+    "step": 3,
+    "name": "Nepali consonants · sha · stroke 3",
+    "glyph": "श",
+    "path": "M 362.4 54.1 L 362.4 250.0",
+    "start": {
+      "x": 362.4,
+      "y": 54.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sha",
+    "step": 4,
+    "name": "Nepali consonants · sha · stroke 4",
+    "glyph": "श",
+    "path": "M 329.5 54.1 L 401.2 54.1",
+    "start": {
+      "x": 329.5,
+      "y": 54.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ssha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ssha",
+    "step": 1,
+    "name": "Nepali consonants · ssha · stroke 1",
+    "glyph": "ष",
+    "path": "M 235.6 50.0 L 235.6 132.3 L 237.3 151.1 L 241.9 168.0 L 248.9 178.9 L 255.5 184.9 L 265.2 189.9 L 275.5 192.3 L 291.2 193.4 L 314.2 189.8 L 333.0 182.3 L 354.8 177.7",
+    "start": {
+      "x": 235.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ssha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ssha",
+    "step": 2,
+    "name": "Nepali consonants · ssha · stroke 2",
+    "glyph": "ष",
+    "path": "M 256.1 50.0 L 329.3 159.5 L 354.8 168.6",
+    "start": {
+      "x": 256.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ssha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ssha",
+    "step": 3,
+    "name": "Nepali consonants · ssha · stroke 3",
+    "glyph": "ष",
+    "path": "M 354.8 50.0 L 354.8 250.0",
+    "start": {
+      "x": 354.8,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ssha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ssha",
+    "step": 4,
+    "name": "Nepali consonants · ssha · stroke 4",
+    "glyph": "ष",
+    "path": "M 205.6 50.0 L 394.4 50.0",
+    "start": {
+      "x": 205.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sa-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sa",
+    "step": 1,
+    "name": "Nepali consonants · sa · stroke 1",
+    "glyph": "स",
+    "path": "M 372.6 157.7 L 326.0 160.7 L 297.6 159.2 L 277.6 154.7 L 258.5 146.8 L 219.9 153.2 L 216.7 155.2 L 216.2 162.6 L 221.1 181.9 L 238.1 204.3 L 278.2 246.5 L 281.2 247.8 L 295.8 248.5",
+    "start": {
+      "x": 372.6,
+      "y": 157.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sa-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sa",
+    "step": 2,
+    "name": "Nepali consonants · sa · stroke 2",
+    "glyph": "स",
+    "path": "M 267.9 50.0 L 270.3 103.3 L 260.5 146.0",
+    "start": {
+      "x": 267.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sa-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sa",
+    "step": 3,
+    "name": "Nepali consonants · sa · stroke 3",
+    "glyph": "स",
+    "path": "M 372.6 50.0 L 372.6 250.0",
+    "start": {
+      "x": 372.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-sa-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-sa",
+    "step": 4,
+    "name": "Nepali consonants · sa · stroke 4",
+    "glyph": "स",
+    "path": "M 187.7 50.0 L 412.3 50.0",
+    "start": {
+      "x": 187.7,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ha",
+    "step": 1,
+    "name": "Nepali consonants · ha · stroke 1",
+    "glyph": "ह",
+    "path": "M 318.5 204.0 L 336.2 206.1 L 341.0 202.5 L 346.6 194.7 L 349.1 185.3 L 349.1 175.5 L 346.0 164.2 L 340.6 157.3 L 328.8 150.4 L 319.4 148.2 L 306.6 147.1 L 272.2 151.2 L 267.3 153.3 L 264.1 159.2 L 256.7 168.6 L 253.3 177.9 L 252.0 189.3 L 254.0 202.5 L 256.6 208.9 L 262.8 217.8 L 276.1 229.6 L 297.8 242.0 L 315.5 250.0",
+    "start": {
+      "x": 318.5,
+      "y": 204.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ha",
+    "step": 2,
+    "name": "Nepali consonants · ha · stroke 2",
+    "glyph": "ह",
+    "path": "M 337.6 50.0 L 337.6 92.3 L 335.7 95.7 L 286.0 96.3 L 273.2 97.4 L 263.8 100.2 L 256.7 105.6 L 254.2 109.5 L 252.8 115.4 L 253.7 125.3 L 256.5 134.6 L 267.4 152.0",
+    "start": {
+      "x": 337.6,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-consonants-ha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "consonants",
+    "item": "consonants-ha",
+    "step": 3,
+    "name": "Nepali consonants · ha · stroke 3",
+    "glyph": "ह",
+    "path": "M 230.1 50.0 L 369.9 50.0",
+    "start": {
+      "x": 230.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-ksha-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-ksha",
+    "step": 1,
+    "name": "Nepali joined-letters · ksha · stroke 1",
+    "glyph": "क्ष",
+    "path": "M 360.1 125.8 L 322.4 133.4 L 298.7 134.7 L 269.3 130.0 L 261.5 123.7 L 244.9 123.8 L 242.1 125.7 L 238.1 132.1 L 217.2 146.8 L 208.8 157.9 L 205.4 170.0 L 205.0 181.0 L 207.5 192.6 L 215.1 204.2 L 224.6 210.9 L 238.8 215.5 L 256.1 217.3 L 272.4 216.8 L 278.9 215.0 L 281.7 215.7 L 283.5 218.9 L 285.8 230.5 L 295.8 250.0",
+    "start": {
+      "x": 360.1,
+      "y": 125.8
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-ksha-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-ksha",
+    "step": 2,
+    "name": "Nepali joined-letters · ksha · stroke 2",
+    "glyph": "क्ष",
+    "path": "M 243.4 123.7 L 239.1 115.9 L 227.7 106.8 L 221.3 98.9 L 217.5 88.9 L 216.5 75.8 L 219.4 65.8 L 226.7 56.7 L 236.1 52.2 L 251.9 50.0 L 267.7 52.1 L 276.6 56.2 L 283.3 63.7 L 286.4 73.1 L 287.2 79.5 L 284.1 94.7 L 279.0 103.1 L 268.5 113.7 L 263.9 123.7",
+    "start": {
+      "x": 243.4,
+      "y": 123.7
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-ksha-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-ksha",
+    "step": 3,
+    "name": "Nepali joined-letters · ksha · stroke 3",
+    "glyph": "क्ष",
+    "path": "M 331.9 54.2 L 395.0 53.7",
+    "start": {
+      "x": 331.9,
+      "y": 54.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-ksha-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-ksha",
+    "step": 4,
+    "name": "Nepali joined-letters · ksha · stroke 4",
+    "glyph": "क्ष",
+    "path": "M 360.3 55.3 L 359.8 226.2",
+    "start": {
+      "x": 360.3,
+      "y": 55.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-tra-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-tra",
+    "step": 1,
+    "name": "Nepali joined-letters · tra · stroke 1",
+    "glyph": "त्र",
+    "path": "M 224.6 118.6 L 246.3 112.7 L 260.2 111.4 L 276.5 113.2 L 286.1 116.3 L 295.2 121.6 L 305.4 130.5 L 319.2 147.4 L 329.9 163.7 L 329.0 166.6 L 320.5 174.9 L 239.1 217.1",
+    "start": {
+      "x": 224.6,
+      "y": 118.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-tra-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-tra",
+    "step": 2,
+    "name": "Nepali joined-letters · tra · stroke 2",
+    "glyph": "त्र",
+    "path": "M 350.1 50.0 L 350.1 250.0",
+    "start": {
+      "x": 350.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-tra-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-tra",
+    "step": 3,
+    "name": "Nepali joined-letters · tra · stroke 3",
+    "glyph": "त्र",
+    "path": "M 210.1 50.0 L 389.9 50.0",
+    "start": {
+      "x": 210.1,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-gya-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-gya",
+    "step": 1,
+    "name": "Nepali joined-letters · gya · stroke 1",
+    "glyph": "ज्ञ",
+    "path": "M 222.1 119.2 L 242.3 109.8 L 258.9 111.9 L 268.0 108.3 L 359.7 109.3",
+    "start": {
+      "x": 222.1,
+      "y": 119.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-gya-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-gya",
+    "step": 2,
+    "name": "Nepali joined-letters · gya · stroke 2",
+    "glyph": "ज्ञ",
+    "path": "M 261.5 112.2 L 269.3 126.7 L 285.5 140.0 L 293.4 152.6 L 296.7 171.7 L 293.2 186.5 L 287.1 195.2 L 277.3 202.2 L 268.0 205.5 L 251.4 208.8 L 240.7 207.3 L 223.7 194.1",
+    "start": {
+      "x": 261.5,
+      "y": 112.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-gya-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-gya",
+    "step": 3,
+    "name": "Nepali joined-letters · gya · stroke 3",
+    "glyph": "ज्ञ",
+    "path": "M 253.2 209.1 L 258.2 226.4 L 278.0 250.0",
+    "start": {
+      "x": 253.2,
+      "y": 209.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-gya-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-gya",
+    "step": 4,
+    "name": "Nepali joined-letters · gya · stroke 4",
+    "glyph": "ज्ञ",
+    "path": "M 359.9 50.0 L 359.3 229.7",
+    "start": {
+      "x": 359.9,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-gya-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-gya",
+    "step": 5,
+    "name": "Nepali joined-letters · gya · stroke 5",
+    "glyph": "ज्ञ",
+    "path": "M 204.0 50.0 L 396.0 50.0",
+    "start": {
+      "x": 204.0,
+      "y": 50.0
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-1",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 1,
+    "name": "Nepali joined-letters · shra · stroke 1",
+    "glyph": "श्र",
+    "path": "M 185.0 157.3 L 196.4 162.0 L 201.3 162.2 L 237.0 146.5 L 249.2 139.2 L 251.7 133.4 L 248.3 125.1 L 233.7 111.0 L 227.2 99.7 L 224.4 87.3 L 224.3 79.4 L 228.4 66.4 L 237.0 57.3 L 247.7 52.4 L 263.6 50.0 L 279.9 52.3 L 290.7 57.4 L 298.1 66.4 L 301.1 76.6 L 301.5 87.3 L 298.0 101.4 L 292.7 110.5 L 278.6 124.1 L 275.5 130.4 L 275.5 134.9 L 278.6 140.6 L 307.6 151.0 L 331.9 156.3 L 339.6 161.8 L 369.2 161.9",
+    "start": {
+      "x": 185.0,
+      "y": 157.3
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-2",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 2,
+    "name": "Nepali joined-letters · shra · stroke 2",
+    "glyph": "श्र",
+    "path": "M 198.8 163.2 L 193.5 177.7",
+    "start": {
+      "x": 198.8,
+      "y": 163.2
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-3",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 3,
+    "name": "Nepali joined-letters · shra · stroke 3",
+    "glyph": "श्र",
+    "path": "M 235.9 218.9 L 249.1 222.4 L 255.0 221.3 L 329.7 177.1 L 332.9 173.2 L 337.8 162.1",
+    "start": {
+      "x": 235.9,
+      "y": 218.9
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-4",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 4,
+    "name": "Nepali joined-letters · shra · stroke 4",
+    "glyph": "श्र",
+    "path": "M 251.7 223.1 L 247.7 239.8",
+    "start": {
+      "x": 251.7,
+      "y": 223.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-5",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 5,
+    "name": "Nepali joined-letters · shra · stroke 5",
+    "glyph": "श्र",
+    "path": "M 252.7 133.1 L 274.2 133.1",
+    "start": {
+      "x": 252.7,
+      "y": 133.1
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-6",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 6,
+    "name": "Nepali joined-letters · shra · stroke 6",
+    "glyph": "श्र",
+    "path": "M 369.2 57.6 L 369.2 250.0",
+    "start": {
+      "x": 369.2,
+      "y": 57.6
+    },
+    "direction": "Follow the dotted stroke"
+  },
+  {
+    "id": "ne-joined-letters-shra-7",
+    "kind": "prewriting",
+    "group": "letters-ne",
+    "section": "joined-letters",
+    "item": "joined-letters-shra",
+    "step": 7,
+    "name": "Nepali joined-letters · shra · stroke 7",
+    "glyph": "श्र",
+    "path": "M 337.6 57.6 L 415.0 57.6",
+    "start": {
+      "x": 337.6,
+      "y": 57.6
+    },
+    "direction": "Follow the dotted stroke"
+  }
+]

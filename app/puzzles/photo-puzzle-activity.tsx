@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import NextImage from "next/image";
-import { memo, useEffect, useState, type ChangeEvent, type CSSProperties, type DragEvent, type KeyboardEvent } from "react";
+import { memo, useEffect, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
+import { recordActivityResult } from "@/app/engine/progress";
 
 type PieceId = "top" | "bottom" | "upper-left" | "upper-right" | "lower-left" | "lower-right";
 type Piece = { id: PieceId; name: string; viewBox: string; points: string };
@@ -100,18 +101,22 @@ export function PhotoPuzzleActivity() {
       const savedPhoto = window.localStorage.getItem(PHOTO_STORAGE_KEY);
       const savedProgress = readSavedProgress(window.localStorage.getItem(PROGRESS_STORAGE_KEY));
       if (savedPhoto?.startsWith("data:image/") && savedProgress) {
-        setPhoto(savedPhoto);
-        setOrder(savedProgress.order);
-        setPlaced(savedProgress.placed);
-        setSelected(savedProgress.selected);
+        window.setTimeout(() => {
+          setPhoto(savedPhoto);
+          setOrder(savedProgress.order);
+          setPlaced(savedProgress.placed);
+          setSelected(savedProgress.selected);
+        }, 0);
       } else if (savedPhoto?.startsWith("data:image/")) {
-        setPhoto(savedPhoto);
-        setOrder(shufflePieces());
-        setPlaced([]);
-        setSelected(null);
+        window.setTimeout(() => {
+          setPhoto(savedPhoto);
+          setOrder(shufflePieces());
+          setPlaced([]);
+          setSelected(null);
+        }, 0);
       }
     } catch {
-      setMessage("This device could not restore the saved puzzle.");
+      window.setTimeout(() => setMessage("This device could not restore the saved puzzle."), 0);
     } finally {
       setReady(true);
     }
@@ -124,7 +129,7 @@ export function PhotoPuzzleActivity() {
         window.localStorage.setItem(PHOTO_STORAGE_KEY, photo);
       }
     } catch {
-      setMessage("This photo puzzle could not be saved on this device.");
+      window.setTimeout(() => setMessage("This photo puzzle could not be saved on this device."), 0);
     }
   }, [photo, ready]);
 
@@ -134,7 +139,7 @@ export function PhotoPuzzleActivity() {
       const progress: Omit<SavedPuzzle, "photo"> = { order, placed, selected };
       window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
     } catch {
-      setMessage("The puzzle progress could not be saved on this device.");
+      window.setTimeout(() => setMessage("The puzzle progress could not be saved on this device."), 0);
     }
   }, [order, placed, selected, ready]);
 
@@ -175,6 +180,7 @@ export function PhotoPuzzleActivity() {
       return;
     }
     const nextPlaced = [...placed, pieceId];
+    if (nextPlaced.length === PIECES.length) recordActivityResult("puzzle-photo", 3);
     setPlaced(nextPlaced);
     setSelected(null);
     setMessage(nextPlaced.length === PIECES.length ? "You put the whole picture back together!" : "It fits! Find the next shape.");

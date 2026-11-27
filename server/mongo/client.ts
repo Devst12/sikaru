@@ -9,6 +9,17 @@ const globalForMongo = globalThis as typeof globalThis & {
 export async function getMongoClient(): Promise<MongoClient> {
   const uri = requireMongoUri();
 
-  globalForMongo.mongoClientPromise ??= new MongoClient(uri).connect();
-  return globalForMongo.mongoClientPromise;
+  const pending = globalForMongo.mongoClientPromise ??= new MongoClient(uri, {
+    connectTimeoutMS: 3_000,
+    serverSelectionTimeoutMS: 3_000,
+  }).connect();
+
+  try {
+    return await pending;
+  } catch (error) {
+    if (globalForMongo.mongoClientPromise === pending) {
+      delete globalForMongo.mongoClientPromise;
+    }
+    throw error;
+  }
 }

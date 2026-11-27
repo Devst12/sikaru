@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ProgressSummary } from "./progress-summary";
 
 const modules = [
   {
@@ -81,6 +82,8 @@ export default function Home() {
           </div>
           <span className="section-hint">Pick a game to begin!</span>
         </div>
+
+        <ProgressSummary />
 
         <div className="module-grid">
           {modules.map((module) => (

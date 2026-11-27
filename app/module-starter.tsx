@@ -8,10 +8,10 @@ type ModuleStarterProps = {
   accent: "math" | "puzzle" | "trace";
   foundation: string;
   steps: [string, string, string];
-  activityHref: string;
+  activities: { href: string; title: string; description: string; icon: string }[];
 };
 
-export function ModuleStarter({ title, english, icon, accent, foundation, steps, activityHref }: ModuleStarterProps) {
+export function ModuleStarter({ title, english, icon, accent, foundation, steps, activities }: ModuleStarterProps) {
   return (
     <main className="module-shell">
       <header className="module-header">
@@ -34,13 +34,14 @@ export function ModuleStarter({ title, english, icon, accent, foundation, steps,
           </div>
         ))}
       </section>
-      <section className="module-ready">
-        <div className="ready-illustration" aria-hidden="true">🌱</div>
-        <div>
-          <h2>Every strong start begins small.</h2>
-          <p>We’re growing the first activities from the very beginning, one friendly step at a time.</p>
-        </div>
-        <Link className="primary-action module-start-action" href={activityHref}>Start playing <span aria-hidden="true">→</span></Link>
+      <section className="module-activities" aria-label={`${english} activities`}>
+        {activities.map((activity) => (
+          <Link className="module-activity-card" href={activity.href} key={activity.href}>
+            <span className="module-activity-icon" aria-hidden="true">{activity.icon}</span>
+            <span className="module-activity-copy"><strong>{activity.title}</strong><small>{activity.description}</small></span>
+            <span className="module-activity-arrow" aria-hidden="true">→</span>
+          </Link>
+        ))}
       </section>
       <footer className="module-footer">सबल जग बलियो जग <span>·</span> A strong foundation for every little learner</footer>
     </main>
