@@ -8,7 +8,7 @@ const modules = [
     icon: "🍊",
     title: "गणित",
     english: "Math",
-    note: "Count, build & discover",
+    note: "Choose numbers & discover",
     className: "math-card",
   },
   {
@@ -47,26 +47,20 @@ export default function Home() {
           <p className="eyebrow"><span className="eyebrow-line" /> LEARN A LITTLE. GROW A LOT.</p>
           <h1 id="welcome-title">Big ideas start<br />with <span>little steps.</span></h1>
           <p className="welcome-description">
-            See it. Make it. Then solve it.<br className="desktop-break" /> Every step builds a strong foundation.
+            Look closely. Try it. Then solve it.<br className="desktop-break" /> Every step builds a strong foundation.
           </p>
         </div>
 
-        <div className="growth-art" aria-hidden="true">
-          <div className="sun-orbit" />
-          <div className="growth-sun">☀️</div>
-          <div className="growth-cloud cloud-one">☁</div>
-          <div className="growth-cloud cloud-two">☁</div>
-          <div className="growth-hill hill-back" />
-          <div className="growth-hill hill-front" />
-          <div className="seedling">
-            <span className="leaf leaf-left" />
-            <span className="leaf leaf-right" />
-            <span className="stem" />
-            <span className="soil" />
-          </div>
-          <span className="floating-star star-one">✦</span>
-          <span className="floating-star star-two">✧</span>
-          <span className="art-caption">little steps, strong roots</span>
+        <div className="hero-art">
+          <Image
+            className="hero-image"
+            src="/hero.png"
+            alt="A teacher and students learning together at a classroom smartboard"
+            width={1672}
+            height={941}
+            sizes="(max-width: 700px) 100vw, (max-width: 1100px) 42vw, 600px"
+            priority
+          />
         </div>
       </section>
 

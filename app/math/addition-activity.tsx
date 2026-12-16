@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { recordActivityResult } from "@/app/engine/progress";
 
 type Operation = "add" | "subtract" | "multiply" | "divide";
-type MathStage = "watch" | "build" | "solve" | "done";
+type MathStage = "watch" | "solve" | "done";
 type VisualWay = "objects" | "numberLine" | "tenFrame" | "partWhole" | "array" | "story";
 type ExplanationPhase = "first" | "second" | "count" | "answer" | "done" | null;
 type MathProblem = { left: number; right: number; answer: number; choices: number[] };
@@ -40,13 +40,13 @@ function shuffled<T>(items: T[]): T[] {
 function makeRandomProblem(operation: Operation, previous: MathProblem): MathProblem {
   const pairs: [number, number][] = [];
   if (operation === "add") {
-    for (let left = 1; left <= 9; left += 1) for (let right = 1; left + right <= 10; right += 1) pairs.push([left, right]);
+    for (let left = 1; left <= 20; left += 1) for (let right = 1; left + right <= 20; right += 1) pairs.push([left, right]);
   } else if (operation === "subtract") {
-    for (let left = 2; left <= 10; left += 1) for (let right = 1; right < left; right += 1) pairs.push([left, right]);
+    for (let left = 2; left <= 20; left += 1) for (let right = 1; right < left; right += 1) pairs.push([left, right]);
   } else if (operation === "multiply") {
-    for (let left = 2; left <= 3; left += 1) for (let right = 2; left * right <= 10; right += 1) pairs.push([left, right]);
+    for (let left = 2; left <= 20; left += 1) for (let right = 2; left * right <= 100; right += 1) pairs.push([left, right]);
   } else {
-    for (let right = 2; right <= 4; right += 1) for (let answer = 1; answer * right <= 10; answer += 1) pairs.push([answer * right, right]);
+    for (let right = 2; right <= 20; right += 1) for (let answer = 1; answer * right <= 100; answer += 1) pairs.push([answer * right, right]);
   }
   const alternatives = pairs.filter(([left, right]) => left !== previous.left || right !== previous.right);
   const [left, right] = alternatives[randomInteger(0, alternatives.length - 1)] ?? pairs[0];
@@ -55,7 +55,7 @@ function makeRandomProblem(operation: Operation, previous: MathProblem): MathPro
       : operation === "multiply" ? left * right
         : left / right;
   const distractors = shuffled([answer - 1, answer + 1, answer - 2, answer + 2]
-    .filter((choice) => choice >= 0 && choice <= 10 && choice !== answer))
+    .filter((choice) => choice >= 0 && choice <= 100 && choice !== answer))
     .slice(0, 2);
 
   return { left, right, answer, choices: shuffled([answer, ...distractors]) };
@@ -66,22 +66,13 @@ export function AdditionActivity() {
   const [way, setWay] = useState<VisualWay>("objects");
   const [stage, setStage] = useState<MathStage>("watch");
   const [watched, setWatched] = useState(false);
-  const [buildCount, setBuildCount] = useState(0);
-  const [buildComplete, setBuildComplete] = useState(false);
   const [problem, setProblem] = useState<MathProblem>(problems.add);
-  const [teacherQuestion, setTeacherQuestion] = useState("");
-  const [teacherQuestionText, setTeacherQuestionText] = useState("");
   const [teacherLeft, setTeacherLeft] = useState("3");
   const [teacherRight, setTeacherRight] = useState("4");
   const [teacherError, setTeacherError] = useState("");
-  const teacherQuestionDetails = useRef<HTMLDetailsElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [phase, setPhase] = useState<ExplanationPhase>(null);
   const [message, setMessage] = useState("");
-  const buildTarget = operation === "add" || operation === "subtract" ? problem.right
-    : operation === "multiply" && way === "tenFrame" ? problem.answer
-      : operation === "divide" && way === "numberLine" ? problem.answer
-        : problem.left;
   const timers = useRef<number[]>([]);
   useEffect(() => () => {
     timers.current.forEach(window.clearTimeout);
@@ -102,20 +93,18 @@ export function AdditionActivity() {
     setTeacherError("");
     setStage("watch");
     setWatched(false);
-    setBuildCount(0);
-    setBuildComplete(false);
     setRevealed(false);
     setPhase(null);
     setMessage("");
-    setTeacherQuestion("");
   }
 
   function showIdea() {
     if (phase !== null) return;
     clearTimers();
-    const countDuration = operation === "add" ? 3200
-      : operation === "multiply" ? problem.left * 900
-        : 2000;
+    const countDuration = operation === "multiply" ? Math.min(problem.left * 300, 3600)
+      : operation === "add" ? Math.min(problem.answer * 140, 3200)
+        : operation === "subtract" ? Math.min(problem.left * 120, 2400)
+          : Math.min(problem.answer * 180, 3000);
     setPhase("first");
     const firstMessage = operation === "add"
       ? `First, look at the ${problem.left} blue circles.`
@@ -172,25 +161,23 @@ export function AdditionActivity() {
     setPhase(null);
     setStage("watch");
     setWatched(false);
-    setBuildCount(0);
-    setBuildComplete(false);
     setMessage("");
   }
 
   function nextQuestion() {
     clearTimers();
-    setProblem(makeRandomProblem(operation, problem));
+    const next = makeRandomProblem(operation, problem);
+    setProblem(next);
+    setTeacherLeft(String(next.left));
+    setTeacherRight(String(next.right));
     setRevealed(false);
     setPhase(null);
     setStage("watch");
     setWatched(false);
-    setBuildCount(0);
-    setBuildComplete(false);
     setMessage("");
-    setTeacherQuestion("");
   }
 
-  function useTeacherQuestion(event: FormEvent<HTMLFormElement>) {
+  function useCustomNumbers(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const left = Number(teacherLeft);
     const right = Number(teacherRight);
@@ -198,24 +185,20 @@ export function AdditionActivity() {
       : operation === "subtract" ? left - right
         : operation === "multiply" ? left * right
           : left / right;
-    if (!Number.isInteger(left) || !Number.isInteger(right) || left < 1 || right < 1 || left > 10 || right > 10 || answer < 0 || answer > 10 || !Number.isInteger(answer)) {
-      setTeacherError("Use numbers from 1 to 10. The answer must be a whole number from 0 to 10.");
+    if (!Number.isInteger(left) || !Number.isInteger(right) || left < 1 || right < 1 || left > 20 || right > 20 || answer < 0 || answer > 100 || !Number.isInteger(answer)) {
+      setTeacherError("Use whole numbers from 1 to 20. The answer must be a whole number from 0 to 100. For sharing, choose numbers that divide evenly.");
       return;
     }
     clearTimers();
-    if (teacherQuestionDetails.current) teacherQuestionDetails.current.open = false;
     const distractors = [answer - 1, answer + 1, answer - 2, answer + 2]
-      .filter((choice, index, choices) => choice >= 0 && choice <= 10 && choice !== answer && choices.indexOf(choice) === index)
+      .filter((choice, index, choices) => choice >= 0 && choice <= 100 && choice !== answer && choices.indexOf(choice) === index)
       .slice(0, 2);
     setProblem({ left, right, answer, choices: shuffled([answer, ...distractors]) });
-    setTeacherQuestion(teacherQuestionText.trim() || `What is ${left} ${operationSymbol(operation)} ${right}?`);
     setTeacherError("");
     setRevealed(false);
     setPhase(null);
     setStage("watch");
     setWatched(false);
-    setBuildCount(0);
-    setBuildComplete(false);
     setMessage("");
   }
 
@@ -233,32 +216,9 @@ export function AdditionActivity() {
     setWay(next);
     setStage("watch");
     setWatched(false);
-    setBuildCount(0);
-    setBuildComplete(false);
     setRevealed(false);
     setPhase(null);
     setMessage("");
-  }
-
-  function buildOneCounter() {
-    if (stage !== "build" || buildComplete || buildCount >= buildTarget) return;
-    const next = buildCount + 1;
-    setBuildCount(next);
-    if (next === buildTarget) {
-      setBuildComplete(true);
-      setMessage("You built the whole group. Now try the answer.");
-    } else {
-      setMessage("");
-    }
-  }
-
-  function beginBuild() {
-    setStage("build");
-    setBuildCount(0);
-    setBuildComplete(false);
-    setRevealed(false);
-    setPhase(null);
-    setMessage("Tap one counter for each thing you can see.");
   }
 
   function beginSolve() {
@@ -280,7 +240,7 @@ export function AdditionActivity() {
   return (
     <main className="activity-shell visual-math-activity">
       <header className="activity-header">
-        <Link className="back-link" href="/math" aria-label="Back to math">←</Link>
+        <Link className="back-link" href="/" aria-label="Back to home">←</Link>
         <div><span className="activity-eyebrow">MATH · GROUPS AND SHARING</span><h1>Let’s see the numbers</h1></div>
         <span className="activity-level">🌱 <span>Try it</span></span>
       </header>
@@ -295,28 +255,22 @@ export function AdditionActivity() {
               ["divide", "Share"],
             ] as const).map(([key, label]) => <button className={operation === key ? "selected" : ""} onClick={() => changeOperation(key)} aria-pressed={operation === key} key={key}>{label}</button>)}
           </div>
-          <button className="new-question-button" onClick={nextQuestion}>New question</button>
+          <button className="new-question-button" onClick={nextQuestion}>New example</button>
         </div>
 
-        <details className="teacher-question" ref={teacherQuestionDetails}>
-          <summary>Teacher question</summary>
-          <form onSubmit={useTeacherQuestion}>
-            <label className="teacher-question-prompt">Question
-              <input value={teacherQuestionText} onChange={(event) => setTeacherQuestionText(event.target.value)} placeholder="Type a question for your learner" />
-            </label>
-            <div className="teacher-question-numbers">
-              <label>First number
-                <input type="number" min="1" max="10" value={teacherLeft} onChange={(event) => setTeacherLeft(event.target.value)} />
-              </label>
-              <label>Second number
-                <input type="number" min="1" max="10" value={teacherRight} onChange={(event) => setTeacherRight(event.target.value)} />
-              </label>
-              <button className="primary-action" type="submit">Use question</button>
-            </div>
-            {teacherError && <p className="teacher-question-error" role="alert">{teacherError}</p>}
-          </form>
-        </details>
-        <p className="visual-math-prompt">{teacherQuestion || (operation === "add" ? "How many circles altogether?" : operation === "subtract" ? "How many circles are left?" : operation === "multiply" ? `${problem.left} groups. ${problem.right} in each.` : "How many on each plate?")}</p>
+        <form className="math-number-form" onSubmit={useCustomNumbers}>
+          <span className="math-number-title">Your numbers</span>
+          <label>First number
+            <input type="number" min="1" max="20" value={teacherLeft} onChange={(event) => setTeacherLeft(event.target.value)} />
+          </label>
+          <b aria-hidden="true">{operationSymbol(operation)}</b>
+          <label>Second number
+            <input type="number" min="1" max="20" value={teacherRight} onChange={(event) => setTeacherRight(event.target.value)} />
+          </label>
+          <button className="math-number-apply" type="submit">Use numbers</button>
+          {teacherError && <p className="math-number-error" role="alert">{teacherError}</p>}
+        </form>
+        <p className="visual-math-prompt">{operation === "add" ? "How many altogether?" : operation === "subtract" ? "How many are left?" : operation === "multiply" ? `${problem.left} groups with ${problem.right} in each.` : "How many in each group?"}</p>
 
         <div className="math-equation" aria-label={`${problem.left} ${operationSymbol(operation)} ${problem.right} equals ${revealed ? problem.answer : "question mark"}`}>
           <span>{problem.left}</span><b>{operationSymbol(operation)}</b><span>{problem.right}</span><b>=</b><strong>{revealed ? problem.answer : "?"}</strong>
@@ -327,19 +281,16 @@ export function AdditionActivity() {
         </nav>
 
         <nav className="stage-tabs math-stage-tabs" aria-label="Learning steps">
-          {(["watch", "build", "solve"] as const).map((step, index) => {
-            const enabled = stage !== "done" && (step === "watch" || (step === "build" && watched) || step === "solve");
-            return <button className={`stage-tab ${stage === step ? "active" : ""} ${stage === "done" ? "complete" : ""}`} key={step} onClick={() => {
-              if (!enabled) return;
-              if (step === "watch") setStage("watch");
-              if (step === "build" && stage !== "build") beginBuild();
+          {(["watch", "solve"] as const).map((step) => (
+            <button className={`stage-tab ${stage === step ? "active" : ""} ${stage === "done" ? "complete" : ""}`} key={step} onClick={() => {
+              if (stage === "done") return;
+              if (step === "watch") { clearTimers(); setStage("watch"); setWatched(false); setPhase(null); setRevealed(false); }
               if (step === "solve") beginSolve();
-            }} disabled={!enabled} aria-current={stage === step ? "step" : undefined}>
-              <span>{index === 0 ? "👀" : index === 1 ? "🖐️" : "⭐"}</span><span>{step === "solve" ? "Answer" : step[0].toUpperCase() + step.slice(1)}</span>
-            </button>;
-          })}
+            }} disabled={stage === "done"} aria-current={stage === step ? "step" : undefined}>
+              <span>{step === "watch" ? "👀" : "⭐"}</span><span>{step === "solve" ? "Answer" : "Look"}</span>
+            </button>
+          ))}
         </nav>
-
         {way === "numberLine" && <NumberLineModel operation={operation} problem={problem} />}
         {way === "tenFrame" && <TenFrameModel operation={operation} problem={problem} />}
         {way === "partWhole" && <PartWholeModel operation={operation} problem={problem} revealed={revealed} />}
@@ -431,22 +382,12 @@ export function AdditionActivity() {
         </div>}
 
         <div className="answer-area">
-          {stage === "watch" && !watched && <div className="math-stage-content">
+          {stage === "watch" && <div className="math-stage-content">
             <p className="answer-prompt">Watch how the numbers work together.</p>
             <div className="math-start-actions">
               <button className="primary-action math-stage-action" onClick={showIdea} disabled={phase !== null}>{phase ? "Watch together…" : "Show me the idea"} <span aria-hidden="true">👀</span></button>
               <button className="secondary-action math-answer-now" onClick={beginSolve}>I know it · Answer</button>
             </div>
-          </div>}
-          {stage === "watch" && watched && <div className="math-stage-content">
-            <p className="answer-prompt">Now make the idea with your hands.</p>
-            <button className="primary-action math-stage-action" onClick={beginBuild}>Build it <span aria-hidden="true">→</span></button>
-          </div>}
-          {stage === "build" && <div className="math-stage-content">
-            <p className="answer-prompt">{operation === "multiply" ? way === "story" ? "Add one basket with equal fruit groups." : way === "tenFrame" ? "Fill one space for every fruit." : "Build each equal group." : operation === "divide" ? way === "numberLine" ? "Make equal jumps to count the groups." : "Share each fruit into the plates." : way === "numberLine" ? "Tap each next number to walk the line." : way === "array" ? "Fill each space in the array." : way === "partWhole" ? "Fill or remove the parts to show the answer." : way === "story" ? "Add or take away each story object." : way === "tenFrame" ? "Fill or remove the frame counters." : "Tap each object to build the answer."}</p>
-            <MathBuildModel way={way} operation={operation} problem={problem} buildCount={buildCount} buildTarget={buildTarget} onBuild={buildOneCounter} />
-            <p className="build-counter-count">{buildCount} of {buildTarget}</p>
-            {buildComplete && <button className="primary-action math-stage-action" onClick={beginSolve}>I built it · Solve <span aria-hidden="true">→</span></button>}
           </div>}
           {stage === "solve" && <div className="math-stage-content">
             <p className="answer-prompt">Tap the number that answers the question.</p>
@@ -463,93 +404,16 @@ export function AdditionActivity() {
 
       {message && <p className="math-feedback" role="status">{message}</p>}
       <div className="help-row visual-math-help">
-        {stage !== "watch" && <button className="help-button idea-button" onClick={() => { clearTimers(); setStage("watch"); setWatched(false); setBuildComplete(false); setBuildCount(0); setRevealed(false); setPhase(null); setMessage("Let’s look at the model together."); }}><span aria-hidden="true">💡</span> Need a hint?</button>}
-        {stage === "watch" && phase !== null && !watched && <button className="help-button skip-button" onClick={skipExplanation}>Skip to building <span aria-hidden="true">→</span></button>}
+        {stage !== "watch" && <button className="help-button idea-button" onClick={() => { clearTimers(); setStage("watch"); setWatched(false); setRevealed(false); setPhase(null); setMessage("Let’s look at the model together."); }}><span aria-hidden="true">💡</span> Need a hint?</button>}
+        {stage === "watch" && phase !== null && !watched && <button className="help-button skip-button" onClick={skipExplanation}>Show answer <span aria-hidden="true">→</span></button>}
       </div>
     </main>
   );
 }
 
-function MathBuildModel({ way, operation, problem, buildCount, buildTarget, onBuild }: {
-  way: VisualWay;
-  operation: Operation;
-  problem: MathProblem;
-  buildCount: number;
-  buildTarget: number;
-  onBuild: () => void;
-}) {
-  const values = Array.from({ length: buildTarget }, (_, index) => index + 1);
-  const nextNumber = operation === "add" ? problem.left + buildCount + 1
-    : operation === "subtract" ? problem.left - buildCount - 1
-      : operation === "multiply" ? (buildCount + 1) * problem.right
-        : buildCount + 1;
-
-  if (way === "numberLine") {
-    const start = operation === "add" || operation === "subtract" ? problem.left : 0;
-    return <div className="math-build-model numberline-build-model" aria-label={`Build a number line to ${nextNumber}`}>
-      <span className="numberline-build-start">{start}</span>
-      {values.map((value) => <button className={value <= buildCount ? "filled" : ""} key={value} onClick={onBuild} disabled={value !== buildCount + 1} aria-label={`Hop to ${operation === "add" || operation === "subtract" ? (operation === "add" ? problem.left + value : problem.left - value) : operation === "multiply" || operation === "divide" ? value * problem.right : value}`} aria-pressed={value <= buildCount}>{operation === "add" || operation === "subtract" ? (operation === "add" ? problem.left + value : problem.left - value) : operation === "multiply" || operation === "divide" ? value * problem.right : value}</button>)}
-    </div>;
-  }
-
-  if (operation === "multiply" && way !== "tenFrame" && way !== "array") {
-    return <div className="math-build-model multiplication-build-model" aria-label={`Build ${problem.left} groups with ${problem.right} in each`}>
-      {values.map((group) => <button className={group <= buildCount ? "filled" : ""} key={group} onClick={onBuild} disabled={group !== buildCount + 1} aria-label={`Build group ${group} with ${problem.right} counters`} aria-pressed={group <= buildCount}>
-        {way === "story"
-          ? <span className="multiplication-build-story">{Array.from({ length: problem.right }, (_, index) => <i key={index}>🍎</i>)}</span>
-          : <span className="multiplication-build-dots">{Array.from({ length: problem.right }, (_, index) => <i key={index} />)}</span>}
-      </button>)}
-    </div>;
-  }
-
-  if (operation === "divide" && way !== "tenFrame") {
-    return <div className="math-build-model division-build-model" aria-label={`Share ${problem.left} counters into ${problem.right} groups`}>
-      <div className={`division-build-source ${way === "partWhole" ? "division-part-source" : ""}`}><span>{way === "story" ? "Apples to share" : way === "partWhole" ? "Whole amount" : "To share"}</span>{Array.from({ length: problem.left }, (_, index) => <button className={index < buildCount ? "filled" : ""} key={index} onClick={onBuild} disabled={index !== buildCount} aria-label={`Share counter ${index + 1}`} aria-pressed={index < buildCount}>{index < buildCount ? way === "story" ? "🍎" : "●" : "○"}</button>)}</div>
-      <div className={`division-build-plates ${way === "story" ? "division-story-plates" : way === "partWhole" ? "division-part-plates" : ""}`}>{Array.from({ length: problem.right }, (_, plate) => <div key={plate} aria-label={`Group ${plate + 1}`}><strong>{way === "story" ? `Basket ${plate + 1}` : way === "partWhole" ? `Part ${plate + 1}` : `Plate ${plate + 1}`}</strong>{Array.from({ length: problem.answer }, (_, item) => <i className={plate * problem.answer + item < buildCount ? "filled" : ""} key={item}>{way === "story" && plate * problem.answer + item < buildCount ? "🍎" : ""}</i>)}</div>)}</div>
-    </div>;
-  }
-
-  if (way === "tenFrame") {
-    return <div className={`math-build-model tenframe-build-model ${operation === "subtract" ? "removing" : ""}`} aria-label={`${operation === "subtract" ? "Take away" : "Build"} counters in a ten frame`}>
-      {Array.from({ length: 10 }, (_, index) => {
-        const isInitial = index < problem.left;
-        const isBuilt = operation === "add" ? isInitial || (index >= problem.left && index < problem.left + buildCount)
-          : operation === "subtract" ? isInitial && index < problem.left - buildCount
-            : index < buildCount;
-        const isNext = operation === "subtract" ? index === problem.left - buildCount - 1
-          : operation === "add" ? index === problem.left + buildCount
-            : index === buildCount;
-        return <button className={`${isBuilt ? "filled" : ""} ${operation === "subtract" && isInitial && !isBuilt ? "removed" : ""}`} key={index} onClick={onBuild} disabled={!isNext || buildCount >= buildTarget} aria-label={`Ten frame space ${index + 1}${isBuilt ? ", filled" : ""}`} aria-pressed={isBuilt}>{isBuilt ? "●" : operation === "subtract" && isInitial ? "×" : ""}</button>;
-      })}
-    </div>;
-  }
-
-  if (way === "array") {
-    return <div className="math-build-model array-build-model" style={{ "--build-columns": Math.min(problem.left, 5) } as CSSProperties} aria-label={`Build ${problem.left} groups in an array`}>
-      {Array.from({ length: problem.left }, (_, row) => <button className={row < buildCount ? "filled" : ""} key={row} onClick={onBuild} disabled={row !== buildCount} aria-label={`Build row ${row + 1} with ${problem.right} counters`} aria-pressed={row < buildCount}><span>{Array.from({ length: problem.right }, (_, column) => <i key={column} />)}</span></button>)}
-    </div>;
-  }
-
-  if (way === "partWhole") {
-    return <div className="math-build-model part-build-model" aria-label={`${operation === "subtract" ? "Take away from" : "Add to"} ${problem.left}`}>
-      <div className="part-build-labels"><span>{operation === "subtract" ? `Whole ${problem.left}` : `Part 1 · ${problem.left}`}</span><span>{operation === "subtract" ? `Take away ${buildCount} of ${problem.right}` : `Part 2 · ${buildCount} of ${problem.right}`}</span></div>
-      <div className="part-build-track">{Array.from({ length: problem.left }, (_, index) => <span className={index >= problem.left - buildCount && operation === "subtract" ? "removed" : "filled blue"} key={index}>{index >= problem.left - buildCount && operation === "subtract" ? "×" : "●"}</span>)}
-        {operation === "add" && Array.from({ length: problem.right }, (_, index) => <button className={index < buildCount ? "filled orange" : ""} key={`add-${index}`} onClick={onBuild} disabled={index !== buildCount} aria-label={`Add part ${index + 1}`} aria-pressed={index < buildCount}>{index < buildCount ? "●" : "＋"}</button>)}
-        {operation === "subtract" && <button className="part-remove-action" onClick={onBuild} disabled={buildCount >= buildTarget} aria-label="Take away the next counter">Take one away</button>}
-      </div>
-    </div>;
-  }
-
-  const initialCount = operation === "add" ? problem.left : problem.left;
-  const storyToken = operation === "subtract" ? "🐦" : "🍊";
-  return <div className={`math-build-model object-build-model ${way === "story" ? "story-build-model" : ""}`} aria-label={`Build ${problem.left} ${operationSymbol(operation)} ${problem.right}`}>
-    {Array.from({ length: initialCount }, (_, index) => <span className={operation === "subtract" && index >= problem.left - buildCount ? "removed" : "prefilled"} key={`initial-${index}`}>{operation === "subtract" && index >= problem.left - buildCount ? "×" : way === "story" ? storyToken : "●"}</span>)}
-    {operation === "add" && values.map((value) => <button className={value <= buildCount ? "filled" : ""} key={value} onClick={onBuild} disabled={value !== buildCount + 1} aria-label={`Add object ${value}`} aria-pressed={value <= buildCount}>{value <= buildCount ? way === "story" ? "🍊" : "●" : "＋"}</button>)}
-    {operation === "subtract" && <button className="part-remove-action" onClick={onBuild} disabled={buildCount >= buildTarget} aria-label="Take away the next object">Take one away</button>}
-  </div>;
-}
-
 function NumberLineModel({ operation, problem }: { operation: Operation; problem: MathProblem }) {
+  const maximum = Math.max(problem.left, problem.answer);
+  const svgWidth = Math.max(660, (maximum + 1) * 59 + 68);
   const tickX = (number: number) => 34 + number * 59;
   const jumps = operation === "multiply" ? problem.left
     : operation === "divide" ? problem.answer
@@ -560,10 +424,10 @@ function NumberLineModel({ operation, problem }: { operation: Operation; problem
         : problem.right;
   const start = operation === "subtract" || operation === "add" ? problem.left : 0;
   return <div className="numberline-board" role="img" aria-label={`${problem.left} ${operationSymbol(operation)} ${problem.right} shown on a number line`}>
-    <svg viewBox="0 0 660 150" aria-hidden="true">
+    <svg viewBox={`0 0 ${svgWidth} 150`} style={{ width: `${svgWidth}px` }} aria-hidden="true">
       <defs><marker id="numberline-arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L0 6 L6 3 z" fill="#4f7cff" /></marker></defs>
-      <line className="numberline-track" x1="30" y1="80" x2="625" y2="80" />
-      {Array.from({ length: 11 }, (_, number) => <g key={number}>
+      <line className="numberline-track" x1="30" y1="80" x2={svgWidth - 35} y2="80" />
+      {Array.from({ length: maximum + 1 }, (_, number) => <g key={number}>
         <line className="numberline-tick" x1={tickX(number)} y1="72" x2={tickX(number)} y2="89" />
         <text className="numberline-label" x={tickX(number)} y="116">{number}</text>
       </g>)}
@@ -584,11 +448,10 @@ function NumberLineModel({ operation, problem }: { operation: Operation; problem
     <p>{operation === "add" ? `Start at ${problem.left}, then hop ${problem.right} forward.` : operation === "subtract" ? `Start at ${problem.left}, then hop ${problem.right} back.` : operation === "multiply" ? `${problem.left} equal jumps of ${problem.right}.` : `Count ${problem.right} at a time to share ${problem.left}.`}</p>
   </div>;
 }
-
 function TenFrameModel({ operation, problem }: { operation: Operation; problem: MathProblem }) {
   const total = operation === "subtract" ? problem.left : operation === "divide" ? problem.left : problem.answer;
   return <div className="ten-frame-board" role="img" aria-label={`${problem.left} ${operationSymbol(operation)} ${problem.right} shown with ten-frame counters`}>
-    <div className="ten-frame-cells">{Array.from({ length: 10 }, (_, index) => {
+    <div className="ten-frame-cells" style={{ gridTemplateColumns: `repeat(${total > 10 ? 10 : 5}, minmax(24px, 52px))` }}>{Array.from({ length: total }, (_, index) => {
       let color = "empty";
       if (operation === "add" && index < total) color = index < problem.left ? "blue" : "orange";
       if (operation === "subtract" && index < total) color = index < problem.answer ? "blue" : "orange";

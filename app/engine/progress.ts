@@ -68,34 +68,3 @@ export function recordActivityResult(activityId: string, stars: number): void {
     // Gameplay remains available if browser storage is disabled or full.
   }
 }
-
-export function downloadProgressBackup(): string | null {
-  const snapshot = getSnapshot();
-  return snapshot || null;
-}
-
-export function restoreProgressBackup(value: string): boolean {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(value);
-  } catch {
-    return false;
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
-  const entries = Object.entries(parsed);
-  const valid = entries.every(([id, item]) => {
-    if (!id || !item || typeof item !== "object") return false;
-    const progress = item as Partial<ActivityProgress>;
-    return Number.isInteger(progress.attempts) && (progress.attempts ?? -1) >= 0
-      && Number.isInteger(progress.bestStars) && (progress.bestStars ?? -1) >= 0 && (progress.bestStars ?? 4) <= 3
-      && typeof progress.updatedAt === "string" && Number.isFinite(Date.parse(progress.updatedAt));
-  });
-  if (!valid) return false;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-    return true;
-  } catch {
-    return false;
-  }
-}
