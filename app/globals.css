@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fff8ec;
+  --bg: #ffffff;
   --surface: #ffffff;
   --ink: #2b2d42;
   --muted: #777b8e;
@@ -624,7 +624,7 @@ a { color: inherit; text-decoration: none; }
   .module-card { min-height: 205px; padding: 14px; border-radius: 21px; }
   .module-title-row { display: block; }
   .module-title-row span { display: block; margin-top: 1px; }
-  .module-card p { font-size: 12px; }
+  .module-card p { font-size: 13px; }
 }
 
 @media (max-width: 620px) {
@@ -830,4 +830,332 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Keep the route choices and game controls easy to reach on short screens. */
+.home-shell, .module-shell, .activity-shell { min-height: 100svh; }
+.back-link { width: auto; min-width: 88px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border-radius: 15px; color: #33405c; font-size: 16px; font-weight: 800; white-space: nowrap; }
+.back-link::after { content: "Back"; font-size: 14px; }
+.module-header { grid-template-columns: auto 1fr auto; gap: 12px; }
+.module-header .brand { justify-self: center; }
+.module-header-label { font-size: 10px; }
+.module-welcome { padding: 30px 20px 22px; }
+.module-welcome-icon { width: 66px; height: 66px; margin-bottom: 10px; border-radius: 22px; font-size: 34px; }
+.module-welcome h1 { margin: 5px 0; font-size: clamp(34px, 5vw, 48px); }
+.module-welcome > p:last-child { font-size: 15px; line-height: 1.45; }
+.learning-path { display: none; }
+.module-activities { margin-top: 8px; gap: 12px; }
+.module-activity-card { min-height: 92px; padding: 13px 16px; }
+.module-footer { padding: 10px 0; }
+
+.activity-shell { width: min(100% - 48px, 1050px); padding-bottom: 12px; }
+.activity-header { min-height: 76px; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+.activity-header h1 { font-size: 20px; }
+.stage-tabs { margin: 12px 0; padding: 4px; }
+.stage-tab { min-width: 112px; min-height: 46px; }
+.activity-board { min-height: 0; padding: 14px 20px 16px; }
+.help-row { margin-top: 8px; }
+
+.home-shell { width: min(100% - 64px, 1420px); }
+.topbar { height: 72px; flex: 0 0 auto; }
+.brand-logo { width: 68px; height: 68px; }
+.welcome-grid { min-height: 0; flex: 0 0 auto; grid-template-columns: 1.1fr .9fr; gap: 32px; padding: 15px 0 8px; }
+.welcome-copy { padding: 8px 0 4px 8px; }
+.welcome-copy h1 { margin: 12px 0 8px; font-size: clamp(38px, 4.3vw, 54px); }
+.welcome-description { font-size: 15px; line-height: 1.45; }
+.foundation-note { margin-top: 12px; padding: 7px 11px; }
+.growth-art { height: clamp(150px, 25vh, 230px); }
+.learning-section { flex: 1; padding: 8px 0 12px; }
+.section-heading { align-items: center; margin-bottom: 10px; }
+.section-heading h2 { font-size: 23px; }
+.section-hint { font-size: 12px; }
+.progress-summary { min-height: 58px; margin-bottom: 10px; padding: 7px 12px; }
+.progress-summary-icon { width: 38px; height: 38px; }
+.progress-backup-actions button { min-height: 36px; }
+.module-grid { gap: 14px; }
+.module-card { min-height: 160px; padding: 15px 17px; border-radius: 22px; }
+.module-icon { width: 46px; height: 46px; margin-bottom: 8px; border-radius: 15px; font-size: 29px; }
+.module-title-row h3 { font-size: 20px; }
+.module-card p { margin: 4px 0 8px; font-size: 12px; }
+.play-prompt { padding: 6px 10px; font-size: 11px; }
+.home-footer { min-height: 42px; flex: 0 0 auto; }
+
+@media (max-width: 700px) {
+  .home-shell { width: calc(100% - 32px); }
+  .topbar { height: 60px; }
+  .brand-logo { width: 54px; height: 54px; }
+  .classroom-pill { font-size: 8px; letter-spacing: .5px; }
+  .avatar-button { min-width: 42px; min-height: 42px; }
+  .welcome-grid { display: block; padding: 10px 0 6px; }
+  .welcome-copy { padding: 0; }
+  .eyebrow { font-size: 9px; letter-spacing: 1px; }
+  .welcome-copy h1 { margin: 7px 0 5px; font-size: clamp(30px, 8vw, 42px); letter-spacing: -1.7px; }
+  .welcome-description { font-size: 13px; }
+  .desktop-break, .foundation-note, .growth-art { display: none; }
+  .learning-section { padding: 8px 0; }
+  .section-heading { margin-bottom: 8px; }
+  .section-kicker { font-size: 8px; letter-spacing: 1px; }
+  .section-heading h2 { margin-top: 3px; font-size: clamp(17px, 4.7vw, 21px); }
+  .section-hint { display: none; }
+  .progress-summary { gap: 8px; min-height: 50px; margin-bottom: 8px; padding: 5px 8px; border-radius: 14px; }
+  .progress-summary-icon { width: 34px; height: 34px; border-radius: 11px; font-size: 19px; }
+  .progress-summary-copy strong { font-size: 11px; }
+  .progress-summary-copy small { font-size: 9px; }
+  .progress-summary-stars { font-size: 13px; }
+  .progress-backup-actions { gap: 4px; }
+  .progress-backup-actions button { min-height: 34px; padding: 0 7px; font-size: 9px; }
+  .module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .module-card, .puzzle-card, .trace-card { min-height: 110px; padding: 10px 8px; border-width: 1px; border-radius: 16px; text-align: center; }
+  .module-icon { width: 38px; height: 38px; margin: 0 auto 5px; border-radius: 12px; font-size: 24px; }
+  .module-title-row { justify-content: center; gap: 4px; }
+  .module-title-row h3 { font-size: 15px; }
+  .module-title-row span { font-size: 9px; }
+  .module-card p { display: none; }
+  .play-prompt { margin-top: 5px; padding: 5px 7px; font-size: 9px; }
+  .home-footer { min-height: 34px; }
+  .footer-motto { max-width: none; font-size: 9px; }
+  .module-shell { width: calc(100% - 32px); }
+  .module-header { height: 60px; }
+  .module-header .brand-logo { width: 50px; height: 50px; }
+  .module-header-label { font-size: 8px; letter-spacing: .4px; }
+  .back-link { min-width: 82px; min-height: 44px; padding: 0 9px; }
+  .back-link::after { font-size: 13px; }
+  .module-welcome { padding: 15px 0 12px; }
+  .module-welcome-icon { width: 52px; height: 52px; margin-bottom: 7px; border-radius: 17px; font-size: 28px; }
+  .module-welcome .section-kicker { font-size: 9px; }
+  .module-welcome h1 { font-size: 30px; }
+  .module-welcome > p:last-child { font-size: 13px; }
+  .module-activities { grid-template-columns: 1fr; gap: 8px; margin-top: 4px; }
+  .module-activity-card { min-height: 72px; gap: 10px; padding: 9px 11px; border-radius: 16px; }
+  .module-activity-icon { width: 46px; height: 46px; border-radius: 14px; font-size: 24px; }
+  .module-activity-copy { gap: 2px; }
+  .module-activity-copy strong { font-size: 14px; }
+  .module-activity-copy small { font-size: 10px; line-height: 1.3; }
+  .module-footer { padding: 6px 0; font-size: 9px; }
+  .activity-shell { width: calc(100% - 24px); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .activity-header { min-height: 64px; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .activity-header .back-link { min-width: 76px; min-height: 44px; }
+  .activity-header h1 { font-size: 15px; }
+  .activity-eyebrow { font-size: 8px; letter-spacing: .5px; }
+  .stage-tabs { margin: 8px 0; }
+  .stage-tab { min-height: 42px; font-size: 11px; }
+  .activity-board { padding: 10px 10px 12px; }
+}
+
+@media (max-height: 700px) {
+  .growth-art { height: 140px; }
+  .welcome-grid { padding-top: 8px; }
+  .activity-shell { padding-bottom: 6px; }
+  .activity-header { min-height: 62px; }
+  .stage-tabs { margin: 7px 0; }
+  .activity-board { padding-top: 8px; padding-bottom: 10px; }
+  .activity-board .fruit-scene { min-height: 150px; }
+  .activity-board .visual-math-board { margin-top: 8px; }
+}
+
+@media (min-width: 701px) and (max-height: 950px) {
+  .trace-activity .puzzle-prompt { margin: 12px auto 6px; }
+  .trace-ladder { margin-bottom: 8px; }
+  .trace-actions { margin-top: 10px; }
+  .trace-activity .help-row { margin-top: 5px; }
+  .activity-home-nav { padding-top: 4px; }
+}
+
+/* Give each learning choice one clear text area and one strong visual cue. */
+.module-card,
+.puzzle-card,
+.trace-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 174px;
+  padding: 18px 20px;
+  border: 1px solid #e7eaf1;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 3px 12px rgb(43 45 66 / 4%);
+  text-align: left;
+  transform: none;
+}
+
+.module-card:hover,
+.module-card:focus-visible {
+  transform: none;
+  border-color: color-mix(in srgb, var(--accent) 42%, white);
+  box-shadow: 0 5px 16px rgb(43 45 66 / 8%);
+}
+
+.module-title-row { grid-column: 1; grid-row: 1; align-self: end; }
+.module-card p { grid-column: 1; grid-row: 2; margin: 4px 0 0; }
+.play-prompt {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: center;
+  align-self: end;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 0 24px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  font-size: 14px;
+}
+.play-prompt::after { margin-left: 5px; content: "→"; }
+.module-icon {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 78px;
+  height: 78px;
+  margin: 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  font-size: 52px;
+}
+.module-card:hover .module-icon { transform: none; }
+
+.back-link {
+  min-width: 88px;
+  min-height: 46px;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid #e4eaf4;
+  border-radius: 14px;
+  background: white;
+  color: var(--primary);
+  font-size: 15px;
+}
+.back-link::after { font-size: 14px; }
+.back-link:hover { transform: none; border-color: #cbd7ec; background: #f8faff; }
+.back-link:focus-visible { outline: 3px solid rgb(79 124 255 / 28%); outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .module-grid { grid-template-columns: 1fr; gap: 9px; }
+  .module-card,
+  .puzzle-card,
+  .trace-card {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    min-height: 122px;
+    padding: 11px 14px;
+    border-radius: 17px;
+    text-align: left;
+  }
+  .module-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0;
+    border-radius: 18px;
+    font-size: 43px;
+  }
+  .module-title-row { justify-content: flex-start; gap: 7px; }
+  .module-title-row h3 { font-size: 17px; }
+  .module-title-row span { font-size: 10px; }
+  .module-card p { display: block; margin: 2px 0 0; font-size: 11px; }
+  .play-prompt { min-height: 44px; margin-top: 7px; padding: 0 22px; font-size: 13px; }
+}
+
+.teacher-question { position: relative; z-index: 5; width: min(100%, 760px); margin: 0 auto 10px; }
+.teacher-question summary { width: fit-content; min-height: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: #4568c4; font-size: 13px; font-weight: 800; cursor: pointer; }
+.teacher-question summary::after { content: "+"; margin-left: 6px; }
+.teacher-question[open] summary::after { content: "−"; }
+.teacher-question form { position: absolute; top: 38px; left: 0; width: min(100%, 520px); display: grid; gap: 10px; padding: 12px; border: 1px solid #e5eaf3; border-radius: 14px; background: white; box-shadow: 0 10px 24px rgb(43 45 66 / 12%); }
+.teacher-question-prompt { display: grid; gap: 5px; }
+.teacher-question-numbers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.teacher-question label { color: #536078; font-size: 12px; font-weight: 750; }
+.teacher-question input { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid #dce3ef; border-radius: 10px; background: white; color: var(--ink); font: inherit; font-size: 14px; }
+.teacher-question input:focus-visible { outline: 3px solid rgb(79 124 255 / 22%); border-color: #9bb0e2; }
+.teacher-question .primary-action { min-height: 42px; padding: 0 16px; white-space: nowrap; }
+.teacher-question-error { margin: 0; color: #a73737; font-size: 12px; }
+
+@media (max-width: 620px) {
+  .teacher-question-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teacher-question-numbers .primary-action { grid-column: 1 / -1; }
+}
+
+.home-return { min-height: 48px; padding: 0 18px; border-radius: 14px; color: #4568c4; font-size: 14px; }
+.home-return:hover, .home-return:focus-visible { border-color: #cbd7ec; background: #f8faff; outline: 2px solid rgb(79 124 255 / 18%); outline-offset: 2px; }
+.module-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.module-footer .home-return { order: -1; }
+.puzzle-level-shell { width: min(100% - 48px, 1120px); }
+.puzzle-level-title { padding: 18px 0 14px; text-align: center; }
+.puzzle-level-title h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.8px; }
+.puzzle-level-title p { margin: 5px 0 0; color: var(--muted); font-size: 15px; }
+.puzzle-level-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 0; }
+.puzzle-level-picker .module-activity-card { min-height: 96px; gap: 10px; padding: 11px; border-radius: 18px; }
+.puzzle-level-picker .module-activity-icon { width: 48px; height: 48px; border-radius: 15px; font-size: 25px; }
+.puzzle-level-picker .module-activity-copy strong { font-size: 14px; }
+.puzzle-level-picker .module-activity-copy small { font-size: 11px; line-height: 1.35; }
+.puzzle-level-footer { display: flex; justify-content: center; margin-top: auto; padding: 12px 0; }
+.activity-home-nav { display: flex; justify-content: center; margin: auto auto 0; padding: 10px 0 0; }
+.puzzle-prompt { margin: 14px auto 10px; }
+.puzzle-activity .activity-header { border-color: #eeeaf6; }
+.puzzle-activity .activity-board, .puzzle-level-board { border-color: #ece7f5; }
+.trace-activity .puzzle-prompt { min-height: 48px; margin: 8px auto 6px; }
+.trace-activity .trace-curriculum-tabs { margin: 2px 0 6px; }
+.trace-activity .trace-item-picker { margin: 2px auto 8px; }
+.trace-activity .trace-item-picker button { min-width: 54px; min-height: 54px; }
+.trace-activity .trace-ladder { gap: 6px; margin-bottom: 8px; }
+.trace-activity .trace-ladder button { min-height: 48px; }
+.trace-activity .paper-wrap { width: min(100%, 820px); margin-inline: auto; }
+.trace-activity .trace-actions { margin-top: 10px; }
+.trace-activity .help-row { margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .puzzle-level-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .module-activity-copy strong { font-size: 15px; }
+  .module-activity-copy small { font-size: 12px; }
+  .puzzle-level-shell { width: calc(100% - 24px); }
+  .puzzle-level-title { padding: 12px 0 10px; }
+  .puzzle-level-title h1 { font-size: 27px; }
+  .puzzle-level-title p { font-size: 14px; }
+  .puzzle-level-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .puzzle-level-picker .module-activity-card { min-height: 72px; gap: 7px; padding: 8px; border-radius: 14px; }
+  .puzzle-level-picker .module-activity-icon { width: 38px; height: 38px; border-radius: 12px; font-size: 21px; }
+  .puzzle-level-picker .module-activity-copy strong { font-size: 13px; }
+  .puzzle-level-picker .module-activity-copy small { font-size: 10px; }
+  .puzzle-level-picker .module-activity-arrow { font-size: 18px; }
+  .puzzle-level-footer { padding: 8px 0; }
+  .activity-home-nav { margin-top: 8px; }
+  .trace-activity .trace-item-picker { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .trace-activity .trace-item-picker button { min-width: 0; min-height: 54px; padding: 3px; }
+  .trace-activity .trace-item-picker button > span { font-size: 22px; }
+  .trace-activity .trace-ladder { gap: 4px; }
+  .trace-activity .trace-ladder button { min-height: 48px; }
+  .trace-activity .paper-wrap { width: 100%; }
+}
+
+.progress-summary { min-height: 58px; padding: 8px 14px; border-color: #edf0f5; background: #fff; box-shadow: none; }
+.progress-summary-copy { gap: 3px; }
+.progress-summary-copy strong { font-size: 14px; }
+.progress-summary-copy small { font-size: 12px; }
+.progress-summary-stars { font-size: 17px; }
+.section-kicker { font-size: 10px; letter-spacing: 1.2px; }
+.section-heading h2 { font-size: 25px; }
+.welcome-description { font-size: 16px; }
+.module-title-row h3 { font-size: 22px; }
+.module-title-row span { font-size: 13px; }
+.module-card p { font-size: 14px; }
+.play-prompt { min-height: 48px; font-size: 15px; }
+
+@media (max-width: 700px) {
+  .eyebrow { font-size: 10px; letter-spacing: .9px; }
+  .welcome-copy h1 { font-size: clamp(34px, 9vw, 42px); }
+  .welcome-description { font-size: 15px; line-height: 1.4; }
+  .section-kicker { font-size: 9px; letter-spacing: 1px; }
+  .section-heading h2 { font-size: 21px; }
+  .progress-summary { min-height: 54px; }
+  .progress-summary-copy strong { font-size: 13px; }
+  .progress-summary-copy small { font-size: 11px; }
+  .progress-summary-stars { font-size: 16px; }
+  .module-card, .puzzle-card, .trace-card { min-height: 116px; }
+  .module-title-row h3 { font-size: 18px; }
+  .module-title-row span { font-size: 12px; }
+  .module-card p { font-size: 12px; }
+  .play-prompt { min-height: 44px; font-size: 14px; }
 }

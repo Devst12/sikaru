@@ -4,7 +4,7 @@ import { ProgressSummary } from "./progress-summary";
 
 const modules = [
   {
-    href: "/math",
+    href: "/math/addition",
     icon: "🍊",
     title: "गणित",
     english: "Math",
@@ -49,10 +49,6 @@ export default function Home() {
           <p className="welcome-description">
             See it. Make it. Then solve it.<br className="desktop-break" /> Every step builds a strong foundation.
           </p>
-          <div className="foundation-note">
-            <span className="foundation-sparkle" aria-hidden="true">✳</span>
-            <span><strong>तयार छौ?</strong><small>Ready to learn?</small></span>
-          </div>
         </div>
 
         <div className="growth-art" aria-hidden="true">

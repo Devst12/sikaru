@@ -293,6 +293,7 @@ export function PhotoPuzzleActivity() {
       )}
 
       {message && !complete && <p className="photo-puzzle-message" role="status">{message}</p>}
-    </main>
+    <nav className="activity-home-nav"><Link className="home-return" href="/">Go to the home page</Link></nav>
+</main>
   );
 }

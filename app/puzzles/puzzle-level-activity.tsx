@@ -178,5 +178,6 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
       <button className="help-button" onClick={() => setTeacherOpen(!teacherOpen)}><span>✋</span> Ask your teacher</button>
     </div>
     {(hintOpen || teacherOpen) && <aside className="teacher-note"><strong>{teacherOpen ? "Teacher card · Notice and describe" : "A little look"}</strong><p>{teacherOpen ? "Say: Tell me what you notice about these shapes. Ask: What is the same, and what is different? Mix-up: Encourage the child to describe one feature at a time." : config.mode === "pattern" ? "Look at the shapes that repeat. Point to each one as you say its name." : config.mode === "sortColor" || config.mode === "sortSize" ? "Choose one shape, notice its color or size, then tap the matching group." : "Look at one shape at a time. Notice its corners and curved sides."}</p></aside>}
-  </main>;
+  <nav className="activity-home-nav"><Link className="home-return" href="/">Go to the home page</Link></nav>
+</main>;
 }

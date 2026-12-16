@@ -46,5 +46,6 @@ export function MatchingActivity() {
       <details className="child-help-card"><summary>Need a little help?</summary><p>Look at the shape. Find the shadow with the same outline. Hold the shape, move it, then let go.</p></details>
       <details className="child-help-card"><summary>For the grown-up</summary><p>Ask the child to name one thing about the shape. Let them try each shadow without rushing.</p></details>
     </div>
-  </main>;
+  <nav className="activity-home-nav"><Link className="home-return" href="/">Go to the home page</Link></nav>
+</main>;
 }

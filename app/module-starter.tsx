@@ -43,7 +43,9 @@ export function ModuleStarter({ title, english, icon, accent, foundation, steps,
           </Link>
         ))}
       </section>
-      <footer className="module-footer">सबल जग बलियो जग <span>·</span> A strong foundation for every little learner</footer>
+      <footer className="module-footer">
+        <Link className="home-return" href="/">Go to the home page</Link>
+        सबल जग बलियो जग <span>·</span> A strong foundation for every little learner</footer>
     </main>
   );
 }

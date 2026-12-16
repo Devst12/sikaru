@@ -130,7 +130,18 @@ function neatness(ink: DrawPoint[][], parts: DrawPoint[][]): number {
 function toPath(line: DrawPoint[]): string {
   // A single tap is drawn as a round dot.
   const points = line.length === 1 ? [line[0], line[0]] : line;
-  return points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
+  if (points.length < 3) {
+    return points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
+  }
+  const commands = [`M ${points[0].x} ${points[0].y}`];
+  for (let index = 1; index < points.length - 1; index++) {
+    const point = points[index];
+    const next = points[index + 1];
+    commands.push(`Q ${point.x} ${point.y} ${(point.x + next.x) / 2} ${(point.y + next.y) / 2}`);
+  }
+  const last = points[points.length - 1];
+  commands.push(`L ${last.x} ${last.y}`);
+  return commands.join(" ");
 }
 
 // Inline styles, so the guide looks the same whatever the stylesheet says.
@@ -162,6 +173,7 @@ export function StrokeActivity() {
   const [contentNotice, setContentNotice] = useState("");
   const [result, setResult] = useState<ScoreResult["stars"] | null>(null);
   const inkRef = useRef<DrawPoint[][]>([]);
+  const inkFrameRef = useRef<number | null>(null);
   const partRefs = useRef<(SVGPathElement | null)[]>([]);
   const groupStrokes = strokes.filter((stroke) => groupFor(stroke) === group);
   const items = [...new Map(groupStrokes.map((stroke) => [itemFor(stroke), stroke])).entries()];
@@ -240,6 +252,10 @@ export function StrokeActivity() {
   // Clear drawing state after the SVG paths update, before the next visible frame.
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
+      if (inkFrameRef.current !== null) {
+        window.cancelAnimationFrame(inkFrameRef.current);
+        inkFrameRef.current = null;
+      }
       inkRef.current = [];
       setInk([]);
       setDoneParts([]);
@@ -268,14 +284,26 @@ export function StrokeActivity() {
   }, []);
 
   // Converts screen coordinates to SVG coordinates, even if the SVG is letterboxed.
-  function readPoint(event: PointerEvent<SVGSVGElement>): DrawPoint {
-    const matrix = event.currentTarget.getScreenCTM();
+  function readPoint(event: { clientX: number; clientY: number }, svg: SVGSVGElement): DrawPoint {
+    const matrix = svg.getScreenCTM();
     if (!matrix) return { x: 0, y: 0 };
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
     return { x: point.x, y: point.y };
   }
 
+  function scheduleInkRender() {
+    if (inkFrameRef.current !== null) return;
+    inkFrameRef.current = window.requestAnimationFrame(() => {
+      inkFrameRef.current = null;
+      setInk(inkRef.current.map((line) => [...line]));
+    });
+  }
+
   function resetAttempt() {
+    if (inkFrameRef.current !== null) {
+      window.cancelAnimationFrame(inkFrameRef.current);
+      inkFrameRef.current = null;
+    }
     setDrawing(false);
     inkRef.current = [];
     setInk([]);
@@ -296,27 +324,34 @@ export function StrokeActivity() {
     if (!event.isPrimary || event.button !== 0 || helpStep === 0 || complete) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     // Earlier lines stay on the paper.
-    inkRef.current = [...inkRef.current, [readPoint(event)]];
-    setInk(inkRef.current);
+    inkRef.current = [...inkRef.current, [readPoint(event.nativeEvent, event.currentTarget)]];
+    setInk(inkRef.current.map((line) => [...line]));
     setDrawing(true);
     setMessage("");
   }
 
   function addPoint(point: DrawPoint) {
     const lines = inkRef.current;
-    inkRef.current = [...lines.slice(0, -1), [...lines[lines.length - 1], point]];
-    setInk(inkRef.current);
+    const activeLine = lines[lines.length - 1];
+    if (!activeLine) return;
+    const previous = activeLine[activeLine.length - 1];
+    if (previous && Math.hypot(point.x - previous.x, point.y - previous.y) < 0.75) return;
+    activeLine.push(point);
+    scheduleInkRender();
   }
 
   function continueDrawing(event: PointerEvent<SVGSVGElement>) {
     if (!drawing || !event.isPrimary) return;
-    addPoint(readPoint(event));
+    const nativeEvent = event.nativeEvent;
+    const coalesced = nativeEvent.getCoalescedEvents?.() ?? [];
+    const points = coalesced.length ? coalesced : [nativeEvent];
+    points.forEach((point) => addPoint(readPoint(point, event.currentTarget)));
   }
 
   function endDrawing(event: PointerEvent<SVGSVGElement>) {
     if (!drawing || !event.isPrimary) return;
     setDrawing(false);
-    addPoint(readPoint(event));
+    addPoint(readPoint(event.nativeEvent, event.currentTarget));
     const parts = readParts();
     // All ink counts, so a part can take several lines, and one line can finish several parts.
     const done = parts.map((part, index) => Boolean(doneParts[index]) || (part.length > 0 && coverage(part, inkRef.current) >= PART_DONE));
@@ -340,7 +375,7 @@ export function StrokeActivity() {
   function undoLine() {
     if (inkRef.current.length === 0) return;
     inkRef.current = inkRef.current.slice(0, -1);
-    setInk(inkRef.current);
+    setInk(inkRef.current.map((line) => [...line]));
     const parts = readParts();
     setDoneParts(parts.map((part) => part.length > 0 && coverage(part, inkRef.current) >= PART_DONE));
     setResult(null);
@@ -391,7 +426,7 @@ export function StrokeActivity() {
   return (
     <main className="activity-shell trace-activity">
       <header className="activity-header">
-        <Link className="back-link" href="/trace" aria-label="Back to tracing">←</Link>
+        <Link className="back-link" href="/" aria-label="Back to home">←</Link>
         <div><span className="activity-eyebrow">TRACE PRACTICE</span><h1>{traceHeading(selectedStroke, group)}</h1></div>
         <span className="activity-level"><span>{complete ? "Finished" : `Part ${(watching ? Math.min(demo.part, activeStrokes.length - 1) : currentIndex) + 1} of ${activeStrokes.length}`}</span></span>
       </header>
@@ -479,6 +514,7 @@ export function StrokeActivity() {
         <button className="help-button" onClick={() => setTeacherOpen(!teacherOpen)}><span>✋</span> Ask your teacher</button>
       </div>
       {(hintOpen || teacherOpen) && <aside className="teacher-note"><strong>{teacherOpen ? "Grown-up tip" : "Try this"}</strong>{teacherOpen ? <><p lang="ne">हरियो बिन्दुबाट सुरु गरेर रेखासँगै बिस्तारै औँला चलाउनुहोस्।</p><p>Ask: Where does the line begin? Let the child draw slowly and praise their effort.</p></> : <p>{HELP_STEPS[helpStep]}: start at the green dot and follow the line.</p>}</aside>}
-    </main>
+    <nav className="activity-home-nav"><Link className="home-return" href="/">Go to the home page</Link></nav>
+</main>
   );
 }

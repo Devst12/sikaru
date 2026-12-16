@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { recordActivityResult } from "@/app/engine/progress";
 
 type Operation = "add" | "subtract" | "multiply" | "divide";
@@ -38,30 +38,22 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 function makeRandomProblem(operation: Operation, previous: MathProblem): MathProblem {
-  let left = previous.left;
-  let right = previous.right;
-  let answer = previous.answer;
-
-  for (let attempt = 0; attempt < 12 && left === previous.left && right === previous.right; attempt += 1) {
-    if (operation === "add") {
-      left = randomInteger(1, 5);
-      right = randomInteger(1, 10 - left);
-      answer = left + right;
-    } else if (operation === "subtract") {
-      left = randomInteger(2, 10);
-      right = randomInteger(1, left - 1);
-      answer = left - right;
-    } else if (operation === "multiply") {
-      left = randomInteger(2, 3);
-      right = randomInteger(2, 3);
-      answer = left * right;
-    } else {
-      right = randomInteger(2, 4);
-      answer = randomInteger(2, Math.max(2, Math.floor(10 / right)));
-      left = answer * right;
-    }
+  const pairs: [number, number][] = [];
+  if (operation === "add") {
+    for (let left = 1; left <= 9; left += 1) for (let right = 1; left + right <= 10; right += 1) pairs.push([left, right]);
+  } else if (operation === "subtract") {
+    for (let left = 2; left <= 10; left += 1) for (let right = 1; right < left; right += 1) pairs.push([left, right]);
+  } else if (operation === "multiply") {
+    for (let left = 2; left <= 3; left += 1) for (let right = 2; left * right <= 10; right += 1) pairs.push([left, right]);
+  } else {
+    for (let right = 2; right <= 4; right += 1) for (let answer = 1; answer * right <= 10; answer += 1) pairs.push([answer * right, right]);
   }
-
+  const alternatives = pairs.filter(([left, right]) => left !== previous.left || right !== previous.right);
+  const [left, right] = alternatives[randomInteger(0, alternatives.length - 1)] ?? pairs[0];
+  const answer = operation === "add" ? left + right
+    : operation === "subtract" ? left - right
+      : operation === "multiply" ? left * right
+        : left / right;
   const distractors = shuffled([answer - 1, answer + 1, answer - 2, answer + 2]
     .filter((choice) => choice >= 0 && choice <= 10 && choice !== answer))
     .slice(0, 2);
@@ -76,8 +68,13 @@ export function AdditionActivity() {
   const [watched, setWatched] = useState(false);
   const [buildCount, setBuildCount] = useState(0);
   const [buildComplete, setBuildComplete] = useState(false);
-  const [solvedWays, setSolvedWays] = useState<VisualWay[]>([]);
   const [problem, setProblem] = useState<MathProblem>(problems.add);
+  const [teacherQuestion, setTeacherQuestion] = useState("");
+  const [teacherQuestionText, setTeacherQuestionText] = useState("");
+  const [teacherLeft, setTeacherLeft] = useState("3");
+  const [teacherRight, setTeacherRight] = useState("4");
+  const [teacherError, setTeacherError] = useState("");
+  const teacherQuestionDetails = useRef<HTMLDetailsElement>(null);
   const [revealed, setRevealed] = useState(false);
   const [phase, setPhase] = useState<ExplanationPhase>(null);
   const [message, setMessage] = useState("");
@@ -100,14 +97,17 @@ export function AdditionActivity() {
     setOperation(next);
     setWay("objects");
     setProblem(problems[next]);
+    setTeacherLeft(String(problems[next].left));
+    setTeacherRight(String(problems[next].right));
+    setTeacherError("");
     setStage("watch");
     setWatched(false);
     setBuildCount(0);
     setBuildComplete(false);
-    setSolvedWays([]);
     setRevealed(false);
     setPhase(null);
     setMessage("");
+    setTeacherQuestion("");
   }
 
   function showIdea() {
@@ -157,7 +157,6 @@ export function AdditionActivity() {
   function chooseAnswer(answer: number) {
     if (answer === problem.answer) {
       recordActivityResult(`math-${operation}`, 3);
-      setSolvedWays((previous) => previous.includes(way) ? previous : [...previous, way]);
       setStage("done");
       setRevealed(true);
       setPhase("done");
@@ -187,7 +186,36 @@ export function AdditionActivity() {
     setWatched(false);
     setBuildCount(0);
     setBuildComplete(false);
-    setSolvedWays([]);
+    setMessage("");
+    setTeacherQuestion("");
+  }
+
+  function useTeacherQuestion(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const left = Number(teacherLeft);
+    const right = Number(teacherRight);
+    const answer = operation === "add" ? left + right
+      : operation === "subtract" ? left - right
+        : operation === "multiply" ? left * right
+          : left / right;
+    if (!Number.isInteger(left) || !Number.isInteger(right) || left < 1 || right < 1 || left > 10 || right > 10 || answer < 0 || answer > 10 || !Number.isInteger(answer)) {
+      setTeacherError("Use numbers from 1 to 10. The answer must be a whole number from 0 to 10.");
+      return;
+    }
+    clearTimers();
+    if (teacherQuestionDetails.current) teacherQuestionDetails.current.open = false;
+    const distractors = [answer - 1, answer + 1, answer - 2, answer + 2]
+      .filter((choice, index, choices) => choice >= 0 && choice <= 10 && choice !== answer && choices.indexOf(choice) === index)
+      .slice(0, 2);
+    setProblem({ left, right, answer, choices: shuffled([answer, ...distractors]) });
+    setTeacherQuestion(teacherQuestionText.trim() || `What is ${left} ${operationSymbol(operation)} ${right}?`);
+    setTeacherError("");
+    setRevealed(false);
+    setPhase(null);
+    setStage("watch");
+    setWatched(false);
+    setBuildCount(0);
+    setBuildComplete(false);
     setMessage("");
   }
 
@@ -241,12 +269,6 @@ export function AdditionActivity() {
     setMessage("Choose the number that answers the question.");
   }
 
-  function tryAnotherWay() {
-    const ways = waysByOperation[operation].map((item) => item.id);
-    const next = ways[(ways.indexOf(way) + 1) % ways.length];
-    chooseWay(next);
-  }
-
   const resultCircleCount = phase === null || operation === "divide"
     ? 0
     : operation === "multiply"
@@ -273,10 +295,28 @@ export function AdditionActivity() {
               ["divide", "Share"],
             ] as const).map(([key, label]) => <button className={operation === key ? "selected" : ""} onClick={() => changeOperation(key)} aria-pressed={operation === key} key={key}>{label}</button>)}
           </div>
-          <button className="new-question-button" onClick={nextQuestion} disabled={solvedWays.length < 2} title={solvedWays.length < 2 ? "Solve this idea in two different ways first" : undefined}>🎲 New question</button>
+          <button className="new-question-button" onClick={nextQuestion}>New question</button>
         </div>
 
-        <p className="visual-math-prompt">{operation === "add" ? "How many circles altogether?" : operation === "subtract" ? "How many circles are left?" : operation === "multiply" ? `${problem.left} groups. ${problem.right} in each.` : "How many on each plate?"}</p>
+        <details className="teacher-question" ref={teacherQuestionDetails}>
+          <summary>Teacher question</summary>
+          <form onSubmit={useTeacherQuestion}>
+            <label className="teacher-question-prompt">Question
+              <input value={teacherQuestionText} onChange={(event) => setTeacherQuestionText(event.target.value)} placeholder="Type a question for your learner" />
+            </label>
+            <div className="teacher-question-numbers">
+              <label>First number
+                <input type="number" min="1" max="10" value={teacherLeft} onChange={(event) => setTeacherLeft(event.target.value)} />
+              </label>
+              <label>Second number
+                <input type="number" min="1" max="10" value={teacherRight} onChange={(event) => setTeacherRight(event.target.value)} />
+              </label>
+              <button className="primary-action" type="submit">Use question</button>
+            </div>
+            {teacherError && <p className="teacher-question-error" role="alert">{teacherError}</p>}
+          </form>
+        </details>
+        <p className="visual-math-prompt">{teacherQuestion || (operation === "add" ? "How many circles altogether?" : operation === "subtract" ? "How many circles are left?" : operation === "multiply" ? `${problem.left} groups. ${problem.right} in each.` : "How many on each plate?")}</p>
 
         <div className="math-equation" aria-label={`${problem.left} ${operationSymbol(operation)} ${problem.right} equals ${revealed ? problem.answer : "question mark"}`}>
           <span>{problem.left}</span><b>{operationSymbol(operation)}</b><span>{problem.right}</span><b>=</b><strong>{revealed ? problem.answer : "?"}</strong>
@@ -415,10 +455,8 @@ export function AdditionActivity() {
             </div>
           </div>}
           {stage === "done" && <div className="math-completion-actions">
-            <p className="mastery-progress">🌟 {solvedWays.length} of 2 ways understood</p>
-            <button className="secondary-action math-again-button" onClick={tryAgain}>Try this way again</button>
-            {solvedWays.length < 2 && <button className="primary-action next-question-button" onClick={tryAnotherWay}>Try another way <span aria-hidden="true">→</span></button>}
-            {solvedWays.length >= 2 && <button className="primary-action next-question-button" onClick={nextQuestion}>Next question <span aria-hidden="true">→</span></button>}
+            <button className="secondary-action math-again-button" onClick={tryAgain}>Try again</button>
+            <button className="primary-action next-question-button" onClick={nextQuestion}>Next question</button>
           </div>}
         </div>
       </section>

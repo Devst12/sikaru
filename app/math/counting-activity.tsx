@@ -19,6 +19,23 @@ const countingWays: { id: CountingWay; label: string }[] = [
 
 const STARTER_LESSON = bundledCounting[0];
 
+function makeNextCountingLesson(previous: CountingLesson): CountingLesson {
+  const counts = [1, 2, 3, 4, 5].filter((count) => count !== previous.answer);
+  const answer = counts[Math.floor(Math.random() * counts.length)];
+  const fruitPool = STARTER_LESSON.objects;
+  const objects = Array.from({ length: answer }, (_, index) => ({
+    ...fruitPool[index % fruitPool.length],
+    id: `fruit-${index + 1}`,
+  }));
+  return {
+    ...STARTER_LESSON,
+    id: `count-fruit-${answer}`,
+    answer,
+    objects,
+    question: "Count the fruit. How many are there?",
+  };
+}
+
 export function CountingActivity() {
   const [lesson, setLesson] = useState<CountingLesson>(STARTER_LESSON);
   const [way, setWay] = useState<CountingWay>("objects");
@@ -99,10 +116,14 @@ export function CountingActivity() {
     setMessage("");
   }
 
-  function reset() {
+  function nextQuestion() {
+    setLesson(makeNextCountingLesson(lesson));
+    setWay("objects");
     setBuilt([]);
     setWatched(false);
     setMessage("");
+    setHintOpen(false);
+    setTeacherOpen(false);
     setStage("watch");
   }
 
@@ -179,7 +200,7 @@ export function CountingActivity() {
         {stage === "build" && <div className="build-footer"><span>In your basket</span><strong>{built.length} <small>of {lesson.answer}</small></strong><button className="primary-action" onClick={() => { if (built.length === lesson.answer) { setMessage(""); setStage("solve"); } else { setMessage(`Keep going. Put all ${lesson.answer} fruits in the basket first.`); } }}>Check my basket <span aria-hidden="true">→</span></button></div>}
         {stage === "solve" && <div className="answer-options" aria-label="Choose the number of fruits">{[lesson.answer - 1, lesson.answer, lesson.answer + 1].map((answer) => <button className="answer-button" key={answer} onClick={() => chooseAnswer(answer)} aria-label={`Choose ${answer} fruits`}>{answer}</button>)}</div>}
         {(stage === "done" || message) && <div className="kind-feedback" role="status"><span aria-hidden="true">✨</span> {message}</div>}
-        {stage === "done" && <button className="primary-action replay-action" onClick={reset}>Play again <span aria-hidden="true">↻</span></button>}
+        {stage === "done" && <button className="primary-action replay-action" onClick={nextQuestion}>Next question</button>}
       </section>
 
       <div className="help-row">
