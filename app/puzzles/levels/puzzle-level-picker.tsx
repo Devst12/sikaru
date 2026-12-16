@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useLearnerProgress } from "@/app/engine/progress";
 
 const descriptions = [
-  "Match the same shapes.", "Remember more shape friends.", "Sort by color.", "Sort by size.",
-  "Finish the repeating pattern.", "Spot what repeats.", "Find the circle.", "Find the diamond.",
-  "Build a little house.", "Build the rocket.",
+  "Find the circle.", "Find the triangle.", "Sort by color.", "Sort by size.",
+  "Finish the repeating pattern.", "Spot what repeats.", "Find the square.", "Find the diamond.",
+  "Build a little house.", "Build the rocket.", "Keep the pattern going.", "Find the star.",
+  "Build a boat.", "Finish the shape train.",
 ];
 
 export function PuzzleLevelPicker() {

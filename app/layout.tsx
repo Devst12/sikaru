@@ -14,7 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className="h-full antialiased"
     >
-    <body className="min-h-full flex flex-col">
+    <body className="min-h-full flex flex-col" suppressHydrationWarning>
       <ServiceWorkerRegister />
       {children}
     </body>

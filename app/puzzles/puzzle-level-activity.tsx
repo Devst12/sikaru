@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { recordActivityResult } from "@/app/engine/progress";
-import { DragMatchBoard, type MatchPair } from "./drag-match-board";
 
 type ShapeId = "circle" | "triangle" | "square" | "star" | "diamond";
 type Shape = { id: ShapeId; glyph: string; label: string; color: "blue" | "orange"; size: "big" | "small" };
-type PuzzleMode = "match" | "sortColor" | "sortSize" | "pattern" | "fit" | "build";
-type PuzzleLevel = { title: string; instruction: string; mode: PuzzleMode; pairCount?: number; pattern?: ShapeId[]; fit?: ShapeId; pieces?: ShapeId[] };
+type PuzzleMode = "sortColor" | "sortSize" | "pattern" | "fit" | "build";
+type PuzzleLevel = { title: string; instruction: string; mode: PuzzleMode; pattern?: ShapeId[]; fit?: ShapeId; pieces?: ShapeId[] };
 
 const SHAPES: Shape[] = [
   { id: "circle", glyph: "●", label: "circle", color: "blue", size: "big" },
@@ -19,16 +18,20 @@ const SHAPES: Shape[] = [
 ];
 
 const LEVELS: PuzzleLevel[] = [
-  { title: "Find the same shapes", instruction: "Drag each shape onto its matching shadow.", mode: "match", pairCount: 2 },
-  { title: "Find more shape friends", instruction: "Drag all four shapes to their matching shadows.", mode: "match", pairCount: 4 },
+  { title: "Find the circle", instruction: "Choose the shape that matches the outline clue.", mode: "fit", fit: "circle" },
+  { title: "Find the triangle", instruction: "Look at the corners. Which shape fits?", mode: "fit", fit: "triangle" },
   { title: "Sort by color", instruction: "Choose a shape, then put it with its color friends.", mode: "sortColor" },
   { title: "Sort by size", instruction: "Put each shape with the big or small friends.", mode: "sortSize" },
   { title: "Finish the pattern", instruction: "Look at the shapes. Which one comes next?", mode: "pattern", pattern: ["circle", "triangle", "circle", "triangle", "circle"] },
   { title: "Spot what repeats", instruction: "Look carefully at the repeating shape pattern.", mode: "pattern", pattern: ["star", "star", "diamond", "star", "star", "diamond", "star"] },
-  { title: "Find the circle", instruction: "Choose the shape that matches the outline clue.", mode: "fit", fit: "circle" },
+  { title: "Find the square", instruction: "Choose the shape with four equal sides.", mode: "fit", fit: "square" },
   { title: "Find the diamond", instruction: "Turn the shape in your mind. Which one fits?", mode: "fit", fit: "diamond" },
   { title: "Build a little house", instruction: "Put the triangle roof and square body in place.", mode: "build", pieces: ["triangle", "square"] },
   { title: "Build the rocket", instruction: "Place every shape piece to finish the rocket.", mode: "build", pieces: ["triangle", "square", "circle", "triangle"] },
+  { title: "Keep the pattern going", instruction: "Look for the three-shape repeat.", mode: "pattern", pattern: ["circle", "square", "star", "circle", "square", "star", "circle"] },
+  { title: "Find the star", instruction: "Choose the star from the shape friends.", mode: "fit", fit: "star" },
+  { title: "Build a boat", instruction: "Put the sail, boat, and window in place.", mode: "build", pieces: ["triangle", "square", "circle"] },
+  { title: "Finish the shape train", instruction: "Which shape comes next in the train?", mode: "pattern", pattern: ["diamond", "circle", "star", "diamond", "circle", "star", "diamond", "circle"] },
 ];
 
 function shape(id: ShapeId): Shape {
@@ -37,7 +40,6 @@ function shape(id: ShapeId): Shape {
 
 export function PuzzleLevelActivity({ level }: { level: number }) {
   const config = LEVELS[level - 1];
-  const [matchComplete, setMatchComplete] = useState(false);
   const [selectedShape, setSelectedShape] = useState<ShapeId | null>(null);
   const [sorted, setSorted] = useState<string[]>([]);
   const [sequenceChoice, setSequenceChoice] = useState<ShapeId | null>(null);
@@ -46,22 +48,11 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
   const [hintOpen, setHintOpen] = useState(false);
   const [teacherOpen, setTeacherOpen] = useState(false);
 
-  const matchingPairs: MatchPair[] = Array.from({ length: config.pairCount ?? 0 }, (_, index) => {
-    const item = SHAPES[index % SHAPES.length];
-    return { id: item.id, shape: item.glyph, label: item.label };
-  });
   const target = config.fit ? shape(config.fit) : null;
-  const complete = config.mode === "match" ? matchComplete
-    : config.mode === "sortColor" || config.mode === "sortSize" ? sorted.length === SHAPES.length
+  const complete = config.mode === "sortColor" || config.mode === "sortSize" ? sorted.length === SHAPES.length
       : config.mode === "pattern" ? sequenceChoice === config.pattern!.at(-1)
         : config.mode === "fit" ? selectedShape === config.fit
           : built.length > 0 && built.every((piece, index) => piece === config.pieces![index]);
-
-  function completeMatchingLevel() {
-    setMatchComplete(true);
-    recordActivityResult(`puzzle-level-${level}`, 3);
-    setMessage("You matched every shape!");
-  }
 
   function sortInto(bucket: "blue" | "orange" | "big" | "small") {
     if (complete) return;
@@ -125,7 +116,6 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
   }
 
   function restart() {
-    setMatchComplete(false);
     setSorted([]);
     setSelectedShape(null);
     setSequenceChoice(null);
@@ -137,12 +127,10 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
     <header className="activity-header">
       <Link className="back-link" href="/puzzles/levels" aria-label="Back to puzzle levels">←</Link>
       <div><span className="activity-eyebrow">PUZZLE PLAYGROUND · LEVEL {level}</span><h1>{config.title}</h1></div>
-      <span className="activity-level">🧩 <span>{level} / 10</span></span>
+      <span className="activity-level">🧩 <span>{level} / {LEVELS.length}</span></span>
     </header>
     <div className="puzzle-prompt"><span aria-hidden="true">🦊</span><p>{config.instruction}</p></div>
     <section className="puzzle-level-board" aria-label={`Puzzle level ${level}`}>
-      {config.mode === "match" && <DragMatchBoard pairs={matchingPairs} onComplete={completeMatchingLevel} />}
-
       {(config.mode === "sortColor" || config.mode === "sortSize") && <>
         <div className="puzzle-piece-tray">{SHAPES.filter((item) => !sorted.includes(item.id)).map((item) => <button className={`puzzle-piece-choice ${selectedShape === item.id ? "selected" : ""} ${item.color}`} key={item.id} onClick={() => setSelectedShape(item.id)} aria-pressed={selectedShape === item.id}><span className={item.size}>{item.glyph}</span><small>{item.label}</small></button>)}</div>
         <div className="sort-buckets">
@@ -167,7 +155,7 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
       {message && <p className="kind-feedback" role="status">✨ {message}</p>}
     </section>
     <div className="puzzle-level-actions">
-      {complete && config.mode !== "match" && <button className="primary-action" onClick={restart}>Play again <span aria-hidden="true">↻</span></button>}
+      {complete && <button className="primary-action" onClick={restart}>Play again <span aria-hidden="true">↻</span></button>}
       {level > 1 && <Link className="secondary-action puzzle-level-nav" href={`/puzzles/level/${level - 1}`}>Previous</Link>}
       {level < LEVELS.length && (complete
         ? <Link className="primary-action puzzle-level-nav" href={`/puzzles/level/${level + 1}`}>Next level <span aria-hidden="true">→</span></Link>
