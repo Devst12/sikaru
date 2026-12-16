@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PuzzleLevelPicker } from "./puzzle-level-picker";
 
 export default function PuzzleLevelsPage() {
-  return <main className="module-shell puzzle-level-shell">
+  return <main className="module-shell puzzle-level-shell puzzle-module">
     <header className="module-header">
       <Link className="back-link" href="/puzzles" aria-label="Back to puzzles">←</Link>
       <Link className="brand" href="/" aria-label="Sikaru home"><Image className="brand-logo" src="/logo.png" width={816} height={816} alt="" /></Link>

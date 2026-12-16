@@ -13,7 +13,7 @@ type ModuleStarterProps = {
 
 export function ModuleStarter({ title, english, icon, accent, foundation, steps, activities }: ModuleStarterProps) {
   return (
-    <main className="module-shell">
+    <main className={`module-shell ${accent}-module`}>
       <header className="module-header">
         <Link className="back-link" href="/" aria-label="Back to learning garden">←</Link>
         <Link className="brand" href="/" aria-label="Sikaru home"><Image className="brand-logo" src="/logo.png" width={816} height={816} alt="" /></Link>

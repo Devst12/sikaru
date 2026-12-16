@@ -84,7 +84,7 @@ export function CountingActivity() {
   }
 
   return (
-    <main className="activity-shell">
+    <main className="activity-shell math-activity">
       <header className="activity-header">
         <Link className="back-link" href="/math" aria-label="Back to math">←</Link>
         <div><span className="activity-eyebrow">MATH · COUNTING</span><h1>{lesson.title}</h1></div>

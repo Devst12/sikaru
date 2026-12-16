@@ -238,7 +238,7 @@ export function AdditionActivity() {
         : phase === "count" || phase === "answer" || phase === "done" ? problem.answer : problem.left;
 
   return (
-    <main className="activity-shell visual-math-activity">
+    <main className="activity-shell visual-math-activity math-activity">
       <header className="activity-header">
         <Link className="back-link" href="/" aria-label="Back to home">←</Link>
         <div><span className="activity-eyebrow">MATH · GROUPS AND SHARING</span><h1>Let’s see the numbers</h1></div>
