@@ -1263,6 +1263,41 @@ body {
 .photo-piece-card { border: 2px solid var(--ink); box-shadow: 0 4px 0 color-mix(in srgb, var(--puzzle) 30%, white); }
 .photo-piece-card:active { cursor: grabbing; }
 
+/* Darken text and interactive accents so labels remain readable on classroom displays. */
+:root {
+  --ink: #202744;
+  --muted: #555d70;
+  --primary: #3453bd;
+  --math: #a64a0a;
+  --puzzle: #5c35b4;
+  --trace: #176d3e;
+  --guide: #766a58;
+}
+
+.section-kicker { color: #715a3b; }
+.progress-summary-stars, .activity-level { color: #765700; }
+.path-connector, .footer-motto i, .module-footer span, .footer-sprinkles { color: #6b6255; }
+.footer-sprinkles span:nth-child(2) { color: #765900; }
+.puzzle-piece-choice > span, .sort-bucket span, .shape-pattern span { color: #3453bd; }
+.puzzle-piece-choice.orange > span { color: #9a4100; }
+.fit-outline span, .assembly-slot, .assembly-slot.filled { color: #53617c; }
+.counting-way-switch button, .trace-curriculum-tabs button, .trace-ladder button { color: #555d70; }
+.stroke-picker button, .trace-letter-choice, .trace-curriculum-tabs button.selected,
+.trace-ladder button.active, .trace-activity .activity-header .activity-eyebrow { color: #176d3e; }
+.nepali-letter-section h2, .nepali-consonant-row > h3 { color: #176d3e; }
+.nepali-letter-section h2 b, .model-operator, .model-equals, .result-question, .plate-question { color: #625748; }
+.stage-tab.active, .counting-way-switch button.selected, .operation-switch button.selected,
+.story-scene > strong { color: #944805; }
+.puzzle-level-locked .module-activity-arrow { color: #596273; }
+.shape-pattern strong { color: #944805; }
+.counting-ten-frame p, .counting-dot-pattern p, .counting-number-line p { color: #555d70; }
+.counting-number-line button.visited, .answer-button { color: #944805; }
+.math-number-form > b { color: #5b6478; }
+.guide-dot circle { stroke: #3453bd; }
+.photo-puzzle-slot:focus-visible { stroke: #3453bd; }
+.numberline-hop { stroke: #3453bd; }
+.numberline-hop-label { fill: #944805; }
+
 input, select, textarea { accent-color: var(--primary); }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #2f80ed; outline-offset: 2px; }
 

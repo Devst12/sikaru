@@ -78,29 +78,27 @@ export function orderScore(user: Strokes, template: Strokes): number {
   return 1 - swaps / pairCount;
 }
 
+function singleStrokeDirectionScore(userStroke: Point[] | undefined, templateStroke: Point[] | undefined): number {
+  if (!userStroke || !templateStroke || userStroke.length < 2 || templateStroke.length < 2) return 0;
+
+  // Compare the whole path in both orientations. Endpoint vectors alone fail
+  // for loops and curves whose start and end points are close together.
+  const pointCount = Math.min(userStroke.length, templateStroke.length);
+  let forwardDistance = 0;
+  let reverseDistance = 0;
+  for (let pointIndex = 0; pointIndex < pointCount; pointIndex += 1) {
+    forwardDistance += distance(userStroke[pointIndex], templateStroke[pointIndex]);
+    reverseDistance += distance(userStroke[pointIndex], templateStroke[templateStroke.length - 1 - pointIndex]);
+  }
+  const totalDistance = forwardDistance + reverseDistance;
+  return totalDistance === 0 ? 1 : reverseDistance / totalDistance;
+}
+
 export function directionScore(user: Strokes, template: Strokes): number {
   const strokeCount = Math.max(user.length, template.length);
   if (strokeCount === 0) return 0;
-
-  let total = 0;
-  for (let index = 0; index < strokeCount; index += 1) {
-    const userStroke = user[index];
-    const templateStroke = template[index];
-    if (!userStroke || !templateStroke || userStroke.length < 2 || templateStroke.length < 2) continue;
-
-    const userStart = userStroke[0];
-    const userEnd = userStroke[userStroke.length - 1];
-    const templateStart = templateStroke[0];
-    const templateEnd = templateStroke[templateStroke.length - 1];
-    const userLength = distance(userStart, userEnd);
-    const templateLength = distance(templateStart, templateEnd);
-    if (userLength === 0 || templateLength === 0) continue;
-
-    const dot = ((userEnd.x - userStart.x) * (templateEnd.x - templateStart.x)
-      + (userEnd.y - userStart.y) * (templateEnd.y - templateStart.y)) / (userLength * templateLength);
-    total += (Math.max(-1, Math.min(1, dot)) + 1) / 2;
-  }
-  return total / strokeCount;
+  return Array.from({ length: strokeCount }, (_, index) => singleStrokeDirectionScore(user[index], template[index]))
+    .reduce((total, score) => total + score, 0) / strokeCount;
 }
 
 export function starsForScore(score: number): ScoreResult["stars"] {
@@ -132,5 +130,12 @@ export function scoreAttempt(userStrokes: Strokes, templateStrokes: Strokes, opt
     + (options.scoreOrder === false ? 0 : order * SCORING_WEIGHTS.order);
   const score = activeWeight === 0 ? 0 : Math.max(0, Math.min(1, weighted / activeWeight));
 
-  return { coverage, precision, direction, order, score, stars: starsForScore(score) };
+  let stars = starsForScore(score);
+  const containsReversedStroke = options.scoreDirection !== false && normalizedUser.some((stroke, index) =>
+    singleStrokeDirectionScore(stroke, normalizedTemplate[index]) < 0.35);
+  // Three stars mean the child followed both the guide's stroke order and
+  // direction. A strong coverage score cannot compensate for reversing one.
+  if (stars === 3 && ((options.scoreOrder !== false && order < 1) || containsReversedStroke)) stars = 2;
+
+  return { coverage, precision, direction, order, score, stars };
 }

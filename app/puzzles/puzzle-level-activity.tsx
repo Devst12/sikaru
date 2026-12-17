@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { recordActivityResult } from "@/app/engine/progress";
+import { useEffect, useState } from "react";
+import { recordActivityResult, useLearnerProgress } from "@/app/engine/progress";
 
 type ShapeId = "circle" | "triangle" | "square" | "star" | "diamond";
 type Shape = { id: ShapeId; glyph: string; label: string; color: "blue" | "orange"; size: "big" | "small" };
@@ -39,6 +39,8 @@ function shape(id: ShapeId): Shape {
 }
 
 export function PuzzleLevelActivity({ level }: { level: number }) {
+  const progress = useLearnerProgress();
+  const [progressReady, setProgressReady] = useState(false);
   const config = LEVELS[level - 1];
   const [selectedShape, setSelectedShape] = useState<ShapeId | null>(null);
   const [sorted, setSorted] = useState<string[]>([]);
@@ -47,6 +49,29 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
   const [message, setMessage] = useState("");
   const [hintOpen, setHintOpen] = useState(false);
   const [teacherOpen, setTeacherOpen] = useState(false);
+
+  useEffect(() => setProgressReady(true), []);
+
+  const unlocked = level === 1 || Boolean(progress[`puzzle-level-${level - 1}`]?.attempts);
+
+  if (!progressReady) {
+    return <main className="activity-shell puzzle-activity puzzle-level-activity puzzle-gate" aria-live="polite">
+      <p>Checking this puzzle level…</p>
+    </main>;
+  }
+
+  if (!unlocked) {
+    return <main className="activity-shell puzzle-activity puzzle-level-activity puzzle-gate">
+      <header className="activity-header">
+        <Link className="back-link" href="/puzzles/levels" aria-label="Back to puzzle levels">←</Link>
+        <div><span className="activity-eyebrow">PUZZLE PLAYGROUND</span><h1>Keep exploring this level</h1></div>
+      </header>
+      <section className="puzzle-level-board" role="status">
+        <p>Finish the previous puzzle together to open this one.</p>
+        <Link className="primary-action" href="/puzzles/levels">See puzzle levels</Link>
+      </section>
+    </main>;
+  }
 
   const target = config.fit ? shape(config.fit) : null;
   const complete = config.mode === "sortColor" || config.mode === "sortSize" ? sorted.length === SHAPES.length

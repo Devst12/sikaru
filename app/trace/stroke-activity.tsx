@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import bundledPrewriting from "@/content/prewriting.json";
 import bundledExtendedTracing from "@/content/trace-extended.json";
-import type { ScoreResult } from "@/app/engine/scoring/score";
+import { scoreAttempt, type ScoreResult } from "@/app/engine/scoring/score";
 import { recordActivityResult } from "@/app/engine/progress";
 
 type DrawPoint = { x: number; y: number };
@@ -125,6 +125,17 @@ function neatness(ink: DrawPoint[][], parts: DrawPoint[][]): number {
     });
   }
   return total ? onLetter / total : 0;
+}
+
+function scoreInk(ink: DrawPoint[][], parts: DrawPoint[][]): ScoreResult {
+  // Both template and child strokes use the same fixed SVG scale. Dividing both
+  // axes by 600 preserves the page's geometry while keeping tolerance in [0, 1].
+  const normalize = (lines: DrawPoint[][]) => lines.map((line) => line.map((point) => ({
+    x: point.x / 600,
+    y: point.y / 600,
+  })));
+
+  return scoreAttempt(normalize(ink), normalize(parts), { tolerance: REACH / 600 });
 }
 
 function toPath(line: DrawPoint[]): string {
@@ -357,13 +368,12 @@ export function StrokeActivity() {
     const done = parts.map((part, index) => Boolean(doneParts[index]) || (part.length > 0 && coverage(part, inkRef.current) >= PART_DONE));
     setDoneParts(done);
     if (done.length > 0 && done.every(Boolean)) {
-      const score = neatness(inkRef.current, parts);
-      const stars = (score >= 0.85 ? 3 : score >= 0.65 ? 2 : 1) as ScoreResult["stars"];
+      const stars = scoreInk(inkRef.current, parts).stars;
       activeStrokes.forEach((stroke) => recordActivityResult(`trace-${stroke.id}`, stars));
       setResult(stars);
       setMessage(stars >= 2
         ? `Lovely! You wrote the whole ${isLetter ? "letter" : "shape"}.`
-        : "You finished it. Try once more and stay closer to the line.");
+        : "You finished it. Look at the dots and arrows, then try again.");
       return;
     }
     const gained = done.filter(Boolean).length > doneParts.filter(Boolean).length;
