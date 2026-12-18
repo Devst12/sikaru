@@ -1,4 +1,4 @@
-const CACHE_NAME = "sikaru-app-v4";
+const CACHE_NAME = "sikaru-app-v5";
 const APP_SHELL = [
   "/",
   "/math",
@@ -18,24 +18,22 @@ const APP_SHELL = [
   ...Array.from({ length: 14 }, (_, index) => `/puzzles/level/${index + 1}`),
 ];
 
-async function collectDocumentAssets(cache, request, response, assetUrls) {
+async function collectDocumentAssets(cache, request, response, assetUrls = new Set()) {
   if (!response.ok) return;
   await cache.put(request, response.clone());
 
   const html = await response.clone().text();
-  const assetUrls = new Set();
   for (const match of html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
     try {
       const asset = new URL(match[1], self.location.origin);
       if (asset.origin === self.location.origin && asset.pathname.startsWith("/_next/static/")) {
-        if (assetUrls) assetUrls.add(asset.href);
-        else await cacheStaticAsset(cache, asset.href);
+        assetUrls.add(asset.href);
       }
     } catch {
       // Ignore malformed or non-URL asset attributes.
     }
   }
-
+  return assetUrls;
 }
 
 async function cacheStaticAsset(cache, assetUrl) {
@@ -105,7 +103,10 @@ self.addEventListener("fetch", (event) => {
       const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
-        if (response.ok) await collectDocumentAssets(cache, request, response.clone());
+        if (response.ok) {
+          const assetUrls = await collectDocumentAssets(cache, request, response.clone());
+          await Promise.allSettled([...assetUrls].map((assetUrl) => cacheStaticAsset(cache, assetUrl)));
+        }
         return response;
       } catch {
         return (await cache.match(request, { ignoreVary: true }))

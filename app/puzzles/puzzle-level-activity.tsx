@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
 import { recordActivityResult, useLearnerProgress } from "@/app/engine/progress";
+import { showWrongAnswerFeedback } from "@/app/engine/wrong-answer-feedback";
+import { ActivityResult } from "@/app/activity-result";
 
 type ShapeId = "circle" | "triangle" | "square" | "star" | "diamond";
 type Shape = { id: ShapeId; glyph: string; label: string; color: "blue" | "orange"; size: "big" | "small" };
@@ -34,13 +36,17 @@ const LEVELS: PuzzleLevel[] = [
   { title: "Finish the shape train", instruction: "Which shape comes next in the train?", mode: "pattern", pattern: ["diamond", "circle", "star", "diamond", "circle", "star", "diamond", "circle"] },
 ];
 
+const subscribeToHydration = () => () => {};
+const getClientHydration = () => true;
+const getServerHydration = () => false;
+
 function shape(id: ShapeId): Shape {
   return SHAPES.find((item) => item.id === id)!;
 }
 
 export function PuzzleLevelActivity({ level }: { level: number }) {
   const progress = useLearnerProgress();
-  const [progressReady, setProgressReady] = useState(false);
+  const progressReady = useSyncExternalStore(subscribeToHydration, getClientHydration, getServerHydration);
   const config = LEVELS[level - 1];
   const [selectedShape, setSelectedShape] = useState<ShapeId | null>(null);
   const [sorted, setSorted] = useState<string[]>([]);
@@ -49,8 +55,8 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
   const [message, setMessage] = useState("");
   const [hintOpen, setHintOpen] = useState(false);
   const [teacherOpen, setTeacherOpen] = useState(false);
-
-  useEffect(() => setProgressReady(true), []);
+  const [draggingShape, setDraggingShape] = useState<ShapeId | null>(null);
+  const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
 
   const unlocked = level === 1 || Boolean(progress[`puzzle-level-${level - 1}`]?.attempts);
 
@@ -79,19 +85,20 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
         : config.mode === "fit" ? selectedShape === config.fit
           : built.length > 0 && built.every((piece, index) => piece === config.pieces![index]);
 
-  function sortInto(bucket: "blue" | "orange" | "big" | "small") {
+  function sortInto(bucket: "blue" | "orange" | "big" | "small", droppedShape = selectedShape) {
     if (complete) return;
-    if (!selectedShape) {
+    if (!droppedShape) {
       setMessage("Choose a shape piece first.");
       return;
     }
-    const item = shape(selectedShape);
+    const item = shape(droppedShape);
     const correct = config.mode === "sortColor" ? item.color === bucket : item.size === bucket;
     if (!correct) {
+      showWrongAnswerFeedback();
       setMessage("Try looking at its color or size again.");
       return;
     }
-    const next = [...sorted, selectedShape];
+    const next = [...sorted, droppedShape];
     setSorted(next);
     setSelectedShape(null);
     setMessage("");
@@ -107,7 +114,10 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
     if (value === config.pattern!.at(-1)) {
       recordActivityResult(`puzzle-level-${level}`, 3);
       setMessage("That keeps the pattern going!");
-    } else setMessage("Look at the part that repeats and try once more.");
+    } else {
+      showWrongAnswerFeedback();
+      setMessage("Look at the part that repeats and try once more.");
+    }
   }
 
   function chooseFit(value: ShapeId) {
@@ -116,21 +126,25 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
     if (value === config.fit) {
       recordActivityResult(`puzzle-level-${level}`, 3);
       setMessage("It fits! You found the matching shape.");
-    } else setMessage("That shape is different from the outline. Try another.");
+    } else {
+      showWrongAnswerFeedback();
+      setMessage("That shape is different from the outline. Try another.");
+    }
   }
 
-  function placePiece(index: number) {
+  function placePiece(index: number, droppedShape = selectedShape) {
     if (complete) return;
-    if (!selectedShape) {
+    if (!droppedShape) {
       setMessage("Choose a piece from the tray first.");
       return;
     }
-    if (selectedShape !== config.pieces![index]) {
+    if (droppedShape !== config.pieces![index]) {
+      showWrongAnswerFeedback();
       setMessage("That piece belongs in a different spot.");
       return;
     }
     const next = [...built];
-    next[index] = selectedShape;
+    next[index] = droppedShape;
     setBuilt(next);
     setSelectedShape(null);
     setMessage("");
@@ -148,7 +162,30 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
     setMessage("");
   }
 
-  return <main className="activity-shell puzzle-activity puzzle-level-activity">
+  function startShapeDrag(event: ReactPointerEvent<HTMLButtonElement>, item: ShapeId) {
+    if (complete || !event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDraggingShape(item);
+    setDragPosition({ x: event.clientX, y: event.clientY });
+  }
+
+  function moveShapeDrag(event: ReactPointerEvent<HTMLElement>) {
+    if (draggingShape) setDragPosition({ x: event.clientX, y: event.clientY });
+  }
+
+  function endShapeDrag(event: ReactPointerEvent<HTMLElement>) {
+    if (!draggingShape) return;
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>("[data-shape-target]");
+    const targetId = target?.dataset.shapeTarget;
+    if (targetId === "blue" || targetId === "orange" || targetId === "big" || targetId === "small") sortInto(targetId, draggingShape);
+    else if (targetId === "pattern") choosePattern(draggingShape);
+    else if (targetId === "fit") chooseFit(draggingShape);
+    else if (targetId?.startsWith("slot:")) placePiece(Number(targetId.slice(5)), draggingShape);
+    setDraggingShape(null);
+  }
+
+  return <main className="activity-shell puzzle-activity puzzle-level-activity" onPointerMove={moveShapeDrag} onPointerUp={endShapeDrag} onPointerCancel={() => setDraggingShape(null)}>
     <header className="activity-header">
       <Link className="back-link" href="/puzzles/levels" aria-label="Back to puzzle levels">←</Link>
       <div><span className="activity-eyebrow">PUZZLE PLAYGROUND · LEVEL {level}</span><h1>{config.title}</h1></div>
@@ -157,25 +194,29 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
     <div className="puzzle-prompt"><span aria-hidden="true">🦊</span><p>{config.instruction}</p></div>
     <section className="puzzle-level-board" aria-label={`Puzzle level ${level}`}>
       {(config.mode === "sortColor" || config.mode === "sortSize") && <>
-        <div className="puzzle-piece-tray">{SHAPES.filter((item) => !sorted.includes(item.id)).map((item) => <button className={`puzzle-piece-choice ${selectedShape === item.id ? "selected" : ""} ${item.color}`} key={item.id} onClick={() => setSelectedShape(item.id)} aria-pressed={selectedShape === item.id}><span className={item.size}>{item.glyph}</span><small>{item.label}</small></button>)}</div>
+        <p className="drag-instruction">Drag each shape into its group.</p>
+        <div className="puzzle-piece-tray">{SHAPES.filter((item) => !sorted.includes(item.id)).map((item) => <button className={`puzzle-piece-choice ${selectedShape === item.id ? "selected" : ""} ${item.color}`} key={item.id} onPointerDown={(event) => startShapeDrag(event, item.id)} onClick={(event) => { if (event.detail === 0) setSelectedShape(item.id); }} aria-pressed={selectedShape === item.id}><span className={item.size}>{item.glyph}</span><small>{item.label}</small></button>)}</div>
         <div className="sort-buckets">
-          {(config.mode === "sortColor" ? ["blue", "orange"] as const : ["big", "small"] as const).map((bucket) => <button className="sort-bucket" key={bucket} onClick={() => sortInto(bucket)}><strong>{config.mode === "sortColor" ? bucket === "blue" ? "🔵 Blue" : "🟠 Orange" : bucket === "big" ? "Big" : "Small"}</strong><span>{sorted.filter((id) => config.mode === "sortColor" ? shape(id as ShapeId).color === bucket : shape(id as ShapeId).size === bucket).map((id) => shape(id as ShapeId).glyph).join(" ")}</span></button>)}
+          {(config.mode === "sortColor" ? ["blue", "orange"] as const : ["big", "small"] as const).map((bucket) => <button className={`sort-bucket ${draggingShape ? "drag-target-ready" : ""}`} data-shape-target={bucket} key={bucket} onClick={(event) => { if (event.detail === 0) sortInto(bucket); }}><strong>{config.mode === "sortColor" ? bucket === "blue" ? "🔵 Blue" : "🟠 Orange" : bucket === "big" ? "Big" : "Small"}</strong><span>{sorted.filter((id) => config.mode === "sortColor" ? shape(id as ShapeId).color === bucket : shape(id as ShapeId).size === bucket).map((id) => shape(id as ShapeId).glyph).join(" ")}</span></button>)}
         </div>
       </>}
 
       {config.mode === "pattern" && <>
-        <div className="shape-pattern" aria-label="Repeating shape pattern">{config.pattern!.slice(0, -1).map((id, index) => <span key={index}>{shape(id).glyph}</span>)}<strong>{sequenceChoice ? shape(sequenceChoice).glyph : "?"}</strong></div>
-        <div className="puzzle-piece-tray pattern-choices">{Array.from(new Set(config.pattern!.slice(-3))).map((id) => <button className="puzzle-piece-choice" key={id} onClick={() => choosePattern(id)} aria-pressed={sequenceChoice === id}><span>{shape(id).glyph}</span><small>{shape(id).label}</small></button>)}</div>
+        <p className="drag-instruction">Drag the shape that comes next into the empty space.</p>
+        <div className="shape-pattern" aria-label="Repeating shape pattern">{config.pattern!.slice(0, -1).map((id, index) => <span key={index}>{shape(id).glyph}</span>)}<strong className={draggingShape ? "drag-target-ready" : ""} data-shape-target="pattern" role="button" tabIndex={0} onClick={(event) => { if (event.detail === 0 && selectedShape) choosePattern(selectedShape); }} onKeyDown={(event) => { if ((event.key === "Enter" || event.key === " ") && selectedShape) choosePattern(selectedShape); }}>{sequenceChoice ? shape(sequenceChoice).glyph : "?"}</strong></div>
+        <div className="puzzle-piece-tray pattern-choices">{Array.from(new Set(config.pattern!.slice(-3))).map((id) => <button className="puzzle-piece-choice" key={id} onPointerDown={(event) => startShapeDrag(event, id)} onClick={(event) => { if (event.detail === 0) choosePattern(id); }} aria-pressed={sequenceChoice === id}><span>{shape(id).glyph}</span><small>{shape(id).label}</small></button>)}</div>
       </>}
 
       {config.mode === "fit" && target && <>
-        <div className="fit-outline" aria-label={`${target.label} outline`}><span>{target.glyph}</span><small>Find this shape</small></div>
-        <div className="puzzle-piece-tray fit-choices">{SHAPES.slice(0, level === 7 ? 3 : 5).map((item) => <button className="puzzle-piece-choice" key={item.id} onClick={() => chooseFit(item.id)} aria-pressed={selectedShape === item.id}><span>{item.glyph}</span><small>{item.label}</small></button>)}</div>
+        <p className="drag-instruction">Drag the matching shape onto its outline.</p>
+        <div className={`fit-outline ${draggingShape ? "drag-target-ready" : ""}`} data-shape-target="fit" role="button" tabIndex={0} aria-label={`${target.label} outline`} onClick={(event) => { if (event.detail === 0 && selectedShape) chooseFit(selectedShape); }} onKeyDown={(event) => { if ((event.key === "Enter" || event.key === " ") && selectedShape) chooseFit(selectedShape); }}><span>{target.glyph}</span><small>Drop the matching shape here</small></div>
+        <div className="puzzle-piece-tray fit-choices">{SHAPES.slice(0, level === 7 ? 3 : 5).map((item) => <button className={`puzzle-piece-choice ${selectedShape === item.id ? "selected" : ""}`} key={item.id} onPointerDown={(event) => startShapeDrag(event, item.id)} onClick={(event) => { if (event.detail === 0) chooseFit(item.id); }} aria-pressed={selectedShape === item.id}><span>{item.glyph}</span><small>{item.label}</small></button>)}</div>
       </>}
 
       {config.mode === "build" && <>
-        <div className={`assembly-target assembly-level-${level}`} aria-label="Picture shape piece targets">{built.map((piece, index) => <button className={`assembly-slot slot-${config.pieces![index]} ${piece ? "filled" : ""}`} key={index} onClick={() => placePiece(index)} aria-label={`Place piece ${index + 1}`}><span>{piece ? shape(piece).glyph : "?"}</span></button>)}</div>
-        <div className="puzzle-piece-tray">{SHAPES.map((item) => <button className={`puzzle-piece-choice ${selectedShape === item.id ? "selected" : ""}`} key={item.id} onClick={() => setSelectedShape(item.id)} aria-pressed={selectedShape === item.id}><span>{item.glyph}</span><small>{item.label}</small></button>)}</div>
+        <p className="drag-instruction">Drag each shape into the matching place.</p>
+        <div className={`assembly-target assembly-level-${level}`} aria-label="Picture shape piece targets">{built.map((piece, index) => <button className={`assembly-slot slot-${config.pieces![index]} ${piece ? "filled" : ""} ${draggingShape ? "drag-target-ready" : ""}`} data-shape-target={`slot:${index}`} key={index} onClick={(event) => { if (event.detail === 0) placePiece(index); }} aria-label={`Place piece ${index + 1}`}><span>{piece ? shape(piece).glyph : "?"}</span></button>)}</div>
+        <div className="puzzle-piece-tray">{SHAPES.map((item) => <button className={`puzzle-piece-choice ${selectedShape === item.id ? "selected" : ""}`} key={item.id} onPointerDown={(event) => startShapeDrag(event, item.id)} onClick={(event) => { if (event.detail === 0) setSelectedShape(item.id); }} aria-pressed={selectedShape === item.id}><span>{item.glyph}</span><small>{item.label}</small></button>)}</div>
       </>}
       {message && <p className="kind-feedback" role="status">✨ {message}</p>}
     </section>
@@ -186,11 +227,19 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
         ? <Link className="primary-action puzzle-level-nav" href={`/puzzles/level/${level + 1}`}>Next level <span aria-hidden="true">→</span></Link>
         : <button className="primary-action puzzle-level-nav" disabled title="Finish this puzzle to unlock the next level">Finish this level to continue</button>)}
     </div>
+    {draggingShape && <div className="shape-drag-ghost" style={{ left: dragPosition.x, top: dragPosition.y }} aria-hidden="true"><span>{shape(draggingShape).glyph}</span></div>}
+    {complete && <ActivityResult
+      title="Puzzle solved!"
+      message="Three stars! You matched every shape."
+      messageNepali="तीन तारा! तपाईंले सबै आकार मिलाउनुभयो।"
+      onRetry={restart}
+      nextHref={level < LEVELS.length ? `/puzzles/level/${level + 1}` : "/puzzles/levels"}
+    />}
     <div className="help-row">
       <button className={`help-button ${hintOpen ? "selected" : ""}`} onClick={() => setHintOpen(!hintOpen)}><span>💡</span> Need a hint?</button>
       <button className="help-button" onClick={() => setTeacherOpen(!teacherOpen)}><span>✋</span> Ask your teacher</button>
     </div>
-    {(hintOpen || teacherOpen) && <aside className="teacher-note"><strong>{teacherOpen ? "Teacher card · Notice and describe" : "A little look"}</strong><p>{teacherOpen ? "Say: Tell me what you notice about these shapes. Ask: What is the same, and what is different? Mix-up: Encourage the child to describe one feature at a time." : config.mode === "pattern" ? "Look at the shapes that repeat. Point to each one as you say its name." : config.mode === "sortColor" || config.mode === "sortSize" ? "Choose one shape, notice its color or size, then tap the matching group." : "Look at one shape at a time. Notice its corners and curved sides."}</p></aside>}
+    {(hintOpen || teacherOpen) && <aside className="teacher-note"><strong>{teacherOpen ? "Teacher card · Notice and describe" : "A little look"}</strong><p>{teacherOpen ? "Say: Tell me what you notice about these shapes. Ask: What is the same, and what is different? Encourage the child to move each shape into place and describe one feature at a time." : config.mode === "pattern" ? "Look at the shapes that repeat, then drag the next one into the empty space." : config.mode === "sortColor" || config.mode === "sortSize" ? "Notice a shape’s color or size, then drag it into the matching group." : "Look at one shape at a time. Notice its corners and curved sides, then drag the match to its outline."}</p></aside>}
   <nav className="activity-home-nav"><Link className="home-return" href="/">Go to the home page</Link></nav>
 </main>;
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ProgressSummary } from "./progress-summary";
+import { InstallButton } from "./install-button";
 import s from "./home.module.css";
 
 const modules = [
@@ -42,9 +43,7 @@ export default function Home() {
           <Image src="/logo.png" width={816} height={816} alt="" priority />
           <span>सिकारु</span>
         </Link>
-        <button type="button" className={s.avatar} aria-label="Learner profile">
-          🌱
-        </button>
+        <InstallButton />
       </header>
 
       <section className={s.hero} aria-labelledby="welcome-title">

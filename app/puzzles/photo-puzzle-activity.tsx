@@ -4,17 +4,19 @@ import Link from "next/link";
 import NextImage from "next/image";
 import { memo, useEffect, useState, type ChangeEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { recordActivityResult } from "@/app/engine/progress";
+import { showWrongAnswerFeedback } from "@/app/engine/wrong-answer-feedback";
+import { ActivityResult } from "@/app/activity-result";
 
 type PieceId = string;
 type Piece = { id: PieceId; name: string; viewBox: string; path: string };
 type Point = { x: number; y: number };
 type Curve = { start: Point; first: Point; second: Point; end: Point };
-type PieceCount = 3 | 4 | 6;
+type PieceCount = 3 | 4 | 6 | 12;
 type SavedPuzzle = { photo: string; seed: number; pieceCount: PieceCount; order: PieceId[]; placed: PieceId[]; selected: PieceId | null };
 
 const PHOTO_STORAGE_KEY = "sikaru-photo-shape-puzzle-photo-v4";
 const PROGRESS_STORAGE_KEY = "sikaru-photo-shape-puzzle-progress-v4";
-function createPieces(seed: number, pieceCount: PieceCount): Piece[] {
+export function createPieces(seed: number, pieceCount: PieceCount): Piece[] {
   let state = seed >>> 0;
   const random = () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
   if (pieceCount === 3) {
@@ -25,8 +27,8 @@ function createPieces(seed: number, pieceCount: PieceCount): Piece[] {
     ];
     return easyPieces.map((piece, index) => ({ ...piece, id: `piece-${index}` }));
   }
-  const columns = pieceCount === 4 ? 2 : 3;
-  const rows = 2;
+  const columns = pieceCount === 4 ? 2 : pieceCount === 12 ? 4 : 3;
+  const rows = pieceCount === 12 ? 3 : 2;
   const totalPieces = pieceCount;
   const edges = new Map<string, Curve[]>();
   const edgePath = (start: Point, end: Point, startId: string, endId: string, outer: boolean) => {
@@ -59,10 +61,10 @@ function createPieces(seed: number, pieceCount: PieceCount): Piece[] {
     }
     const forward = startId < endId;
     const ordered = forward ? curve : [...curve].reverse().map((segment) => ({ start: segment.end, first: segment.second, second: segment.first, end: segment.start }));
-    const from = forward ? start : end;
-    const to = forward ? end : start;
-    const line = `L ${pointAlong(from, to, .32)} `;
-    return `${line}${ordered.map((segment) => `C ${formatPoint(segment.first)} ${formatPoint(segment.second)} ${formatPoint(segment.end)}`).join(" ")} L ${formatPoint(to)}`;
+    // Keep the straight lead-in and lead-out in the piece's traversal direction.
+    // Reversing both here sends them to the wrong corners and creates diagonal cuts.
+    const line = `L ${pointAlong(start, end, .32)} `;
+    return `${line}${ordered.map((segment) => `C ${formatPoint(segment.first)} ${formatPoint(segment.second)} ${formatPoint(segment.end)}`).join(" ")} L ${formatPoint(end)}`;
   };
   return Array.from({ length: totalPieces }, (_, index) => {
     const row = Math.floor(index / columns);
@@ -77,7 +79,6 @@ function createPieces(seed: number, pieceCount: PieceCount): Piece[] {
       const startRow = Number(ids[side].split(",")[0]);
       const startCol = Number(ids[side].split(",")[1]);
       const endRow = Number(ids[nextSide].split(",")[0]);
-      const endCol = Number(ids[nextSide].split(",")[1]);
       const outer = startRow === endRow ? startRow === 0 || startRow === rows : startCol === 0 || startCol === columns;
       return edgePath(corner, next, ids[side], ids[nextSide], outer);
     });
@@ -92,6 +93,11 @@ function createPieces(seed: number, pieceCount: PieceCount): Piece[] {
 
 function formatPoint(point: Point): string { return `${point.x.toFixed(1)} ${point.y.toFixed(1)}`; }
 function pointAlong(start: Point, end: Point, amount: number): string { return formatPoint({ x: start.x + (end.x - start.x) * amount, y: start.y + (end.y - start.y) * amount }); }
+function newPuzzleSeed(): number {
+  const value = new Uint32Array(1);
+  window.crypto.getRandomValues(value);
+  return value[0] ?? 0;
+}
 
 function shufflePieces(pieces: Piece[]): PieceId[] {
   const shuffled = pieces.map((piece) => piece.id);
@@ -106,7 +112,7 @@ function readSavedProgress(value: string | null): Omit<SavedPuzzle, "photo"> | n
   if (!value) return null;
   try {
     const saved = JSON.parse(value) as Partial<Omit<SavedPuzzle, "photo">>;
-    if (typeof saved.seed !== "number" || !Number.isInteger(saved.seed) || ![3, 4, 6].includes(saved.pieceCount as number) || !Array.isArray(saved.order)) return null;
+    if (typeof saved.seed !== "number" || !Number.isInteger(saved.seed) || ![3, 4, 6, 12].includes(saved.pieceCount as number) || !Array.isArray(saved.order)) return null;
     const pieceCount = saved.pieceCount as PieceCount;
     if (saved.order.length !== pieceCount) return null;
     const ids = createPieces(saved.seed, pieceCount).map((piece) => piece.id);
@@ -195,7 +201,7 @@ export function PhotoPuzzleActivity() {
       } else if (savedPhoto?.startsWith("data:image/")) {
         window.setTimeout(() => {
           setPhoto(savedPhoto);
-          const nextSeed = Math.floor(Math.random() * 2 ** 31);
+          const nextSeed = newPuzzleSeed();
           setSeed(nextSeed);
           setOrder(shufflePieces(createPieces(nextSeed, 3)));
           setPlaced([]);
@@ -243,7 +249,7 @@ export function PhotoPuzzleActivity() {
     setMessage("Getting your picture ready…");
     try {
       const prepared = await preparePhoto(file);
-      const nextSeed = Math.floor(Math.random() * 2 ** 31);
+      const nextSeed = newPuzzleSeed();
       const nextOrder = shufflePieces(createPieces(nextSeed, pieceCount));
       setPhoto(prepared);
       setSeed(nextSeed);
@@ -265,6 +271,7 @@ export function PhotoPuzzleActivity() {
       return;
     }
     if (pieceId !== target) {
+      showWrongAnswerFeedback();
       setMessage("That piece does not fit this shape. Try another spot.");
       return;
     }
@@ -306,7 +313,7 @@ export function PhotoPuzzleActivity() {
   }
 
   function mixPieces() {
-    const nextSeed = Math.floor(Math.random() * 2 ** 31);
+    const nextSeed = newPuzzleSeed();
     setSeed(nextSeed);
     setOrder(shufflePieces(createPieces(nextSeed, pieceCount)));
     setPlaced([]);
@@ -317,7 +324,7 @@ export function PhotoPuzzleActivity() {
   function choosePieceCount(nextCount: PieceCount) {
     setPieceCount(nextCount);
     if (!photo) return;
-    const nextSeed = Math.floor(Math.random() * 2 ** 31);
+    const nextSeed = newPuzzleSeed();
     setSeed(nextSeed);
     setOrder(shufflePieces(createPieces(nextSeed, nextCount)));
     setPlaced([]);
@@ -336,8 +343,8 @@ export function PhotoPuzzleActivity() {
       </header>
 
       <nav className="photo-difficulty-selector" aria-label="Choose puzzle difficulty">
-        {([3, 4, 6] as const).map((count, index) => <button className={pieceCount === count ? "selected" : ""} key={count} onClick={() => choosePieceCount(count)} aria-pressed={pieceCount === count}>
-          <strong>{["Easy", "Medium", "Hard"][index]}</strong><small>{count === 3 ? "2 triangles · 1 rectangle" : `${count} jigsaw pieces`}</small>
+        {([3, 4, 6, 12] as const).map((count, index) => <button className={pieceCount === count ? "selected" : ""} key={count} onClick={() => choosePieceCount(count)} aria-pressed={pieceCount === count}>
+          <strong>{["Easy", "Medium", "Hard", "Challenge"][index]}</strong><small>{count === 3 ? "2 triangles · 1 rectangle" : `${count} jigsaw pieces`}</small>
         </button>)}
       </nav>
 
@@ -345,7 +352,7 @@ export function PhotoPuzzleActivity() {
         <section className="photo-puzzle-empty">
           <div className="photo-puzzle-shape-icons" aria-hidden="true"><span>△</span><span>◇</span><span>▽</span></div>
           <h2>Make a picture puzzle</h2>
-          <p>Choose a photo to make the {pieceCount === 3 ? "easy triangle-and-rectangle" : pieceCount === 4 ? "medium four-piece jigsaw" : "hard six-piece jigsaw"} puzzle.</p>
+          <p>Choose a photo to make the {pieceCount === 3 ? "easy triangle-and-rectangle" : `${pieceCount}-piece jigsaw`} puzzle.</p>
           <label className={`photo-upload-button ${busy ? "disabled" : ""}`}>
             {busy ? "Preparing photo…" : "Choose a photo"}
             <input type="file" accept="image/*" onChange={choosePhoto} disabled={busy} />
@@ -354,19 +361,17 @@ export function PhotoPuzzleActivity() {
         </section>
       ) : (
         <>
-          {complete ? <section className="photo-completion-card" aria-live="polite">
-            <div className="photo-completion-art">
-              <NextImage className="completed-photo" src={photo} alt="Your completed picture puzzle" width={600} height={400} unoptimized />
-              <div className="completion-sparkles" aria-hidden="true"><span>★</span><span>✦</span><span>★</span><span>✧</span><span>★</span></div>
-              <span className="completion-ribbon">ALL {pieceCount} PIECES FIT!</span>
-            </div>
-            <div className="photo-completion-copy">
-              <span className="completion-eyebrow">PUZZLE COMPLETE</span>
-              <h2>You did it!</h2>
-              <p>You found where every shape belongs. Look at your picture!</p>
-              <button className="primary-action" onClick={mixPieces}>Play again <span aria-hidden="true">↻</span></button>
-            </div>
-          </section> : <>
+          {complete ? <ActivityResult
+            title="Picture puzzle solved!"
+            message={`Three stars! You fitted all ${pieceCount} pieces.`}
+            messageNepali={`तीन तारा! तपाईंले सबै ${pieceCount} टुक्रा मिलाउनुभयो।`}
+            retryLabel="Play again · फेरि खेलौँ"
+            nextLabel="Next challenge · अर्को"
+            onRetry={mixPieces}
+            onNext={() => choosePieceCount(pieceCount === 3 ? 4 : pieceCount === 4 ? 6 : pieceCount === 6 ? 12 : 3)}
+          >
+            <NextImage className="activity-result-art" src={photo} alt="Your completed picture puzzle" width={600} height={400} unoptimized />
+          </ActivityResult> : <>
             <div className="puzzle-prompt photo-puzzle-prompt"><span aria-hidden="true">🧩</span><p>{selected ? "Drag this piece onto its matching jigsaw space." : "Drag a piece onto the matching jigsaw space."}</p></div>
             <section className="photo-puzzle-workspace" aria-label="Photo shape puzzle">
               <div className="photo-puzzle-canvas-wrap">

@@ -6,6 +6,7 @@ import bundledPrewriting from "@/content/prewriting.json";
 import bundledExtendedTracing from "@/content/trace-extended.json";
 import { scoreAttempt, type ScoreResult } from "@/app/engine/scoring/score";
 import { recordActivityResult } from "@/app/engine/progress";
+import { ActivityResult } from "@/app/activity-result";
 
 type DrawPoint = { x: number; y: number };
 type TraceGroup = "prewriting" | "shapes" | "digits" | "letters-ne" | "letters-en";
@@ -175,6 +176,8 @@ export function StrokeActivity() {
   const [drawing, setDrawing] = useState(false);
   const [message, setMessage] = useState("");
   const [hintOpen, setHintOpen] = useState(false);
+  const [helpSuggested, setHelpSuggested] = useState(false);
+  const [offLineTries, setOffLineTries] = useState(0);
   const [teacherOpen, setTeacherOpen] = useState(false);
   const [helpStep, setHelpStep] = useState<HelpStep>(2);
   const [guideDots, setGuideDots] = useState<DrawPoint[]>([]);
@@ -321,6 +324,8 @@ export function StrokeActivity() {
     setDoneParts([]);
     setMessage("");
     setResult(null);
+    setHelpSuggested(false);
+    setOffLineTries(0);
   }
 
   function readParts(): DrawPoint[][] {
@@ -368,7 +373,7 @@ export function StrokeActivity() {
     const done = parts.map((part, index) => Boolean(doneParts[index]) || (part.length > 0 && coverage(part, inkRef.current) >= PART_DONE));
     setDoneParts(done);
     if (done.length > 0 && done.every(Boolean)) {
-      const stars = scoreInk(inkRef.current, parts).stars;
+      const stars = Math.max(1, scoreInk(inkRef.current, parts).stars) as ScoreResult["stars"];
       activeStrokes.forEach((stroke) => recordActivityResult(`trace-${stroke.id}`, stars));
       setResult(stars);
       setMessage(stars >= 2
@@ -378,7 +383,16 @@ export function StrokeActivity() {
     }
     const gained = done.filter(Boolean).length > doneParts.filter(Boolean).length;
     const lastLine = inkRef.current.slice(-1);
-    if (!gained && neatness(lastLine, parts) < 0.5) setMessage("That went off the line. Tap Undo and try again.");
+    if (!gained && neatness(lastLine, parts) < 0.5) {
+      const tries = offLineTries + 1;
+      setOffLineTries(tries);
+      setMessage("That’s okay. Start at the green dot and follow the line slowly.");
+      if (tries >= 2) {
+        setHelpSuggested(true);
+        setHintOpen(true);
+        setHelpStep((current) => current <= 1 ? current : (current - 1) as HelpStep);
+      }
+    } else if (gained) setOffLineTries(0);
     else if (!gained) setMessage("Good. Keep going until this part is covered.");
   }
 
@@ -441,6 +455,14 @@ export function StrokeActivity() {
         <span className="activity-level"><span>{complete ? "Finished" : `Part ${(watching ? Math.min(demo.part, activeStrokes.length - 1) : currentIndex) + 1} of ${activeStrokes.length}`}</span></span>
       </header>
       <div className="puzzle-prompt"><span aria-hidden="true">✏️</span><p>{prompt}</p></div>
+      <div className="help-row trace-help-row">
+        <button className={`help-button hint-icon-button ${hintOpen ? "selected" : ""} ${helpSuggested ? "help-glow" : ""}`} onClick={showHint} aria-label="Need a hint?" title="Need a hint?"><span aria-hidden="true">💡</span></button>
+        <button className={`help-button ${teacherOpen ? "selected" : ""}`} onClick={() => setTeacherOpen(!teacherOpen)} aria-expanded={teacherOpen}>Ask your teacher</button>
+      </div>
+      {(hintOpen || teacherOpen) && <aside className="teacher-note">
+        <strong>{teacherOpen ? "Grown-up guide · अभिभावकका लागि" : "A little help · सानो सहयोग"}</strong>
+        {teacherOpen ? <><p>Ask: “Where does the line begin?” Invite the child to start at the green dot, move slowly, and celebrate trying. Let them hold the device and draw for themselves.</p><p lang="ne">“रेखा कहाँबाट सुरु हुन्छ?” भनेर सोध्नुहोस्। हरियो बिन्दुबाट बिस्तारै सुरु गर्न दिनुहोस् र प्रयासको प्रशंसा गर्नुहोस्। बच्चालाई आफैँ उपकरण समातेर कोर्न दिनुहोस्।</p></> : <><p>{helpStep <= 1 ? "Touch the green dot, then follow the numbers one by one." : helpStep === 2 ? "Begin at the green dot. Follow the dotted path slowly." : helpStep === 3 ? "Look at the faint shape and draw it from the green dot." : "Think of the shape, then draw it from memory. You can look again any time."}</p><p lang="ne">{helpStep <= 1 ? "हरियो बिन्दु छुनुहोस्, अनि नम्बरहरू पालैपालो पछ्याउनुहोस्।" : helpStep === 2 ? "हरियो बिन्दुबाट सुरु गरेर थोप्लो परेको रेखामा बिस्तारै औँला चलाउनुहोस्।" : helpStep === 3 ? "फिक्का आकार हेरेर हरियो बिन्दुबाट कोर्नुहोस्।" : "आकार सम्झेर कोर्नुहोस्। चाहनुहुँदा फेरि हेर्न सक्नुहुन्छ।"}</p></>}
+      </aside>}
       <nav className="trace-curriculum-tabs" aria-label="Choose a tracing collection">
         {TRACE_GROUPS.map((item) => <button className={group === item.id ? "selected" : ""} key={item.id} onClick={() => chooseGroup(item.id)} aria-pressed={group === item.id}>{item.label}</button>)}
       </nav>
@@ -467,9 +489,6 @@ export function StrokeActivity() {
         {items.map(([item, stroke]) => <button className={item === selectedItem ? "selected" : ""} key={item} onClick={() => chooseItem(item)} aria-label={itemLabel(stroke, group)} title={itemLabel(stroke, group)} aria-pressed={item === selectedItem}><span>{stroke.glyph}</span></button>)}
       </div>}
       {contentNotice && <p className="content-notice" role="status">{contentNotice}</p>}
-      <nav className="trace-ladder" aria-label="Tracing help level">
-        {HELP_STEPS.map((step, index) => <button className={helpStep === index ? "active" : ""} key={step} onClick={() => changeHelp(index as HelpStep)} aria-current={helpStep === index ? "step" : undefined}>{index + 1}<span>{step}</span></button>)}
-      </nav>
       <div className="paper-wrap">
         <svg
           className="practice-paper"
@@ -509,6 +528,9 @@ export function StrokeActivity() {
           {watching && demo.pen && <circle cx={demo.pen.x} cy={demo.pen.y} r="11" fill="#f97316" stroke="#ffffff" strokeWidth="3" />}
         </svg>
       </div>
+      <nav className="trace-ladder" aria-label="Tracing steps">
+        {HELP_STEPS.map((step, index) => <button className={helpStep === index ? "active" : ""} key={step} onClick={() => changeHelp(index as HelpStep)} aria-current={helpStep === index ? "step" : undefined}><b>{index + 1}</b><span>{step}</span></button>)}
+      </nav>
       {watching && <div className="trace-level-actions">
         <button className="secondary-action" onClick={() => setWatchKey((key) => key + 1)}>Watch again <span aria-hidden="true">↻</span></button>
         <button className="primary-action" onClick={() => changeHelp(2)}>{demoFinished ? "Your turn" : "Skip and try"} <span aria-hidden="true">→</span></button>
@@ -519,11 +541,14 @@ export function StrokeActivity() {
         <button className="secondary-action" onClick={resetAttempt} disabled={ink.length === 0}>Clear <span aria-hidden="true">↺</span></button>
         <button className="primary-action" onClick={nextItem}>{isLetter ? "Next letter" : "Next"} <span aria-hidden="true">→</span></button>
       </div>
-      <div className="help-row">
-        <button className={`help-button ${hintOpen ? "selected" : ""}`} onClick={showHint}><span>💡</span> Need a hint?</button>
-        <button className="help-button" onClick={() => setTeacherOpen(!teacherOpen)}><span>✋</span> Ask your teacher</button>
-      </div>
-      {(hintOpen || teacherOpen) && <aside className="teacher-note"><strong>{teacherOpen ? "Grown-up tip" : "Try this"}</strong>{teacherOpen ? <><p lang="ne">हरियो बिन्दुबाट सुरु गरेर रेखासँगै बिस्तारै औँला चलाउनुहोस्।</p><p>Ask: Where does the line begin? Let the child draw slowly and praise their effort.</p></> : <p>{HELP_STEPS[helpStep]}: start at the green dot and follow the line.</p>}</aside>}
+      {complete && result !== null && <ActivityResult
+        stars={result}
+        title={result === 3 ? "Amazing tracing!" : result === 2 ? "Lovely work!" : "You did it!"}
+        message={result === 3 ? "Three stars! Your line stayed close to the path." : result === 2 ? "Two stars! You followed most of the path." : "One star! You finished the shape. Keep practising and it will feel easier."}
+        messageNepali={result === 3 ? "तीन तारा! तपाईंको रेखा बाटोमै रह्यो।" : result === 2 ? "दुई तारा! तपाईंले धेरैजसो बाटो पछ्याउनुभयो।" : "एक तारा! तपाईंले आकार पूरा गर्नुभयो। अभ्यास गर्दै जानुहोस्, अझ सजिलो हुनेछ।"}
+        onRetry={() => changeHelp(2)}
+        onNext={nextItem}
+      />}
     <nav className="activity-home-nav"><Link className="home-return" href="/">Go to the home page</Link></nav>
 </main>
   );

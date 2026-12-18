@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { recordActivityResult } from "@/app/engine/progress";
+import { showWrongAnswerFeedback } from "@/app/engine/wrong-answer-feedback";
+import { ActivityResult } from "@/app/activity-result";
 
 type Operation = "add" | "subtract" | "multiply" | "divide";
 type MathStage = "watch" | "solve" | "done";
@@ -151,6 +153,7 @@ export function AdditionActivity() {
       setPhase("done");
       setMessage(`You got it! ${problem.left} ${operationSymbol(operation)} ${problem.right} = ${problem.answer}.`);
     } else {
+      showWrongAnswerFeedback();
       setMessage("Good try. Count the circles once more, or tap the idea button for help.");
     }
   }
@@ -395,12 +398,10 @@ export function AdditionActivity() {
               {problem.choices.map((answer) => <button className="answer-button" key={answer} onClick={() => chooseAnswer(answer)} aria-label={`Choose ${answer}`}>{answer}</button>)}
             </div>
           </div>}
-          {stage === "done" && <div className="math-completion-actions">
-            <button className="secondary-action math-again-button" onClick={tryAgain}>Try again</button>
-            <button className="primary-action next-question-button" onClick={nextQuestion}>Next question</button>
-          </div>}
         </div>
       </section>
+
+      {stage === "done" && <ActivityResult title="Math puzzle solved!" message="Three stars! You found the answer." messageNepali="तीन तारा! तपाईंले उत्तर पत्ता लगाउनुभयो।" onRetry={tryAgain} onNext={nextQuestion} />}
 
       {message && <p className="math-feedback" role="status">{message}</p>}
       <div className="help-row visual-math-help">
