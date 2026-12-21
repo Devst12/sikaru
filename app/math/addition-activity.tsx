@@ -301,14 +301,14 @@ export function AdditionActivity() {
         {way === "story" && <StoryModel operation={operation} problem={problem} />}
 
         {way === "objects" && (operation === "add" || operation === "subtract") && <div className={`circle-model ${operation} ${phase ? `phase-${phase}` : ""}`}>
-          <div className="circle-group first-group" aria-label={`${problem.left} circles`}>
+          <div className="circle-group first-group">
             {Array.from({ length: problem.left }, (_, index) => {
               const isTaken = operation === "subtract" && index >= problem.answer;
               return <span className={`math-circle ${operation === "subtract" ? (isTaken ? "taken-circle" : "remaining-circle") : "first-color"}`} key={`first-${index}`} />;
             })}
           </div>
           <span className="model-operator" aria-hidden="true">{operationSymbol(operation)}</span>
-          <div className="circle-group second-group" aria-label={`${problem.right} circles`}>
+          <div className="circle-group second-group">
             {Array.from({ length: problem.right }, (_, index) => <span className={`math-circle ${operation === "add" ? "second-color" : "taken-circle"}`} key={`second-${index}`} />)}
           </div>
           <span className="model-equals" aria-hidden="true">→</span>

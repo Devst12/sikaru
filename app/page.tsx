@@ -13,7 +13,7 @@ const modules = [
     english: "Math",
     note: "गनौँ र जोडौँ",
     sample: "२ + ३",
-    colors: { "--bg": "#FFE3C2", "--main": "#F9812A", "--deep": "#B9530B" },
+    colors: { "--bg": "#FFE3C2", "--main": "#F9812A", "--deep": "#793400" },
   },
   {
     href: "/puzzles",

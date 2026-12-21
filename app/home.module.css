@@ -1,8 +1,7 @@
 .shell {
   --ink: #2B2A4C;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
+  min-height: 100dvh;
+  overflow: visible;
   display: grid;
   grid-template-rows: auto auto auto auto auto;
   align-content: space-between;
@@ -59,7 +58,7 @@
 .card:hover .icon { transform: scale(1.12) rotate(-8deg); }
 .sample {
   position: absolute; top: 10px; left: 16px; font-size: 24px; font-weight: 800;
-  color: var(--deep); opacity: .65;
+  color: var(--deep);
 }
 .card h2 { margin: 6px 0 0; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.2; font-weight: 800; }
 .english { font-size: 15px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--deep); }
@@ -104,7 +103,7 @@
   .sample { font-size: 10px; }
   .card h2 { margin-top: 4px; font-size: clamp(12px, 4vw, 17px); }
   .english { font-size: 8px; }
-  .play { min-height: 32px; padding: 0 2px; font-size: 9px; }
+  .play { min-height: 44px; padding: 0 2px; font-size: 9px; }
   .footer { font-size: 10px; }
 }
 @media (max-height: 620px) {
