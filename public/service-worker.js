@@ -1,4 +1,4 @@
-const CACHE_NAME = "sikaru-app-v5";
+const CACHE_NAME = "sikaru-app-v6";
 const APP_SHELL = [
   "/",
   "/math",

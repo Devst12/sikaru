@@ -250,7 +250,7 @@ export function AdditionActivity() {
 
       <section className="visual-math-board" aria-label="Math activity with addition, subtraction, multiplication, and sharing">
         <div className="operation-row">
-          <div className="operation-switch" aria-label="Choose an operation">
+          <div className="operation-switch">
             {([
               ["add", "Add"],
               ["subtract", "Take away"],

@@ -174,7 +174,7 @@ const PieceImage = memo(function PieceImage({ piece, photo, clipId }: { piece: P
 export function PhotoPuzzleActivity() {
   const [ready, setReady] = useState(false);
   const [photo, setPhoto] = useState("");
-  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
+  const [seed, setSeed] = useState(0);
   const [pieceCount, setPieceCount] = useState<PieceCount>(3);
   const [order, setOrder] = useState<PieceId[]>([]);
   const [placed, setPlaced] = useState<PieceId[]>([]);

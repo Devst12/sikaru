@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
 import { recordActivityResult, useLearnerProgress } from "@/app/engine/progress";
 import { showWrongAnswerFeedback } from "@/app/engine/wrong-answer-feedback";
 import { ActivityResult } from "@/app/activity-result";
@@ -45,6 +46,7 @@ function shape(id: ShapeId): Shape {
 }
 
 export function PuzzleLevelActivity({ level }: { level: number }) {
+  const router = useRouter();
   const progress = useLearnerProgress();
   const progressReady = useSyncExternalStore(subscribeToHydration, getClientHydration, getServerHydration);
   const config = LEVELS[level - 1];
@@ -59,6 +61,10 @@ export function PuzzleLevelActivity({ level }: { level: number }) {
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
 
   const unlocked = level === 1 || Boolean(progress[`puzzle-level-${level - 1}`]?.attempts);
+
+  useEffect(() => {
+    if (progressReady && !unlocked) router.replace("/puzzles/levels");
+  }, [progressReady, router, unlocked]);
 
   if (!progressReady) {
     return <main className="activity-shell puzzle-activity puzzle-level-activity puzzle-gate" aria-live="polite">
